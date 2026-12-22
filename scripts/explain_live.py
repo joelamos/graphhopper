@@ -5,8 +5,6 @@ date of the public service's map data.
 
 usage: explain_live.py extract live-folder results-folder region
 """
-import gzip
-import json
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -14,12 +12,9 @@ from pathlib import Path
 
 import osmium
 
+from routes_io import load
+
 extract, live_folder, results, region = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4]
-
-
-def load(path):
-    with gzip.open(path, "rt") as f:
-        return json.load(f)
 
 
 def pairs(route):
@@ -50,7 +45,7 @@ edited = defaultdict(set)
 first = min(c[3] for c in cases)
 new_nodes = {}
 members = defaultdict(set)  # way -> routes that use it only on one side
-for o in osmium.FileProcessor(extract, osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations():
+for o in osmium.FileProcessor(extract, osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION).with_locations("sparse_mem_array"):
     if o.is_node():
         if o.timestamp > first:
             key = (round(o.lon, 5), round(o.lat, 5))

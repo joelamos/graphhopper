@@ -19,7 +19,7 @@ for k, r in data["relations"].items():
     for w in r["ways"]:
         trails[w].add(k)
 segments = defaultdict(set)
-for w in osmium.FileProcessor(extract, osmium.osm.NODE | osmium.osm.WAY).with_locations() \
+for w in osmium.FileProcessor(extract, osmium.osm.NODE | osmium.osm.WAY).with_locations("sparse_mem_array") \
         .with_filter(osmium.filter.EntityFilter(osmium.osm.WAY)).with_filter(osmium.filter.IdFilter(set(trails))):
     line = [(round(n.lon, 5), round(n.lat, 5)) for n in w.nodes if n.location.valid()]
     for pair in zip(line, line[1:]):

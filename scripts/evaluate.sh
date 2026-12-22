@@ -8,7 +8,9 @@ mkdir -p out graphs
 cp data/relations.tsv out/
 python3 scripts/select_trips.py data/trips.json out/trips.json | tee out/trips.txt
 { echo "runner: $(nproc) x $(lscpu | sed -n 's/^Model name: *//p' | head -1)"; free -m; df -h .; } | tee out/runner.txt
-if [ "$REGION" = germany ]; then # only a safety net: build_graph.py reports whether it was used
+if [[ $STEPS == w* ]]; then # a build that swaps can't be used for timing
+  sudo swapoff -a
+elif [ "$REGION" = germany ]; then # only a safety net: build_graph.py reports whether it was used
   sudo fallocate -l 16G /evidence-swap && sudo chmod 600 /evidence-swap && sudo mkswap /evidence-swap >/dev/null && sudo swapon /evidence-swap
   sudo sysctl -q vm.swappiness=1 vm.max_map_count=1000000
 fi

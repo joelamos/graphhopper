@@ -23,10 +23,19 @@ jobs:
       jars: ${{ steps.plan.outputs.jars }}
     steps:
       - uses: actions/checkout@v4
-      - id: plan
+      - id: plan # "only: timing" in the commit message selects the jobs in plan.json that start with that name,
+        # and "only: summary" none. The summary uses the newest results of the others.
         run: |
-          for key in regions compare tests; do echo "$key=$(jq -c ".$key" plan.json)" >> "$GITHUB_OUTPUT"; done
-          echo "jars=jars-$(sha256sum versions.env scripts/build_jars.sh scripts/*.java | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+          only=$(sed -n 's/.*only: \([a-z-]*\).*/\1/p' <<< "$MESSAGE" | head -1)
+          compare=$(jq -c --arg only "$only" '[.compare[] | select(.name | startswith($only))]' plan.json)
+          {
+            echo "compare=$compare"
+            echo "regions=$(jq -c '[.[].region] | unique' <<< "$compare")"
+            echo "tests=$(jq -c --arg only "$only" 'if $only == "" then .tests else [] end' plan.json)"
+            echo "jars=jars-$(sha256sum versions.env scripts/build_jars.sh scripts/*.java | sha256sum | cut -c1-12)"
+          } | tee -a "$GITHUB_OUTPUT"
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
   jars:
     needs: plan
     runs-on: ubuntu-24.04-arm
@@ -62,6 +71,7 @@ jobs:
           path: out
   data:
     needs: plan
+    if: needs.plan.outputs.regions != '[]'
     strategy:
       fail-fast: false
       matrix:
@@ -83,6 +93,7 @@ jobs:
           retention-days: 30
   elevation:
     needs: [plan, jars]
+    if: needs.plan.outputs.regions != '[]'
     strategy:
       fail-fast: false
       matrix:
@@ -156,4 +167,18 @@ jobs:
         with:
           name: result-${{ matrix.job.region }}-${{ matrix.job.profile }}-${{ matrix.job.name }}
           path: out
+          retention-days: 30
+  summary:
+    needs: [plan, tests, compare]
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/summarize.sh
+        env:
+          JARS: ${{ needs.plan.outputs.jars }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: summary
+          path: summary
           retention-days: 30

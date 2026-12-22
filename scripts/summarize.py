@@ -6,7 +6,6 @@ import gzip
 import json
 import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
@@ -54,7 +53,6 @@ for *_, region, profile, f in jobs:
 print("\n## Builds\n")
 print("| extract | profile | job | build | wall s | CPU s | peak heap after GC, MB | peak RSS, MB | graph bytes | swapped pages |")
 print("| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
-times = defaultdict(list)
 for *_, region, profile, f in jobs:
     if not (f / "costs.jsonl").exists():
         continue
@@ -63,21 +61,26 @@ for *_, region, profile, f in jobs:
         r = json.loads(line)
         print(f"| {region} | {profile} | {name} | {r['label']} | {r['wall_s']:,} | {r['cpu_s']:,} | {r['peak_heap_after_gc_mb']:,} | "
               f"{r['peak_rss_mb']:,} | {r['graph_bytes']:,} | {r['swapped_pages']} |")
-        if name.startswith("timing"):  # the other jobs start with an upstream build, and the first build is always slower
-            times[region, profile, r["label"].removesuffix("-again")].append(r)
 
-print("\n## Build cost, medians\n")
-print("| extract | profile | builds each | wall s, upstream | wall s, patched | difference | range of the difference between two builds "
-      "of the same version | peak heap after GC, upstream / patched, MB |")
-print("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
-for (region, profile, label), rows in times.items():
-    other = times.get((region, profile, "patched"), [])
-    if label != "upstream" or len(rows) < 2 or len(other) < 2:
+print("\n## Build times in alternating order\n")
+print("Each row is one runner. The order was u p p u u p p u (u = upstream, p = patched) or the reverse, after a build that isn't counted.\n")
+print("| extract | profile | what | processor | upstream, s | patched, s | difference of the medians | spread within one version | "
+      "peak heap after GC, upstream / patched, MB |")
+print("| --- | --- | --- | --- | --- | --- | ---: | ---: | ---: |")
+for *_, region, profile, f in jobs:
+    name = f.name.removeprefix(f"result-{region}-{profile}-")
+    if not name.startswith("timing"):  # the other jobs build each version only once
         continue
-    a, b = (median(r["wall_s"] for r in x) for x in (rows, other))
-    spread = max((max(r["wall_s"] for r in x) - min(r["wall_s"] for r in x)) / median(r["wall_s"] for r in x) for x in (rows, other))
-    heap = [median(r["peak_heap_after_gc_mb"] for r in x) for x in (rows, other)]
-    print(f"| {region} | {profile} | {len(rows)} | {a:,.0f} | {b:,.0f} | {b / a - 1:+.1%} | up to {spread:.1%} | {heap[0]:,.0f} / {heap[1]:,.0f} |")
+    rows = [json.loads(line) for line in (f / "costs.jsonl").read_text().splitlines()]
+    a, b = ([r for r in rows if r["label"].removesuffix("-again") == label] for label in ("upstream", "patched"))
+    wall = [[r["wall_s"] for r in x] for x in (a, b)]
+    spread = max((max(x) - min(x)) / median(x) for x in wall)
+    heap = [median(r["peak_heap_after_gc_mb"] for r in x) for x in (a, b)]
+    if any(r["swapped_pages"] for r in a + b):
+        name += ", swapped"
+    print(f"| {region} | {profile} | {'import only' if 'import' in name else 'whole build'}{', swapped' if 'swapped' in name else ''} | "
+          f"{re.search(r'runner: (.*)', (f / 'runner.txt').read_text())[1]} | {', '.join(f'{x:.0f}' for x in wall[0])} | "
+          f"{', '.join(f'{x:.0f}' for x in wall[1])} | {median(wall[1]) / median(wall[0]) - 1:+.1%} | {spread:.1%} | {heap[0]:,.0f} / {heap[1]:,.0f} |")
 
 print("\n## Repeated builds\n")
 for *_, region, profile, f in jobs:

@@ -5,19 +5,14 @@ usage: compare_live.py live-folder results-folder > live.md
 A route of the public service can differ for reasons that have nothing to do with the patch, such as the age of its map
 data. The upstream build tells them apart: it has the same map data as the patched one.
 """
-import gzip
-import json
 import math
 import sys
 from collections import Counter
 from pathlib import Path
 
+from routes_io import load
+
 live_folder, results = map(Path, sys.argv[1:3])
-
-
-def load(path):
-    with gzip.open(path, "rt") as f:
-        return json.load(f)
 
 
 def same(x, y):
