@@ -61,24 +61,17 @@ jobs:
           name: tests-${{ matrix.variant }}
           path: out
   data:
-    needs: [plan, jars]
-    if: needs.plan.outputs.regions != '[]'
+    needs: plan
     strategy:
       fail-fast: false
       matrix:
         region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    name: data ${{ matrix.region }}
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
       - id: find
         run: echo "run=$(scripts/find_artifact.sh data-${{ matrix.region }})" >> "$GITHUB_OUTPUT"
-      - if: steps.find.outputs.run == ''
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ needs.plan.outputs.jars }}
-          path: jars
-          run-id: ${{ needs.jars.outputs.run }}
-          github-token: ${{ github.token }}
       - if: steps.find.outputs.run == ''
         run: scripts/prepare_data.sh ${{ matrix.region }}
       - if: steps.find.outputs.run == ''
@@ -88,9 +81,36 @@ jobs:
           path: data
           compression-level: 1
           retention-days: 30
+  elevation:
+    needs: [plan, jars]
+    strategy:
+      fail-fast: false
+      matrix:
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    name: elevation ${{ matrix.region }}
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: echo "run=$(scripts/find_artifact.sh elevation-${{ matrix.region }})" >> "$GITHUB_OUTPUT"
+      - if: steps.find.outputs.run == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.jars }}
+          path: jars
+          run-id: ${{ needs.jars.outputs.run }}
+          github-token: ${{ github.token }}
+      - if: steps.find.outputs.run == ''
+        run: scripts/prepare_elevation.sh ${{ matrix.region }}
+      - if: steps.find.outputs.run == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: elevation-${{ matrix.region }}
+          path: elevation
+          retention-days: 30
   compare:
-    needs: [plan, jars, data]
-    if: ${{ !failure() && !cancelled() && needs.plan.outputs.compare != '[]' }}
+    needs: [plan, jars, data, elevation]
+    if: needs.plan.outputs.compare != '[]'
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -114,12 +134,20 @@ jobs:
           run-id: ${{ needs.jars.outputs.run }}
           github-token: ${{ github.token }}
       - id: data
-        run: echo "run=$(scripts/find_artifact.sh data-$REGION)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "run=$(scripts/find_artifact.sh "data-$REGION")" >> "$GITHUB_OUTPUT"
+          echo "elevation=$(scripts/find_artifact.sh "elevation-$REGION")" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
           name: data-${{ matrix.job.region }}
           path: data
           run-id: ${{ steps.data.outputs.run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: elevation-${{ matrix.job.region }}
+          path: data/elevation
+          run-id: ${{ steps.data.outputs.elevation }}
           github-token: ${{ github.token }}
       - run: scripts/evaluate.sh
       - if: always()

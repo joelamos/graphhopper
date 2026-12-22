@@ -1,5 +1,5 @@
 {
- "regions": [],
+ "regions": ["utah", "new-hampshire", "germany"],
  "tests": [],
  "compare": [
   {"region": "utah", "profile": "cycling-regular", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
