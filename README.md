@@ -6,7 +6,75 @@ This branch holds the scripts, raw results and images behind the pull request th
 - **Patched**: the same commit plus `bf759402c`.
 - **openrouteservice**: `main` at `72d30dd20`. It was built once. The patched `ors.jar` is the same file with only `graphhopper-core` replaced, and in that only the two parser classes and the build stamp differ.
 
-@@RESULTS@@
+## Results
+
+![An e-bike route near the Bonneville Shoreline Trail before and after the change. Before, it takes streets through Logan for 6.5 km. After, it follows the trail for 5.2 km.](images/bonneville-cycling-electric.png)
+
+### The patch does the same as separate relations
+
+| extract | profiles | edges per profile | edges whose values change | of these, on ways outside a relation with a list | edges that differ between *patched* and *separate* |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Utah | all 7 | 1.6 million | 2,523–3,312 | 0 | 0 |
+| New Hampshire | all 7 | 0.65 million | 169–214 | 0 | 0 |
+| Germany | all 7 | 24–28 million | 583–1,078 | 0 | 0 |
+
+The graphs of *patched* and *separate* are the same byte for byte, except for `graph_build_info.yml`, `properties` and `stamp.txt`, which contain the date of the build.
+
+Germany has 205,662 route relations. 3,754 have a list, but most of those are bus and train routes with several fare networks. Only 25 have a list and a mode that openrouteservice reads.
+
+The parsers alone gave the same result for 854,976 combinations of up to three `route` and three `network` values, sent once as lists and once as separate relations ([parsers.txt](results/parsers.txt)). The 96 combinations of single values also gave the same result before and after.
+
+### What it changes for routes
+
+| profile | how it rates cycling or hiking routes | changed in Utah and New Hampshire, of 1,022 `recommended` routes (990 for `wheelchair`) | follow the trails for a larger share | for a smaller share |
+| --- | --- | ---: | ---: | ---: |
+| `foot-hiking` | prefers them | 183 | 138 | 3 |
+| `cycling-regular` | prefers them | 36 | 21 | 5 |
+| `cycling-electric` | prefers them | 49 | 23 | 7 |
+| `cycling-road` | prefers them | 24 | 16 | 3 |
+| `cycling-mountain` | prefers them, but less than the paths it likes most | 149 | 9 | 71 |
+| `foot-walking` | neutral, which replaces the bonus for footpaths | 235 | 9 | 155 |
+| `wheelchair` | ignores them | 0 | 0 | 0 |
+
+The ratings are the ones openrouteservice already has for every cycling and hiking route. The patch only applies them to trails that were left out. So `foot-walking` treats the trails with lists like all other hiking routes now, which means that it follows them less often than before.
+
+- The requests were chosen to be near these trails, so the share of changed routes says nothing about ordinary requests. In Germany, where the trips between random streets weren't chosen that way, 0 of 1,400 `recommended` routes of 15–80 km and 2 of 310 routes of 80–300 km changed.
+- `shortest` routes never change: 0 of 9,448 in the three extracts.
+- Routes by options and distance: [summary.md](results/summary.md). Each changed route with its length on the trails: [Utah](results/trails-utah.tsv), [New Hampshire](results/trails-new-hampshire.tsv), [Germany](results/trails-germany.tsv).
+
+### Cost
+
+No measurable difference in build time, memory, graph size or response time. Medians of four builds with each version, in alternating order:
+
+| what | profile | processor | upstream | patched | difference | spread within one version |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| import, Germany | `cycling-regular` | Neoverse-N2 | 638 s | 631 s | -1.1% | 5.4% |
+| import, Germany | `cycling-regular` | Neoverse-N2 | 635 s | 643 s | +1.3% | 3.9% |
+| import, Germany | `foot-hiking` | Neoverse-V3 | 444 s | 438 s | -1.3% | 7.1% |
+| import, Germany | `foot-hiking` | Neoverse-N2 | 572 s | 572 s | +0.1% | 6.8% |
+| whole build, Utah | `cycling-regular` | Neoverse-V3 | 98 s | 94 s | -4.5% | 9.8% |
+| whole build, Utah | `cycling-regular` | Neoverse-N2 | 125 s | 125 s | -0.2% | 1.8% |
+| whole build, Utah | `foot-hiking` | Neoverse-V3 | 104 s | 103 s | -1.1% | 4.3% |
+| whole build, Utah | `foot-hiking` | Neoverse-N2 | 135 s | 136 s | +0.5% | 2.2% |
+
+- Each row is another runner. None of these builds swapped.
+- Peak heap after garbage collection for the import of Germany was 5.4–6.3 GB with both versions.
+- The graphs have the same size to the byte, for example 5,218,798,143 bytes for Germany with `cycling-regular`.
+- Median response time of `recommended` routes in Utah, upstream and patched: `cycling-regular` 1.9 and 1.9 ms, `cycling-electric` 1.6 and 1.8 ms, `foot-walking` 3.0 and 2.8 ms, `foot-hiking` 3.0 and 3.0 ms. The rounds of each version vary by more than that.
+- Repeated builds of the same version were identical, so the order of the builds had no influence on the graphs.
+
+### Comparison with the public service
+
+@@LIVE@@
+
+### openrouteservice's own tests
+
+With the unmodified and with the patched `graphhopper-core`: 1,038 unit tests and 457 API tests on the Heidelberg extract, 0 failures, 5 skipped. The [logs' summaries](results/jobs) are in `tests-upstream` and `tests-patched`. The new tests of the parsers fail in 35 of 62 cases without the patch, and these 35 are the ones with a list.
+
+### Not tested
+
+- Extracts larger than Germany.
+- The public service with the patch. The comparison above only shows that this setup gives the same kind of routes.
 
 ## How it was tested
 
@@ -22,22 +90,28 @@ For each extract and profile, a job builds three graphs:
 
 After that, both versions of the server answer the same requests ([trips.py](scripts/trips.py), [request_routes.py](scripts/request_routes.py)): along the trails and near them, between random streets 15–80 km apart, and between random streets 80–300 km apart, with several preferences and options.
 
+**Timing** ran in jobs of its own, without swap. Each job builds with both versions in alternating order (u p p u u p p u or the reverse, u = upstream, p = patched) after one build that isn't counted. For Utah it is the whole build. For Germany it is the import, which contains everything the patch can influence, without the preparation for the `recommended` and `shortest` weightings. Response times come from eight rounds over the same requests, in which the version that goes first changes every time.
+
+**The public service** got a sample of the same requests from a normal account, at most 38 per minute. [compare_live.py](scripts/compare_live.py) compares its routes with both local versions, and [explain_live.py](scripts/explain_live.py) looks for map edits where they differ.
+
 ## Reproduce it
 
-Fork `GIScience/graphhopper`, push this branch to the fork, and the workflow runs. [plan.json](plan.json) lists the extracts, profiles and builds.
+Fork `GIScience/graphhopper`, push this branch to the fork, and the workflow runs. [plan.json](plan.json) lists the extracts, profiles and builds. A complete run takes most of a day. `only: timing` in the commit message runs only the jobs whose name starts with `timing`, and `only: summary` only evaluates the newest results. The files in `results/` are the output of that last job, except `results/live`.
 
 To run a part of it on Linux with JDK 25, Maven and Python 3:
 
 ```sh
 scripts/build_jars.sh                 # both versions of ors.jar, in jars/
-scripts/prepare_data.sh utah          # extract, elevation, separate relations and trips, in data/
+scripts/prepare_data.sh utah          # extract, separate relations and trips, in data/
+scripts/prepare_elevation.sh utah     # elevation tiles, in elevation/
+mv elevation data/
 REGION=utah PROFILE=cycling-regular HEAP=4g DATA_ACCESS=RAM_STORE STEPS="u p s compare routes" scripts/evaluate.sh
 scripts/ors_tests.sh patched          # the unit and API tests of openrouteservice
 ```
 
 The extracts are the dated ones from Geofabrik of 2026-12-21 (`utah-261221`, `new-hampshire-261221`, `germany-261221`). Geofabrik deletes dated extracts after a while. With a newer one the counts will differ, but not the conclusions.
 
-`ParserCheck.java` runs without openrouteservice. It gives both versions of the parsers every combination of up to three `route` and three `network` values, and times them on the relations of an extract.
+[check_parsers.sh](scripts/check_parsers.sh) runs the parsers without the rest of openrouteservice. It gives both versions of the parsers every combination of up to three `route` and three `network` values, and times them on the relations of an extract.
 
 ## Licence of the data
 
