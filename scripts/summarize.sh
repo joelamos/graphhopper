@@ -4,7 +4,11 @@ set -euo pipefail
 source scripts/env.sh
 python3 -m venv venv && venv/bin/pip install -q osmium==4.4.0
 download() { # artifact folder
-  gh run download "$(scripts/find_artifact.sh "$1")" --repo "$GITHUB_REPOSITORY" -n "$1" -D "$2"
+  for _ in 1 2 3; do # the connection can break during the 4 GB of Germany
+    gh run download "$(scripts/find_artifact.sh "$1")" --repo "$GITHUB_REPOSITORY" -n "$1" -D "$2" && return
+    rm -rf "$2"
+  done
+  return 1
 }
 mkdir -p raw summary/jobs
 for name in $(jq -r '.compare[] | "result-\(.region)-\(.profile)-\(.name)"' plan.json) $(jq -r '.tests[] | "tests-\(.)"' plan.json); do

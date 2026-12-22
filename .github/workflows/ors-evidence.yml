@@ -177,7 +177,8 @@ jobs:
       - run: scripts/summarize.sh
         env:
           JARS: ${{ needs.plan.outputs.jars }}
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: summary
           path: summary
