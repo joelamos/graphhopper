@@ -15,15 +15,14 @@ for name in $(jq -r '.compare[] | "result-\(.region)-\(.profile)-\(.name)"' plan
 done
 python3 scripts/summarize.py raw > summary/summary.md
 python3 scripts/compare_live.py results/live raw > summary/live.md
-for region in $(jq -r '.regions[]' plan.json); do
+for region in $(jq -r '.regions[]' plan.json); do # one script at a time, as each needs about 9 GB for Germany
   download "data-$region" "data/$region"
   cp "data/$region/relations.tsv" "summary/relations-$region.tsv"
   first=$(find raw -maxdepth 1 -name "result-$region-*-compare" | sort | head -1)
-  venv/bin/python scripts/examples.py "data/$region/$region.osm.pbf" "$first/trips.json" recommended raw/result-"$region"-*-compare > "summary/trails-$region.tsv" &
+  venv/bin/python scripts/examples.py "data/$region/$region.osm.pbf" "$first/trips.json" recommended raw/result-"$region"-*-compare > "summary/trails-$region.tsv"
   if compgen -G "results/live/$region-*" > /dev/null; then
     venv/bin/python scripts/explain_live.py "data/$region/$region.osm.pbf" results/live raw "$region" > "summary/live-differences-$region.tsv"
   fi
-  wait
 done
 download "$JARS" jars
 scripts/check_parsers.sh $(jq -r '.regions[]' plan.json) | tee summary/parsers.txt
