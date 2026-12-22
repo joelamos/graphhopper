@@ -1,0 +1,127 @@
+{
+ "regions": [
+  "utah",
+  "new-hampshire",
+  "germany"
+ ],
+ "tests": [
+  "upstream",
+  "patched"
+ ],
+ "compare": [
+  {
+   "region": "utah",
+   "profile": "cycling-regular",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "utah",
+   "profile": "cycling-mountain",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "utah",
+   "profile": "cycling-road",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "utah",
+   "profile": "cycling-electric",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "utah",
+   "profile": "foot-walking",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "utah",
+   "profile": "foot-hiking",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "utah",
+   "profile": "wheelchair",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "new-hampshire",
+   "profile": "cycling-regular",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "new-hampshire",
+   "profile": "cycling-mountain",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "new-hampshire",
+   "profile": "cycling-road",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "new-hampshire",
+   "profile": "cycling-electric",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "new-hampshire",
+   "profile": "foot-walking",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "new-hampshire",
+   "profile": "foot-hiking",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "new-hampshire",
+   "profile": "wheelchair",
+   "heap": "4g",
+   "data_access": "RAM_STORE",
+   "steps": "u p s compare routes"
+  },
+  {
+   "region": "germany",
+   "profile": "cycling-regular",
+   "heap": "13g",
+   "data_access": "RAM_STORE",
+   "steps": "u",
+   "name": "probe-RAM_STORE"
+  },
+  {
+   "region": "germany",
+   "profile": "cycling-regular",
+   "heap": "8g",
+   "data_access": "MMAP",
+   "steps": "u",
+   "name": "probe-MMAP"
+  }
+ ]
+}

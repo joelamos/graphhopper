@@ -1,0 +1,128 @@
+name: ORS evidence
+run-name: "ORS evidence: ${{ github.event.head_commit.message }}"
+on:
+  push:
+    branches: [ors-multi-value-routes-evidence]
+permissions:
+  contents: read
+  actions: read # to reuse the extracts and jars of an earlier run
+concurrency:
+  group: ors-evidence-${{ github.sha }}
+env:
+  GH_TOKEN: ${{ github.token }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  plan:
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      regions: ${{ steps.plan.outputs.regions }}
+      compare: ${{ steps.plan.outputs.compare }}
+      tests: ${{ steps.plan.outputs.tests }}
+      jars: ${{ steps.plan.outputs.jars }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          for key in regions compare tests; do echo "$key=$(jq -c ".$key" plan.json)" >> "$GITHUB_OUTPUT"; done
+          echo "jars=jars-$(sha256sum versions.env scripts/build_jars.sh scripts/*.java | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+  jars:
+    needs: plan
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      run: ${{ steps.find.outputs.run || github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: echo "run=$(scripts/find_artifact.sh ${{ needs.plan.outputs.jars }})" >> "$GITHUB_OUTPUT"
+      - if: steps.find.outputs.run == ''
+        run: scripts/build_jars.sh
+      - if: steps.find.outputs.run == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.jars }}
+          path: jars
+          retention-days: 30
+  tests:
+    needs: plan
+    if: needs.plan.outputs.tests != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(needs.plan.outputs.tests) }}
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/ors_tests.sh ${{ matrix.variant }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tests-${{ matrix.variant }}
+          path: out
+  data:
+    needs: [plan, jars]
+    strategy:
+      fail-fast: false
+      matrix:
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: echo "run=$(scripts/find_artifact.sh data-${{ matrix.region }})" >> "$GITHUB_OUTPUT"
+      - if: steps.find.outputs.run == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.jars }}
+          path: jars
+          run-id: ${{ needs.jars.outputs.run }}
+          github-token: ${{ github.token }}
+      - if: steps.find.outputs.run == ''
+        run: scripts/prepare_data.sh ${{ matrix.region }}
+      - if: steps.find.outputs.run == ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-${{ matrix.region }}
+          path: data
+          compression-level: 1
+          retention-days: 30
+  compare:
+    needs: [plan, jars, data]
+    if: needs.plan.outputs.compare != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.compare) }}
+    name: compare ${{ matrix.job.region }} ${{ matrix.job.profile }} ${{ matrix.job.data_access }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 355
+    env:
+      REGION: ${{ matrix.job.region }}
+      PROFILE: ${{ matrix.job.profile }}
+      HEAP: ${{ matrix.job.heap }}
+      DATA_ACCESS: ${{ matrix.job.data_access }}
+      STEPS: ${{ matrix.job.steps }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.plan.outputs.jars }}
+          path: jars
+          run-id: ${{ needs.jars.outputs.run }}
+          github-token: ${{ github.token }}
+      - id: data
+        run: echo "run=$(scripts/find_artifact.sh data-$REGION)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: data-${{ matrix.job.region }}
+          path: data
+          run-id: ${{ steps.data.outputs.run }}
+          github-token: ${{ github.token }}
+      - run: scripts/evaluate.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.job.region }}-${{ matrix.job.profile }}-${{ matrix.job.name || matrix.job.data_access }}
+          path: out
+          retention-days: 30
