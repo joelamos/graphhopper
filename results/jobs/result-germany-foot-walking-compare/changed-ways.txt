@@ -1,0 +1,28 @@
+536 changed ways, 0 of them outside the 25 relations with a list []
+0 changed ways have the same network as before
+relation	route	network	changed ways	way members	name
+285671	hiking;running		3	42	Crosslaufstrecke TV Goldbach
+907017	bicycle;foot		3	10	Radweg Neuhäusel - Simmern
+1661796	bicycle	lcn;lwn	0	82	Ochsenweg, Exkurs Ochsenschleichweg
+1957711	ferry	NAH.SH;VRK	0	8	Schwentinelinie F2
+1990221	ferry	NAH.SH;VRK	0	7	Fördelinie
+3308031	foot;bicycle		0	13	Kiessee-Rundkurs 2a
+3308032	foot;bicycle		0	14	Kiessee-Rundkurs 2b
+3758323	bicycle;inline_skates;hiking	lcn	43	43	Bornhorst pur
+4217868	bicycle;hiking	lcn;lwn	156	184	Riederinger Rundn
+8503195	nordic_walking;hiking	Nordic-Walking-Park Dammer Berge	15	34	Nordic-Walking-Runde 7
+8503214	nordic_walking;hiking	Nordic-Walking-Park Dammer Berge	3	36	Nordic-Walking-Runde 8
+8503225	nordic_walking;hiking	Nordic-Walking-Park Dammer Berge	2	24	Nordic-Walking-Runde 9
+8859310	bicycle;hiking	lcn	104	176	Naturpalette
+11498201	hiking;foot;bicycle		0	0	Felix und sein Hut
+12916790	bicycle;hiking	lcn;lwn	18	20	Riederinger Rundn - optionale Abkürzungen
+13325348	foot;bicycle		0	1	Biotopverbund Donau-Iller
+14361206	bicycle;hiking	lcn	128	133	750 Jahre Dallgow-Döberitz
+15754586	hiking;bicycle	lwn;lcn	2	55	La Carrière de la Kreuzheck
+16174190	hiking;running	lwn	13	59	Borkumer Meilenlauf
+16741803	hiking;cycling	lwn;lcn	16	16	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 1
+16748499	hiking;cycling	lwn;lcn	21	21	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 2
+16748511	hiking;cycling	lwn;lcn	21	21	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 3
+16748522	hiking;cycling	lwn;lcn	14	14	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 4
+17882023	hiking;worship	lwn	3	5	Hösbacher Kreuzweg
+17882024	hiking;worship		1	5	Kreuzweg Haibach

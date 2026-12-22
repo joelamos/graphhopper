@@ -1,0 +1,8 @@
+nodes 1192730, edges 1621172, encoded values 22
+changed edges 3312 on 1328 ways
+changes per value {foot_network=3312, hiking_ors$priority=2540}
+transitions {foot_network LOCAL -> REGIONAL=113, foot_network MISSING -> LOCAL=1320, foot_network MISSING -> REGIONAL=1510, foot_network OTHER -> LOCAL=319, foot_network OTHER -> REGIONAL=50, hiking_ors$priority 0.14285714285714285 -> 0.8571428571428571=8, hiking_ors$priority 0.2857142857142857 -> 0.8571428571428571=179, hiking_ors$priority 0.42857142857142855 -> 0.8571428571428571=123, hiking_ors$priority 0.5714285714285714 -> 0.8571428571428571=369, hiking_ors$priority 0.7142857142857142 -> 0.8571428571428571=1861}
+network on every edge {foot_network LOCAL -> LOCAL=3890, foot_network LOCAL -> REGIONAL=113, foot_network MISSING -> LOCAL=1320, foot_network MISSING -> MISSING=1598517, foot_network MISSING -> REGIONAL=1510, foot_network NATIONAL -> NATIONAL=1086, foot_network OTHER -> LOCAL=319, foot_network OTHER -> OTHER=14188, foot_network OTHER -> REGIONAL=50, foot_network REGIONAL -> REGIONAL=179}
+bytes 328239419 and 328239419
+identical files [geometry, landmarks_hiking_ors_shortest, location_index, nodes, stamp.txt, string_index_keys, string_index_vals, subnetwork_landmarks_hiking_ors_recommended, subnetwork_landmarks_hiking_ors_shortest, turn_costs]
+different files [edges, graph_build_info.yml, landmarks_hiking_ors_recommended, properties]

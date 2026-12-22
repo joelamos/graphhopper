@@ -1,0 +1,8 @@
+nodes 1191357, edges 1620509, encoded values 31
+changed edges 0 on 0 ways
+changes per value {}
+transitions {}
+network on every edge {bike_network LOCAL -> LOCAL=9384, bike_network MISSING -> MISSING=1601278, bike_network NATIONAL -> NATIONAL=6827, bike_network OTHER -> OTHER=1044, bike_network REGIONAL -> REGIONAL=1976}
+bytes 328239678 and 328239678
+identical files [conditional_access, conditional_access_mtb_ors, edges, geometry, landmarks_mtb_ors_recommended_with_turn_costs, landmarks_mtb_ors_shortest_with_turn_costs, location_index, nodes, string_index_keys, string_index_vals, subnetwork_landmarks_mtb_ors_recommended_with_turn_costs, subnetwork_landmarks_mtb_ors_shortest_with_turn_costs, turn_costs]
+different files [graph_build_info.yml, properties, stamp.txt]

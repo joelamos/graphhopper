@@ -1,0 +1,8 @@
+nodes 538089, edges 658372, encoded values 22
+changed edges 0 on 0 ways
+changes per value {}
+transitions {}
+network on every edge {foot_network LOCAL -> LOCAL=3315, foot_network MISSING -> MISSING=650616, foot_network NATIONAL -> NATIONAL=379, foot_network OTHER -> OTHER=3488, foot_network REGIONAL -> REGIONAL=574}
+bytes 144738618 and 144738618
+identical files [edges, geometry, landmarks_hiking_ors_recommended, landmarks_hiking_ors_shortest, location_index, nodes, string_index_keys, string_index_vals, subnetwork_landmarks_hiking_ors_recommended, subnetwork_landmarks_hiking_ors_shortest, turn_costs]
+different files [graph_build_info.yml, properties, stamp.txt]

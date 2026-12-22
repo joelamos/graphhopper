@@ -1,0 +1,8 @@
+nodes 1191231, edges 1618507, encoded values 22
+changed edges 3228 on 1319 ways
+changes per value {foot_network=3228, pedestrian_ors$priority=2746}
+transitions {foot_network LOCAL -> REGIONAL=113, foot_network MISSING -> LOCAL=1311, foot_network MISSING -> REGIONAL=1435, foot_network OTHER -> LOCAL=319, foot_network OTHER -> REGIONAL=50, pedestrian_ors$priority 0.14285714285714285 -> 0.5714285714285714=8, pedestrian_ors$priority 0.2857142857142857 -> 0.5714285714285714=179, pedestrian_ors$priority 0.42857142857142855 -> 0.5714285714285714=123, pedestrian_ors$priority 0.7142857142857142 -> 0.5714285714285714=2436}
+network on every edge {foot_network LOCAL -> LOCAL=3696, foot_network LOCAL -> REGIONAL=113, foot_network MISSING -> LOCAL=1311, foot_network MISSING -> MISSING=1596202, foot_network MISSING -> REGIONAL=1435, foot_network NATIONAL -> NATIONAL=1086, foot_network OTHER -> LOCAL=319, foot_network OTHER -> OTHER=14187, foot_network OTHER -> REGIONAL=50, foot_network REGIONAL -> REGIONAL=108}
+bytes 327190844 and 327190844
+identical files [geometry, landmarks_pedestrian_ors_shortest, location_index, nodes, stamp.txt, string_index_keys, string_index_vals, subnetwork_landmarks_pedestrian_ors_recommended, subnetwork_landmarks_pedestrian_ors_shortest, turn_costs]
+different files [edges, graph_build_info.yml, landmarks_pedestrian_ors_recommended, properties]

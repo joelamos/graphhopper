@@ -1,0 +1,23 @@
+profile	options	trip	map data of the public service	public km	upstream km	public error	upstream error	edited since then where the routes differ
+cycling-electric	recommended	0	2026-12-13	16.9	16.8			9 ways and 7 relations
+cycling-electric	recommended	144	2026-12-13	27.1	27.2			11 ways and 2 relations
+cycling-electric	recommended	272	2026-12-13	1.2	1.2			3 ways and nodes
+cycling-mountain	recommended	144	2026-12-13	26.9	26.9			11 ways and 5 relations
+cycling-mountain	recommended	272	2026-12-13	1.2	1.2			7 ways and nodes
+cycling-regular	recommended	0	2026-12-06	16.9	16.8			9 ways and 9 relations
+cycling-regular	recommended	144	2026-12-06	27.1	27.2			11 ways and 2 relations
+cycling-regular	recommended	272	2026-12-06	1.2	1.2			3 ways and nodes
+cycling-road	recommended	0	2026-12-13	17.1	17.4			5 ways and 1 relations
+cycling-road	recommended	272	2026-12-13	1.3	1.3			4 ways and nodes
+cycling-road	recommended	304	2026-12-13	1.2	1.0			1 relations
+foot-hiking	recommended	192	2026-12-20	4.9	4.0			nothing
+foot-walking	recommended	0	2026-12-13	16.5	16.5			2 ways and 2 relations
+foot-walking	recommended	272	2026-12-13	1.2	1.2			3 ways and nodes
+wheelchair	recommended	48	2026-12-13	1.0	0.0		2010	nothing
+wheelchair	recommended	64	2026-12-13	0.8	0.0		2010	nothing
+wheelchair	recommended	128	2026-12-13	1.2	0.0		2010	nothing
+wheelchair	recommended	160	2026-12-13	1.3	0.0		2010	nothing
+wheelchair	recommended	176	2026-12-13	0.2	0.0		2010	nothing
+wheelchair	recommended	272	2026-12-13	1.3	1.3			3 ways and nodes
+wheelchair	recommended	352	2026-12-13	2.4	0.0		2010	nothing
+{'an edit': 14, 'nothing': 7}

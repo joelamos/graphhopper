@@ -1,0 +1,8 @@
+nodes 21513296, edges 27490123, encoded values 31
+changed edges 0 on 0 ways
+changes per value {}
+transitions {}
+network on every edge {bike_network FERRY -> FERRY=436, bike_network INTERNATIONAL -> INTERNATIONAL=94953, bike_network LOCAL -> LOCAL=937055, bike_network MISSING -> MISSING=25417180, bike_network MTB -> MTB=88, bike_network NATIONAL -> NATIONAL=62126, bike_network OTHER -> OTHER=92954, bike_network REGIONAL -> REGIONAL=885331}
+bytes 2419099824 and 2419099824
+identical files [conditional_access, conditional_access_bike_ors, edges, geometry, location_index, nodes, stamp.txt, string_index_keys, string_index_vals, turn_costs]
+different files [graph_build_info.yml, properties]

@@ -1,0 +1,589 @@
+profile	trip	kind	km before	km after	km on trails before	after	trail that gained most
+foot-hiking	394	trail	3.1	3.0	0.5	2.2	19376748 Mantua Reservoir
+foot-hiking	384	trail	0.8	0.8	0.1	0.5	18907608 South Ogden Nature Trail
+cycling-electric	239	trail	16.0	15.1	0.2	7.2	11875215 Skyline Trail
+cycling-regular	239	trail	16.0	15.1	0.2	7.2	11875215 Skyline Trail
+cycling-regular	331	trail	3.1	2.4	0.1	1.0	12340763 Hooper Slough Trail
+foot-hiking	4	trail	8.7	8.8	0.4	3.9	913495 Centennial Trail
+foot-hiking	392	trail	3.4	3.4	0.6	1.9	19376748 Mantua Reservoir
+foot-hiking	0	trail	16.7	16.5	2.0	8.2	913495 Centennial Trail
+foot-hiking	330	trail	1.5	1.3	0.0	0.4	12340763 Hooper Slough Trail
+foot-hiking	166	trail	4.9	4.7	0.7	2.3	11721467 Millennium Trail
+foot-hiking	296	trail	3.1	4.5	0.1	1.7	12021975 North Ogden Canyon Trail
+foot-hiking	395	trail	4.4	4.4	0.5	1.8	19376748 Mantua Reservoir
+cycling-electric	331	trail	3.1	2.1	0.1	0.6	12340763 Hooper Slough Trail
+foot-hiking	34	trail	13.2	11.9	1.2	4.4	11207094 SR-18 Bike Path
+foot-hiking	331	trail	2.2	2.1	0.1	0.6	12340763 Hooper Slough Trail
+foot-hiking	371	trail	4.7	4.4	1.0	2.1	16129090 Clinton Canal Trail
+foot-hiking	372	trail	3.3	3.1	0.4	1.2	16129090 Clinton Canal Trail
+cycling-electric	291	trail	6.5	5.2	0.7	1.9	12021949 Bonneville Shoreline Trail - Cache
+foot-hiking	387	trail	1.8	1.7	0.0	0.4	18907608 South Ogden Nature Trail
+foot-hiking	267	trail	2.9	2.8	0.0	0.7	12006402 Buffalo Ranch Trail
+foot-hiking	342	trail	6.4	5.2	0.7	1.8	12384367 Bluff Trail
+foot-hiking	315	trail	8.6	8.1	2.0	3.8	12312928 McGriff Canal Trail
+foot-hiking	290	trail	5.1	4.9	0.2	1.3	12021949 Bonneville Shoreline Trail - Cache
+cycling-electric	292	trail	7.0	5.8	0.5	1.8	10657432 Bonneville Shoreline Trail
+foot-hiking	68	trail	1.9	1.9	0.1	0.6	11277132 Connector Trail
+cycling-mountain	335	trail	5.7	5.2	0.3	1.4	12340763 Hooper Slough Trail
+foot-hiking	335	trail	5.4	5.1	0.3	1.4	12340763 Hooper Slough Trail
+foot-hiking	62	trail	2.0	2.0	0.0	0.5	11277132 Connector Trail
+foot-hiking	336	trail	12.3	10.7	1.1	3.3	12384367 Bluff Trail
+foot-hiking	352	trail	1.9	1.8	0.0	0.4	12418363 Howard Slough Trail
+foot-hiking	365	trail	2.8	2.7	0.6	1.2	11277322 Bicentennial Trail
+foot-hiking	377	trail	29.9	25.9	0.1	5.5	18232311 SR-177 Trail
+foot-hiking	356	trail	2.0	1.9	0.0	0.4	12418363 Howard Slough Trail
+foot-hiking	167	trail	5.4	5.2	0.1	1.1	11721467 Millennium Trail
+foot-hiking	87	trail	2.9	2.5	0.7	1.1	11277322 Bicentennial Trail
+foot-hiking	378	trail	25.7	22.7	0.2	4.8	18232311 SR-177 Trail
+foot-hiking	165	trail	4.8	4.8	0.7	1.7	11721467 Millennium Trail
+foot-hiking	379	trail	10.2	10.5	0.0	2.1	12006402 Buffalo Ranch Trail
+foot-hiking	334	trail	6.0	5.9	0.3	1.4	12340763 Hooper Slough Trail
+foot-hiking	44	trail	1.8	1.8	0.0	0.3	11277056 Pipeline Trail
+foot-hiking	161	trail	14.1	13.4	3.3	5.7	11721467 Millennium Trail
+foot-hiking	295	trail	3.3	4.3	0.5	1.4	12021975 North Ogden Canyon Trail
+cycling-electric	0	trail	16.8	17.5	0.8	4.0	913495 Centennial Trail
+cycling-regular	0	trail	16.8	17.5	0.8	4.0	913495 Centennial Trail
+foot-hiking	329	trail	10.3	10.4	0.2	2.0	12340763 Hooper Slough Trail
+foot-hiking	341	trail	3.0	2.4	0.2	0.6	18232311 SR-177 Trail
+foot-hiking	308	trail	3.0	2.6	0.0	0.4	12312815 Mae's Way
+foot-hiking	337	trail	3.9	3.7	0.6	1.1	12384367 Bluff Trail
+foot-hiking	22	trail	60.4	50.8	4.8	11.9	10657432 Bonneville Shoreline Trail
+foot-hiking	75	trail	1.2	1.2	0.1	0.2	11277187 Cutler's Twist
+foot-hiking	344	trail	3.4	3.4	0.0	0.5	12384424 Syracuse Trail
+foot-walking	267	trail	2.9	2.8	0.0	0.4	12006402 Buffalo Ranch Trail
+foot-hiking	383	trail	17.4	15.1	0.9	3.0	18232311 SR-177 Trail
+foot-hiking	3	trail	4.7	4.6	1.2	1.9	913495 Centennial Trail
+foot-hiking	43	trail	1.3	1.4	0.1	0.3	11277056 Pipeline Trail
+cycling-regular	289	trail	6.4	6.6	1.5	2.5	10657432 Bonneville Shoreline Trail
+cycling-regular	287	trail	25.2	23.7	0.5	3.8	10657432 Bonneville Shoreline Trail
+foot-hiking	27	trail	5.4	5.4	0.0	0.8	11206922 Red Hills Parkway
+cycling-road	289	trail	10.4	8.5	0.0	1.2	10657432 Bonneville Shoreline Trail
+foot-hiking	71	trail	2.8	2.7	0.2	0.6	11277132 Connector Trail
+foot-hiking	348	trail	4.2	3.9	0.1	0.7	12384367 Bluff Trail
+foot-hiking	73	trail	1.3	1.4	0.1	0.3	11277187 Cutler's Twist
+foot-hiking	108	trail	12.4	12.3	0.5	2.1	11545878 Bonneville Shoreline Trail - Weber
+cycling-regular	291	trail	5.2	5.2	1.7	2.3	12021949 Bonneville Shoreline Trail - Cache
+cycling-electric	287	trail	25.2	23.7	0.5	3.5	10657432 Bonneville Shoreline Trail
+foot-hiking	358	trail	0.9	0.8	0.1	0.1	913495 Centennial Trail
+foot-hiking	24	trail	37.9	40.2	0.0	4.8	10657432 Bonneville Shoreline Trail
+cycling-road	297	trail	4.2	2.3	0.5	0.5	11545878 Bonneville Shoreline Trail - Weber
+cycling-regular	292	trail	5.8	5.8	1.5	2.2	12021949 Bonneville Shoreline Trail - Cache
+foot-hiking	168	trail	5.7	5.6	0.7	1.4	11721468 Olympic Parkway Trail
+foot-hiking	109	trail	15.9	16.2	1.6	3.5	11545878 Bonneville Shoreline Trail - Weber
+foot-hiking	23	trail	7.0	8.3	0.6	1.6	10657432 Bonneville Shoreline Trail
+foot-hiking	89	trail	4.8	4.6	0.9	1.4	11277322 Bicentennial Trail
+foot-hiking	320	trail	1.2	1.2	0.6	0.8	12312928 McGriff Canal Trail
+foot-hiking	297	trail	2.3	2.3	0.3	0.5	11545878 Bonneville Shoreline Trail - Weber
+foot-hiking	310	trail	1.1	1.2	0.0	0.1	12312815 Mae's Way
+foot-hiking	169	trail	4.4	4.5	0.5	1.0	11721468 Olympic Parkway Trail
+foot-hiking	126	trail	3.4	3.4	0.7	1.0	11700173 Crosstown Trail
+cycling-electric	6	trail	6.0	5.9	1.7	2.2	11545878 Bonneville Shoreline Trail - Weber
+foot-hiking	70	trail	1.5	1.5	0.1	0.3	11277113 Mule Shoe Trail
+cycling-electric	289	trail	6.4	6.6	1.5	2.1	10657432 Bonneville Shoreline Trail
+foot-hiking	47	trail	1.7	1.7	0.3	0.4	11277112 Cinch Trail
+foot-hiking	340	trail	2.2	2.3	0.0	0.2	12384367 Bluff Trail
+foot-walking	250	trail	7.5	7.3	2.6	3.1	11875215 Skyline Trail
+foot-walking	245	trail	7.6	7.4	2.7	3.2	11875215 Skyline Trail
+cycling-electric	240	trail	7.1	7.3	2.7	3.3	11875215 Skyline Trail
+cycling-regular	240	trail	7.1	7.3	2.7	3.3	11875215 Skyline Trail
+cycling-road	184	trail	4.0	2.8	0.4	0.5	11806683 Middle Fork Wheeler Creek Trail
+cycling-electric	111	trail	29.2	29.4	0.8	3.0	10657432 Bonneville Shoreline Trail
+cycling-regular	111	trail	29.2	29.4	0.8	3.0	10657432 Bonneville Shoreline Trail
+foot-hiking	313	trail	2.2	2.2	0.0	0.2	12312815 Mae's Way
+foot-hiking	380	trail	14.5	12.7	0.2	1.0	18232311 SR-177 Trail
+foot-hiking	146	trail	23.2	23.2	4.9	6.5	10657432 Bonneville Shoreline Trail
+cycling-road	394	trail	3.5	4.2	0.9	1.4	19376748 Mantua Reservoir
+cycling-road	357	trail	0.7	0.6	0.2	0.2	913495 Centennial Trail
+foot-hiking	41	trail	1.1	1.1	0.2	0.3	11277056 Pipeline Trail
+foot-hiking	404	medium	53.8	51.4	1.7	5.0	18232311 SR-177 Trail
+foot-walking	248	trail	9.2	9.0	3.1	3.6	11875215 Skyline Trail
+foot-hiking	31	trail	3.1	3.0	0.2	0.4	11206922 Red Hills Parkway
+foot-hiking	289	trail	6.8	6.8	1.7	2.1	10657432 Bonneville Shoreline Trail
+cycling-road	393	trail	0.5	0.3	0.0	0.0	19376748 Mantua Reservoir
+cycling-electric	112	trail	22.9	22.3	1.7	2.9	11553279 Bonneville Shoreline Trail - Box Elder
+cycling-regular	112	trail	22.9	22.3	1.7	2.9	11553279 Bonneville Shoreline Trail - Box Elder
+foot-hiking	355	trail	0.9	0.9	0.1	0.1	12418363 Howard Slough Trail
+foot-hiking	291	trail	5.2	5.2	1.8	2.0	12021949 Bonneville Shoreline Trail - Cache
+cycling-road	116	trail	23.3	30.8	0.8	2.5	11553279 Bonneville Shoreline Trail - Box Elder
+foot-walking	243	trail	13.0	12.8	5.0	5.5	11875215 Skyline Trail
+foot-hiking	292	trail	6.0	6.0	2.2	2.5	10657432 Bonneville Shoreline Trail
+foot-hiking	269	trail	2.1	2.1	0.1	0.2	18232311 SR-177 Trail
+foot-walking	244	trail	13.9	13.6	5.4	5.9	11875215 Skyline Trail
+foot-hiking	125	trail	3.0	3.0	0.1	0.2	11643841 SR-193 Trail
+foot-hiking	226	trail	16.1	16.0	6.6	7.3	11875212 North Skyline Trail
+foot-hiking	287	trail	20.9	20.9	10.7	11.5	10657432 Bonneville Shoreline Trail
+cycling-electric	280	trail	1.5	1.6	0.2	0.3	12021556 Bair Creek Trail
+foot-hiking	499	medium	56.9	58.0	0.0	2.4	11721467 Millennium Trail
+foot-hiking	69	trail	1.2	1.3	0.2	0.3	11277132 Connector Trail
+foot-hiking	74	trail	1.3	1.4	0.2	0.2	11277132 Connector Trail
+foot-walking	251	trail	16.2	15.9	5.9	6.4	11875215 Skyline Trail
+foot-hiking	163	trail	2.1	2.1	0.6	0.7	11721467 Millennium Trail
+foot-hiking	121	trail	4.8	4.7	0.1	0.3	11643841 SR-193 Trail
+foot-hiking	119	trail	5.9	5.7	0.3	0.5	11643841 SR-193 Trail
+foot-hiking	441	medium	46.1	45.8	1.3	2.9	12312928 McGriff Canal Trail
+foot-hiking	261	trail	1.2	1.1	0.2	0.2	11983879 Kingfisher Wetland Trail
+foot-hiking	567	medium	59.7	58.3	0.0	1.9	11704328 Bonneville Shoreline Trail - Davis
+foot-hiking	584	medium	72.8	73.9	0.0	2.4	11721467 Millennium Trail
+cycling-road	287	trail	24.8	26.6	0.5	1.4	10657432 Bonneville Shoreline Trail
+foot-hiking	565	medium	97.4	94.4	2.3	5.2	18232311 SR-177 Trail
+cycling-road	243	trail	12.7	17.7	0.7	1.5	11875215 Skyline Trail
+foot-hiking	305	trail	5.6	5.5	0.0	0.2	12297145 Kays Creek Parkway
+foot-hiking	580	medium	85.2	86.3	0.1	2.6	11721467 Millennium Trail
+cycling-mountain	161	trail	13.5	13.4	2.7	3.0	11721467 Millennium Trail
+cycling-regular	161	trail	13.5	13.4	2.7	3.0	11721467 Millennium Trail
+cycling-electric	161	trail	13.5	13.4	2.7	3.0	11721467 Millennium Trail
+foot-hiking	131	trail	1.6	1.6	0.0	0.0	11700173 Crosstown Trail
+foot-hiking	449	medium	33.4	33.3	0.0	0.9	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	529	medium	51.4	50.0	0.0	1.3	18232311 SR-177 Trail
+cycling-mountain	90	trail	1.4	1.4	0.4	0.4	11277322 Bicentennial Trail
+foot-hiking	246	trail	31.3	31.2	13.5	14.1	11875212 North Skyline Trail
+foot-hiking	530	medium	61.6	58.1	0.0	1.3	18232311 SR-177 Trail
+foot-hiking	350	trail	2.9	2.9	0.9	1.0	12418363 Howard Slough Trail
+foot-hiking	339	trail	2.2	2.2	1.1	1.1	12384367 Bluff Trail
+foot-hiking	437	medium	31.4	31.4	1.3	1.9	11721468 Olympic Parkway Trail
+foot-hiking	112	trail	23.5	23.5	2.6	3.1	11553279 Bonneville Shoreline Trail - Box Elder
+foot-hiking	453	medium	101.2	97.7	1.8	3.4	18232311 SR-177 Trail
+cycling-road	288	trail	1.8	1.8	0.3	0.4	10657432 Bonneville Shoreline Trail
+foot-hiking	136	trail	19.6	19.6	0.4	0.8	11701127 Utah Lake Shoreline Trail
+foot-hiking	467	medium	54.6	54.5	0.0	0.9	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	137	trail	14.4	14.5	0.7	0.9	11701127 Utah Lake Shoreline Trail
+cycling-road	112	trail	22.9	22.8	1.8	2.1	11553279 Bonneville Shoreline Trail - Box Elder
+foot-hiking	138	trail	14.6	14.6	0.4	0.6	11701127 Utah Lake Shoreline Trail
+foot-walking	336	trail	10.9	10.7	2.4	2.5	18232311 SR-177 Trail
+foot-hiking	413	medium	89.8	86.4	0.0	1.3	18232311 SR-177 Trail
+foot-hiking	540	medium	91.1	87.7	0.0	1.3	18232311 SR-177 Trail
+cycling-mountain	383	trail	15.2	15.2	2.9	3.1	12384367 Bluff Trail
+foot-hiking	5	trail	13.8	13.8	1.1	1.2	913495 Centennial Trail
+foot-hiking	504	medium	118.5	116.0	1.9	3.3	18232311 SR-177 Trail
+cycling-electric	449	medium	33.7	33.5	0.0	0.5	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	428	medium	54.8	52.9	0.0	0.6	12006402 Buffalo Ranch Trail
+cycling-mountain	91	trail	2.9	2.8	0.8	0.8	11277322 Bicentennial Trail
+cycling-road	441	medium	69.4	69.5	0.1	0.9	10657432 Bonneville Shoreline Trail
+cycling-mountain	371	trail	4.5	4.4	2.1	2.1	16129090 Clinton Canal Trail
+cycling-electric	371	trail	4.5	4.4	1.9	1.9	16129090 Clinton Canal Trail
+cycling-regular	371	trail	4.5	4.4	1.9	1.9	16129090 Clinton Canal Trail
+foot-hiking	587	medium	66.9	65.9	1.7	2.3	12006402 Buffalo Ranch Trail
+foot-hiking	218	trail	3.5	3.4	1.9	1.9	11842117 Ogden Canyon Overlook Trail
+foot-walking	218	trail	3.5	3.4	1.9	1.9	11842117 Ogden Canyon Overlook Trail
+foot-hiking	475	medium	58.0	56.6	0.0	0.5	12006402 Buffalo Ranch Trail
+cycling-road	558	medium	93.6	95.4	0.8	1.6	10657432 Bonneville Shoreline Trail
+cycling-electric	118	trail	17.4	15.6	0.4	0.5	11553279 Bonneville Shoreline Trail - Box Elder
+cycling-regular	118	trail	17.4	15.6	0.4	0.5	11553279 Bonneville Shoreline Trail - Box Elder
+cycling-regular	22	trail	60.8	59.7	0.5	0.9	10657432 Bonneville Shoreline Trail
+cycling-road	440	medium	96.9	97.0	0.1	0.9	10657432 Bonneville Shoreline Trail
+foot-hiking	174	trail	0.7	0.7	0.2	0.2	11721468 Olympic Parkway Trail
+foot-hiking	513	medium	36.9	37.3	0.4	0.7	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	526	medium	49.0	49.1	0.0	0.4	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	515	medium	72.4	72.5	5.5	6.0	12312928 McGriff Canal Trail
+cycling-mountain	250	trail	7.3	7.3	3.1	3.2	11875215 Skyline Trail
+cycling-electric	250	trail	7.3	7.3	3.5	3.5	11875215 Skyline Trail
+cycling-regular	250	trail	7.3	7.3	3.5	3.5	11875215 Skyline Trail
+foot-hiking	493	medium	34.3	33.7	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-hiking	466	medium	118.4	117.3	0.6	1.3	12006402 Buffalo Ranch Trail
+cycling-mountain	366	trail	2.9	2.7	0.4	0.4	11277323 Cutler Creek Trail
+cycling-mountain	248	trail	9.0	9.0	3.6	3.7	11875215 Skyline Trail
+foot-hiking	552	medium	29.7	30.0	0.0	0.2	10657432 Bonneville Shoreline Trail
+cycling-electric	248	trail	9.0	9.0	4.0	4.0	11875215 Skyline Trail
+cycling-regular	248	trail	9.0	9.0	4.0	4.0	11875215 Skyline Trail
+foot-hiking	427	medium	39.1	38.0	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-walking	211	trail	2.6	2.5	1.6	1.5	11806687 21st Street Pond Trail
+cycling-road	22	trail	54.1	53.5	0.2	0.5	11553279 Bonneville Shoreline Trail - Box Elder
+foot-walking	493	medium	32.9	32.3	0.0	0.2	10657432 Bonneville Shoreline Trail
+cycling-electric	22	trail	60.8	60.1	0.5	0.7	11553279 Bonneville Shoreline Trail - Box Elder
+foot-hiking	506	medium	78.0	78.3	0.6	0.9	11721468 Olympic Parkway Trail
+cycling-mountain	360	trail	3.4	3.5	1.1	1.2	913495 Centennial Trail
+foot-hiking	598	long	190.1	190.7	7.8	8.7	11721467 Millennium Trail
+foot-walking	427	medium	37.4	36.8	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-walking	533	medium	45.4	44.5	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-hiking	533	medium	45.6	44.7	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-walking	536	medium	47.9	47.1	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-hiking	536	medium	48.0	47.2	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-hiking	213	trail	4.2	4.2	2.7	2.7	11842117 Ogden Canyon Overlook Trail
+foot-walking	213	trail	4.2	4.2	2.7	2.7	11842117 Ogden Canyon Overlook Trail
+cycling-electric	251	trail	14.1	14.1	6.5	6.6	11875215 Skyline Trail
+cycling-regular	251	trail	14.1	14.1	6.5	6.6	11875215 Skyline Trail
+foot-hiking	135	trail	21.0	20.8	0.2	0.2	11701127 Utah Lake Shoreline Trail
+foot-hiking	400	medium	23.1	22.9	0.3	0.4	11701127 Utah Lake Shoreline Trail
+cycling-road	4	trail	9.3	9.4	0.3	0.3	11545878 Bonneville Shoreline Trail - Weber
+foot-hiking	63	trail	2.7	2.7	0.0	0.1	11277323 Cutler Creek Trail
+foot-hiking	414	medium	129.7	130.0	2.3	2.6	11721468 Olympic Parkway Trail
+foot-walking	153	trail	10.3	10.3	0.7	0.7	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	268	trail	3.5	3.5	0.1	0.1	12006402 Buffalo Ranch Trail
+foot-hiking	153	trail	10.8	10.8	0.7	0.7	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	219	trail	4.6	4.6	2.5	2.5	11842118 Sardine Creek Trail
+foot-walking	219	trail	4.6	4.6	2.5	2.5	11842118 Sardine Creek Trail
+foot-hiking	133	trail	33.1	32.9	0.2	0.2	11701127 Utah Lake Shoreline Trail
+foot-hiking	407	medium	77.4	77.7	0.0	0.2	10657432 Bonneville Shoreline Trail
+foot-walking	18	trail	1.6	1.6	0.2	0.2	9721663 Whiptail
+foot-hiking	603	long	335.5	334.3	0.0	0.6	12006402 Buffalo Ranch Trail
+cycling-electric	391	trail	2.2	2.2	0.2	0.2	19376748 Mantua Reservoir
+cycling-road	25	trail	77.5	77.7	0.0	0.1	11545878 Bonneville Shoreline Trail - Weber
+foot-hiking	139	trail	32.0	31.9	0.1	0.2	11701127 Utah Lake Shoreline Trail
+foot-walking	20	trail	1.8	1.8	0.2	0.2	9721663 Whiptail
+foot-hiking	563	medium	49.6	49.4	0.3	0.4	11701127 Utah Lake Shoreline Trail
+foot-hiking	156	trail	27.9	27.9	3.3	3.3	11704408 Bonneville Shoreline Trail - Utah
+foot-hiking	186	trail	4.6	4.5	1.7	1.7	11806682 Upper Wheeler Creek Trail
+cycling-electric	395	trail	3.3	3.3	0.2	0.2	19376748 Mantua Reservoir
+cycling-mountain	548	medium	74.4	74.4	0.9	1.0	11721467 Millennium Trail
+cycling-electric	392	trail	3.5	3.5	0.2	0.2	19376748 Mantua Reservoir
+foot-hiking	154	trail	36.2	36.2	3.3	3.4	11704408 Bonneville Shoreline Trail - Utah
+foot-hiking	129	trail	1.9	1.9	0.2	0.2	11700173 Crosstown Trail
+cycling-regular	548	medium	84.3	84.3	0.9	1.0	11721467 Millennium Trail
+cycling-electric	548	medium	84.5	84.5	0.9	1.0	11721467 Millennium Trail
+foot-hiking	149	trail	5.8	6.3	0.0	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-electric	504	medium	117.0	116.5	1.4	1.5	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-regular	504	medium	117.0	116.5	1.4	1.5	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-electric	498	medium	117.0	116.5	0.0	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-regular	498	medium	117.0	116.5	0.0	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-electric	414	medium	128.7	128.3	0.9	1.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-regular	414	medium	128.7	128.3	0.9	1.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	214	trail	3.4	3.4	0.9	0.9	11842117 Ogden Canyon Overlook Trail
+foot-hiking	214	trail	3.6	3.5	0.9	0.9	11842117 Ogden Canyon Overlook Trail
+foot-hiking	579	medium	21.3	21.3	0.0	0.0	11700173 Crosstown Trail
+foot-hiking	144	trail	24.9	24.9	0.0	0.1	11704328 Bonneville Shoreline Trail - Davis
+cycling-regular	598	long	213.2	212.8	5.9	6.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-electric	598	long	213.5	213.1	5.9	6.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	186	trail	4.6	4.6	1.2	1.1	11806682 Upper Wheeler Creek Trail
+foot-hiking	140	trail	38.8	38.8	6.7	6.8	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	75	trail	1.2	1.1	0.1	0.1	11277187 Cutler's Twist
+foot-hiking	510	medium	56.5	56.5	0.0	0.0	11700173 Crosstown Trail
+foot-hiking	538	medium	50.7	50.8	0.1	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	596	long	392.1	392.1	0.9	1.0	11721467 Millennium Trail
+foot-hiking	150	trail	52.3	52.4	0.1	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	481	medium	89.5	89.5	0.5	0.5	11721468 Olympic Parkway Trail
+foot-hiking	495	medium	70.8	70.9	0.1	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	426	medium	76.0	76.0	0.1	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	482	medium	78.3	78.3	0.1	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	460	medium	83.5	83.6	0.1	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	446	medium	105.1	105.2	0.6	0.6	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	547	medium	129.2	129.2	0.6	0.6	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	468	medium	142.5	142.6	0.6	0.6	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-hiking	593	medium	185.2	185.3	0.6	0.6	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	598	long	176.9	176.8	3.3	3.3	11721467 Millennium Trail
+foot-hiking	606	long	322.8	322.8	0.1	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	453	medium	95.3	95.3	1.0	1.0	18232311 SR-177 Trail
+cycling-mountain	610	long	268.9	268.9	3.5	3.5	913495 Centennial Trail
+cycling-mountain	564	medium	37.9	37.9	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	510	medium	56.4	56.4	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	524	medium	61.5	61.5	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	465	medium	64.0	64.0	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	557	medium	66.8	66.8	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	444	medium	66.9	66.9	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	571	medium	67.7	67.7	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	450	medium	68.8	68.7	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	438	medium	69.5	69.5	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	410	medium	82.0	82.0	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	582	medium	94.8	94.7	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	518	medium	97.1	97.1	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	447	medium	100.5	100.5	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	424	medium	102.7	102.7	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	535	medium	111.4	111.4	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	406	medium	49.2	49.2	0.0	0.0	None
+cycling-mountain	427	medium	37.0	37.0	0.0	0.0	None
+cycling-mountain	448	medium	88.5	88.5	0.0	0.0	None
+cycling-mountain	452	medium	91.5	91.5	0.0	0.0	None
+cycling-mountain	493	medium	32.3	32.2	0.0	0.0	None
+cycling-mountain	519	medium	71.3	71.3	0.0	0.0	None
+cycling-mountain	542	medium	68.2	68.2	0.0	0.0	None
+cycling-mountain	554	medium	51.1	51.1	0.0	0.0	None
+cycling-mountain	559	medium	50.9	50.8	0.0	0.0	None
+cycling-mountain	588	medium	23.3	23.3	0.0	0.0	None
+foot-hiking	272	trail	1.2	1.2	0.0	0.0	None
+foot-hiking	611	long	191.5	191.5	5.5	5.5	10657432 Bonneville Shoreline Trail
+foot-hiking	612	long	126.1	126.1	0.0	0.0	11700173 Crosstown Trail
+foot-walking	424	medium	104.1	104.1	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	447	medium	99.1	99.1	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	512	medium	84.8	84.8	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	423	medium	70.4	70.4	0.2	0.2	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	454	medium	73.8	73.8	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	519	medium	68.6	68.6	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	450	medium	67.5	67.5	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	557	medium	65.3	65.3	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	451	medium	55.1	55.1	0.2	0.2	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	542	medium	63.1	63.1	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	571	medium	63.1	63.2	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	465	medium	61.1	61.1	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	559	medium	49.3	49.3	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	554	medium	48.2	48.2	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	406	medium	45.6	45.6	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	568	medium	41.8	41.9	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	564	medium	36.2	36.2	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	580	medium	84.6	84.6	0.3	0.3	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	439	medium	30.4	30.4	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	523	medium	30.4	30.4	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	474	medium	33.0	33.0	0.1	0.1	12312815 Mae's Way
+foot-walking	588	medium	21.8	21.8	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-electric	25	trail	88.1	88.1	5.1	5.1	913495 Centennial Trail
+cycling-regular	25	trail	88.1	88.1	5.1	5.1	913495 Centennial Trail
+foot-walking	518	medium	94.3	94.3	1.7	1.7	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	607	long	168.8	168.8	4.4	4.4	12021975 North Ogden Canyon Trail
+foot-walking	510	medium	54.2	54.2	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	606	long	275.0	274.9	0.0	0.0	None
+cycling-electric	214	trail	3.5	3.5	0.9	0.9	11842117 Ogden Canyon Overlook Trail
+cycling-mountain	214	trail	3.5	3.5	0.9	0.9	11842117 Ogden Canyon Overlook Trail
+cycling-regular	214	trail	3.5	3.5	0.9	0.9	11842117 Ogden Canyon Overlook Trail
+foot-walking	1	trail	7.7	7.7	1.0	1.0	913495 Centennial Trail
+foot-walking	108	trail	11.8	11.8	0.7	0.7	12312928 McGriff Canal Trail
+cycling-road	407	medium	80.7	80.3	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-electric	213	trail	4.2	4.2	2.7	2.7	11842117 Ogden Canyon Overlook Trail
+cycling-mountain	213	trail	4.2	4.2	2.7	2.7	11842117 Ogden Canyon Overlook Trail
+cycling-regular	213	trail	4.2	4.2	2.7	2.7	11842117 Ogden Canyon Overlook Trail
+cycling-mountain	446	medium	97.6	97.5	0.0	0.0	None
+cycling-mountain	23	trail	10.3	10.3	1.3	1.3	11704328 Bonneville Shoreline Trail - Davis
+cycling-road	425	medium	61.5	61.1	0.0	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	460	medium	75.9	75.8	0.0	0.0	None
+cycling-mountain	482	medium	69.9	69.9	0.0	0.0	None
+cycling-mountain	426	medium	69.2	69.1	0.0	0.0	None
+cycling-mountain	538	medium	47.0	47.0	0.0	0.0	None
+foot-walking	144	trail	23.5	23.5	0.2	0.1	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	438	medium	66.9	66.7	0.0	0.0	None
+foot-walking	444	medium	64.5	64.4	0.0	0.0	None
+foot-walking	524	medium	63.1	63.0	0.0	0.0	None
+foot-walking	318	trail	3.5	3.5	0.8	0.8	12312928 McGriff Canal Trail
+foot-walking	593	medium	180.6	180.6	0.3	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	138	trail	14.3	14.3	0.4	0.4	11701127 Utah Lake Shoreline Trail
+foot-walking	137	trail	14.1	14.2	0.7	0.7	11701127 Utah Lake Shoreline Trail
+cycling-mountain	585	medium	122.3	121.9	0.2	0.0	None
+foot-walking	468	medium	141.2	141.2	0.3	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	407	medium	88.2	88.2	2.5	2.4	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	547	medium	125.3	125.3	0.3	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	139	trail	31.5	31.6	0.2	0.1	11701127 Utah Lake Shoreline Trail
+cycling-mountain	6	trail	5.9	5.9	2.3	2.2	11545878 Bonneville Shoreline Trail - Weber
+foot-walking	466	medium	113.5	113.5	0.3	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	578	medium	88.2	87.8	0.2	0.0	None
+foot-walking	446	medium	103.2	103.2	0.3	0.1	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	539	medium	82.8	82.4	0.2	0.0	None
+cycling-mountain	541	medium	75.7	75.2	0.2	0.0	None
+foot-walking	508	medium	93.2	93.2	0.2	0.0	11700173 Crosstown Trail
+cycling-mountain	458	medium	70.4	69.9	0.2	0.0	None
+foot-walking	561	medium	80.4	80.4	0.2	0.0	11700173 Crosstown Trail
+foot-walking	488	medium	79.1	79.1	0.2	0.0	11700173 Crosstown Trail
+foot-walking	463	medium	77.5	77.5	0.2	0.0	11700173 Crosstown Trail
+cycling-mountain	479	medium	62.3	61.8	0.2	0.0	None
+foot-walking	63	trail	2.7	2.7	0.1	0.0	11277323 Cutler Creek Trail
+cycling-mountain	503	medium	56.1	55.6	0.2	0.0	None
+foot-walking	412	medium	68.8	68.8	0.2	0.0	11700173 Crosstown Trail
+cycling-electric	140	trail	45.5	43.5	0.7	0.6	11704328 Bonneville Shoreline Trail - Davis
+cycling-mountain	565	medium	92.2	94.9	3.1	2.9	18232311 SR-177 Trail
+cycling-mountain	522	medium	51.1	50.7	0.2	0.0	None
+cycling-mountain	505	medium	50.7	50.3	0.2	0.0	None
+foot-walking	21	trail	60.1	60.1	0.4	0.2	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	573	medium	92.8	92.8	0.5	0.2	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	27	trail	5.4	5.4	0.0	0.0	11206922 Red Hills Parkway
+cycling-electric	418	medium	105.6	105.3	8.4	8.0	913495 Centennial Trail
+cycling-electric	142	trail	33.8	31.6	0.6	0.4	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	548	medium	81.4	81.7	1.4	1.1	11704408 Bonneville Shoreline Trail - Utah
+cycling-electric	594	medium	101.1	100.8	8.4	8.0	11545878 Bonneville Shoreline Trail - Weber
+cycling-regular	142	trail	33.8	32.3	0.6	0.4	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	37	trail	4.7	4.7	1.0	1.0	11207094 SR-18 Bike Path
+cycling-electric	197	trail	3.1	3.0	2.1	2.1	11806684 East Fork Wheeler Creek Trail
+cycling-electric	555	medium	93.9	93.5	8.4	8.0	11545878 Bonneville Shoreline Trail - Weber
+foot-walking	401	medium	69.5	69.6	0.5	0.2	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	373	trail	1.5	1.5	0.0	0.0	None
+foot-walking	563	medium	48.9	49.5	0.4	0.1	11701127 Utah Lake Shoreline Trail
+foot-walking	436	medium	66.0	66.0	0.5	0.2	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	551	medium	32.1	31.6	0.2	0.0	None
+foot-walking	5	trail	13.8	13.8	1.1	1.0	913495 Centennial Trail
+cycling-mountain	512	medium	88.9	89.6	0.4	0.0	None
+cycling-mountain	568	medium	44.6	44.0	0.3	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	21	trail	61.0	60.9	2.6	2.2	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	586	medium	84.7	70.3	0.5	0.0	None
+cycling-electric	198	trail	2.8	2.8	1.2	1.2	11806684 East Fork Wheeler Creek Trail
+foot-walking	500	medium	85.4	85.4	0.5	0.0	None
+foot-walking	610	long	263.5	261.1	6.1	4.5	12021975 North Ogden Canyon Trail
+foot-walking	133	trail	32.5	33.1	0.2	0.0	11701127 Utah Lake Shoreline Trail
+foot-walking	506	medium	77.9	78.2	0.8	0.3	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	560	medium	79.8	79.8	0.5	0.0	None
+cycling-electric	200	trail	2.5	2.5	1.0	1.0	11806684 East Fork Wheeler Creek Trail
+foot-walking	22	trail	50.6	50.6	8.9	8.5	11553279 Bonneville Shoreline Trail - Box Elder
+cycling-mountain	472	medium	119.6	119.5	2.2	1.4	11875215 Skyline Trail
+foot-walking	377	trail	26.8	27.0	0.5	0.3	12384424 Syracuse Trail
+cycling-mountain	513	medium	36.1	35.7	0.3	0.0	None
+cycling-mountain	467	medium	55.7	55.1	0.4	0.0	None
+cycling-mountain	77	trail	3.3	3.2	0.5	0.5	11277322 Bicentennial Trail
+cycling-electric	199	trail	1.6	1.6	1.1	1.1	11806683 Middle Fork Wheeler Creek Trail
+foot-walking	514	medium	75.5	71.0	0.6	0.0	None
+foot-walking	142	trail	28.2	28.3	1.3	1.1	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	598	long	188.2	185.9	7.0	5.3	11721467 Millennium Trail
+foot-walking	549	medium	44.7	46.4	0.4	0.0	None
+cycling-mountain	526	medium	49.5	48.9	0.4	0.0	None
+foot-walking	567	medium	58.0	58.0	0.5	0.0	None
+cycling-mountain	449	medium	30.5	30.5	0.3	0.0	None
+foot-walking	597	long	175.6	173.3	6.1	4.4	11875215 Skyline Trail
+foot-walking	608	long	254.0	254.6	2.4	0.0	None
+foot-walking	540	medium	86.5	86.7	0.8	0.0	11700173 Crosstown Trail
+foot-walking	413	medium	85.2	85.4	0.8	0.0	11700173 Crosstown Trail
+foot-walking	475	medium	54.6	54.6	0.5	0.0	None
+foot-walking	437	medium	31.3	31.5	1.3	1.0	11721467 Millennium Trail
+foot-walking	400	medium	22.6	22.9	0.4	0.1	11701127 Utah Lake Shoreline Trail
+foot-walking	453	medium	96.2	96.3	1.1	0.1	11700173 Crosstown Trail
+foot-walking	0	trail	16.5	16.5	1.9	1.8	12797455 Church Loop Trail
+foot-walking	118	trail	13.1	13.2	1.4	1.2	11553279 Bonneville Shoreline Trail - Box Elder
+foot-walking	513	medium	36.8	35.7	0.4	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	135	trail	20.5	20.8	0.2	0.0	11701127 Utah Lake Shoreline Trail
+cycling-mountain	299	trail	3.6	3.6	1.3	1.3	12021975 North Ogden Canyon Trail
+cycling-mountain	150	trail	53.9	54.0	0.6	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	335	trail	5.1	5.2	0.7	0.7	12340763 Hooper Slough Trail
+foot-walking	125	trail	3.0	3.0	0.1	0.1	12384424 Syracuse Trail
+foot-walking	418	medium	93.2	93.4	2.4	1.3	11545878 Bonneville Shoreline Trail - Weber
+cycling-mountain	44	trail	1.8	1.7	0.2	0.1	11277112 Cinch Trail
+cycling-road	562	medium	82.2	85.5	1.0	0.0	None
+cycling-road	188	trail	6.4	6.9	0.7	0.7	11806683 Middle Fork Wheeler Creek Trail
+cycling-regular	197	trail	3.1	3.1	2.2	2.1	11806684 East Fork Wheeler Creek Trail
+foot-walking	555	medium	85.3	85.5	2.4	1.3	11545878 Bonneville Shoreline Trail - Weber
+cycling-mountain	523	medium	32.1	32.9	0.4	0.0	None
+foot-walking	462	medium	100.5	99.3	1.4	0.0	None
+foot-walking	112	trail	23.2	23.2	2.6	2.3	11553279 Bonneville Shoreline Trail - Box Elder
+foot-walking	530	medium	57.0	57.1	0.8	0.0	11700173 Crosstown Trail
+foot-walking	515	medium	72.2	72.3	5.5	4.4	12021975 North Ogden Canyon Trail
+foot-walking	159	trail	16.3	16.3	0.6	0.3	11704408 Bonneville Shoreline Trail - Utah
+foot-walking	408	medium	32.4	32.4	0.5	0.0	None
+cycling-mountain	75	trail	1.3	1.2	0.3	0.2	11277323 Cutler Creek Trail
+foot-walking	115	trail	20.1	20.1	1.2	0.9	11553279 Bonneville Shoreline Trail - Box Elder
+cycling-mountain	251	trail	14.1	14.0	6.2	5.9	11875214 South Skyline Trail
+cycling-regular	198	trail	2.8	2.8	1.3	1.2	11806684 East Fork Wheeler Creek Trail
+foot-walking	414	medium	129.1	127.2	2.5	0.3	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	226	trail	16.1	16.0	7.6	7.3	11875212 North Skyline Trail
+cycling-road	390	trail	3.4	4.2	0.2	0.1	19376748 Mantua Reservoir
+cycling-mountain	441	medium	48.5	48.3	2.9	2.1	11875215 Skyline Trail
+foot-walking	565	medium	93.4	91.0	1.8	0.2	10657432 Bonneville Shoreline Trail
+foot-walking	498	medium	112.5	110.3	2.3	0.3	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	490	medium	111.8	109.5	2.3	0.3	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	582	medium	92.7	90.5	1.7	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	592	medium	92.2	89.9	1.7	0.0	None
+foot-walking	574	medium	28.3	28.3	0.5	0.0	None
+foot-walking	167	trail	5.4	5.5	0.1	0.0	11721467 Millennium Trail
+cycling-regular	200	trail	2.6	2.5	1.1	1.0	11806684 East Fork Wheeler Creek Trail
+foot-walking	562	medium	86.2	83.9	1.7	0.0	None
+cycling-mountain	58	trail	1.8	1.7	0.2	0.2	11277112 Cinch Trail
+foot-walking	448	medium	85.1	83.6	1.7	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	109	trail	15.5	15.2	1.6	1.2	12021975 North Ogden Canyon Trail
+foot-walking	337	trail	3.9	3.8	0.6	0.5	12384367 Bluff Trail
+foot-walking	116	trail	14.8	14.9	1.3	1.0	11553279 Bonneville Shoreline Trail - Box Elder
+foot-walking	471	medium	74.9	72.6	1.7	0.0	None
+foot-walking	246	trail	29.8	29.8	7.5	6.8	11875214 South Skyline Trail
+cycling-mountain	59	trail	1.5	1.3	0.2	0.2	11277113 Mule Shoe Trail
+cycling-mountain	577	medium	68.7	67.8	1.6	0.0	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	396	medium	71.6	69.3	1.7	0.0	None
+foot-walking	570	medium	71.6	69.2	1.7	0.0	None
+foot-walking	504	medium	118.6	116.5	3.3	0.4	12384367 Bluff Trail
+cycling-regular	199	trail	1.6	1.6	1.1	1.1	11806683 Middle Fork Wheeler Creek Trail
+foot-walking	577	medium	67.3	65.0	1.7	0.0	None
+foot-walking	431	medium	68.3	66.9	3.6	1.8	11721467 Millennium Trail
+foot-walking	131	trail	1.6	1.6	0.0	0.0	None
+foot-walking	566	medium	63.6	61.4	1.7	0.0	None
+foot-walking	587	medium	63.6	61.3	1.7	0.0	None
+cycling-mountain	146	trail	24.0	23.8	8.2	7.5	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	155	trail	24.2	24.3	1.0	0.2	11704408 Bonneville Shoreline Trail - Utah
+foot-walking	594	medium	90.2	88.1	4.1	1.3	11545878 Bonneville Shoreline Trail - Weber
+cycling-mountain	144	trail	26.9	26.6	3.6	2.6	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	119	trail	5.7	5.9	0.5	0.3	12384424 Syracuse Trail
+foot-walking	121	trail	4.7	4.7	0.3	0.1	12384424 Syracuse Trail
+cycling-mountain	154	trail	36.4	36.6	1.5	0.2	10657432 Bonneville Shoreline Trail
+cycling-mountain	159	trail	16.2	16.1	0.9	0.4	11704408 Bonneville Shoreline Trail - Utah
+foot-walking	525	medium	43.5	42.0	1.7	0.0	None
+foot-walking	441	medium	45.8	46.0	3.1	1.3	12021975 North Ogden Canyon Trail
+foot-walking	141	trail	6.5	6.6	0.7	0.5	11704328 Bonneville Shoreline Trail - Davis
+foot-walking	226	trail	16.0	16.1	7.3	6.6	11875212 North Skyline Trail
+foot-walking	24	trail	39.4	38.5	2.3	0.4	11704328 Bonneville Shoreline Trail - Davis
+foot-hiking	349	trail	1.5	1.4	0.1	0.1	12384367 Bluff Trail
+foot-walking	349	trail	1.5	1.4	0.1	0.1	12384367 Bluff Trail
+foot-walking	235	trail	4.3	4.3	1.0	0.8	11875213 Lewis Peak Trail
+cycling-mountain	230	trail	5.4	5.3	2.3	1.9	11875212 North Skyline Trail
+foot-walking	14	trail	4.2	4.2	1.6	1.4	9721663 Whiptail
+cycling-mountain	25	trail	76.0	76.0	6.8	2.6	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	168	trail	5.6	5.9	0.7	0.4	11721468 Olympic Parkway Trail
+foot-walking	386	trail	0.8	0.8	0.4	0.3	18907608 South Ogden Nature Trail
+foot-walking	233	trail	5.2	5.3	1.4	1.1	11875213 Lewis Peak Trail
+foot-walking	154	trail	35.8	36.5	2.8	0.4	11704408 Bonneville Shoreline Trail - Utah
+foot-walking	169	trail	4.4	4.6	0.5	0.2	11721468 Olympic Parkway Trail
+foot-walking	380	trail	12.7	13.8	1.0	0.2	12384367 Bluff Trail
+foot-walking	31	trail	3.0	3.1	0.4	0.2	11206922 Red Hills Parkway
+foot-walking	313	trail	2.2	2.2	0.2	0.0	None
+foot-walking	301	trail	12.5	12.8	2.0	1.1	18232311 SR-177 Trail
+foot-walking	146	trail	23.1	23.5	4.9	3.1	11704328 Bonneville Shoreline Trail - Davis
+cycling-mountain	378	trail	22.9	23.1	5.0	3.2	18232311 SR-177 Trail
+foot-walking	44	trail	1.7	1.8	0.1	0.0	None
+foot-walking	47	trail	1.7	1.7	0.4	0.3	11277112 Cinch Trail
+cycling-mountain	108	trail	12.1	11.8	1.4	0.4	11545878 Bonneville Shoreline Trail - Weber
+cycling-electric	184	trail	2.2	2.0	0.9	0.6	11806682 Upper Wheeler Creek Trail
+foot-walking	6	trail	5.8	5.9	1.9	1.5	913495 Centennial Trail
+cycling-mountain	24	trail	42.4	41.5	5.4	1.3	11704351 Bonneville Shoreline Trail - Salt Lake
+foot-walking	41	trail	1.1	1.1	0.3	0.2	11277056 Pipeline Trail
+foot-walking	320	trail	1.2	1.2	0.8	0.6	12312928 McGriff Canal Trail
+cycling-regular	267	trail	2.8	2.8	0.7	0.4	12006402 Buffalo Ranch Trail
+foot-walking	129	trail	1.9	1.9	0.4	0.2	11700173 Crosstown Trail
+foot-walking	165	trail	4.7	4.8	0.7	0.2	11721468 Olympic Parkway Trail
+cycling-mountain	61	trail	2.8	2.5	0.7	0.3	11277114 Mule Ear Trail
+foot-walking	390	trail	2.7	2.7	1.2	0.8	19376748 Mantua Reservoir
+foot-walking	156	trail	27.7	28.6	4.0	0.5	11704408 Bonneville Shoreline Trail - Utah
+foot-hiking	222	trail	5.6	5.2	2.8	1.9	11842118 Sardine Creek Trail
+foot-walking	127	trail	1.8	1.8	0.3	0.0	11700173 Crosstown Trail
+cycling-mountain	42	trail	1.9	1.7	0.3	0.1	11277114 Mule Ear Trail
+foot-walking	54	trail	1.8	2.0	0.4	0.1	11277113 Mule Shoe Trail
+foot-walking	289	trail	6.7	6.5	2.1	1.1	12021949 Bonneville Shoreline Trail - Cache
+foot-walking	140	trail	40.6	41.8	7.0	1.2	11704351 Bonneville Shoreline Trail - Salt Lake
+cycling-mountain	51	trail	2.1	1.8	0.3	0.0	None
+cycling-mountain	273	trail	1.8	1.8	0.3	0.0	None
+foot-walking	344	trail	3.4	3.4	0.5	0.0	12384424 Syracuse Trail
+foot-walking	56	trail	1.8	1.9	0.4	0.1	11277113 Mule Shoe Trail
+foot-walking	236	trail	2.7	2.8	0.9	0.5	11875213 Lewis Peak Trail
+cycling-electric	267	trail	2.8	3.0	0.7	0.3	12006402 Buffalo Ranch Trail
+cycling-mountain	109	trail	15.9	14.7	3.3	0.7	12021975 North Ogden Canyon Trail
+foot-walking	238	trail	1.4	1.4	0.4	0.2	11875213 Lewis Peak Trail
+cycling-mountain	63	trail	3.2	2.7	0.6	0.0	11277323 Cutler Creek Trail
+foot-walking	383	trail	15.3	18.4	2.9	0.4	11643841 SR-193 Trail
+foot-walking	308	trail	2.6	3.0	0.4	0.0	None
+foot-walking	291	trail	5.2	5.3	2.0	1.2	12021949 Bonneville Shoreline Trail - Cache
+cycling-mountain	379	trail	10.5	10.7	2.2	0.4	18232311 SR-177 Trail
+foot-walking	356	trail	2.0	2.0	0.4	0.0	None
+foot-walking	352	trail	1.8	1.9	0.4	0.0	12418363 Howard Slough Trail
+foot-walking	163	trail	2.0	2.1	0.6	0.2	11721467 Millennium Trail
+foot-walking	43	trail	1.4	1.3	0.3	0.1	11277112 Cinch Trail
+cycling-mountain	294	trail	4.0	3.9	2.2	1.3	11875215 Skyline Trail
+cycling-mountain	73	trail	1.3	1.1	0.3	0.0	11277114 Mule Ear Trail
+cycling-mountain	267	trail	2.8	2.8	1.0	0.4	12006402 Buffalo Ranch Trail
+foot-walking	292	trail	6.0	6.0	2.5	1.2	12021949 Bonneville Shoreline Trail - Cache
+cycling-mountain	89	trail	2.9	3.1	1.3	0.7	11277300 North River Trail
+foot-walking	89	trail	2.9	3.1	1.3	0.7	11277300 North River Trail
+cycling-mountain	183	trail	0.9	0.9	0.2	0.0	11806682 Upper Wheeler Creek Trail
+cycling-mountain	87	trail	2.5	2.9	1.1	0.7	11277323 Cutler Creek Trail
+cycling-mountain	365	trail	2.7	2.8	1.2	0.6	11277300 North River Trail
+foot-walking	365	trail	2.7	2.8	1.2	0.6	11277300 North River Trail
+foot-walking	274	trail	1.5	1.7	0.4	0.0	12006420 Haight Creek Trail
+cycling-mountain	181	trail	5.6	5.7	2.8	1.5	11806682 Upper Wheeler Creek Trail
+foot-walking	290	trail	4.9	5.1	1.3	0.2	12021949 Bonneville Shoreline Trail - Cache
+foot-walking	194	trail	5.1	4.6	3.1	1.7	11806683 Middle Fork Wheeler Creek Trail
+foot-walking	19	trail	5.1	4.7	1.6	0.4	9721663 Whiptail
+cycling-mountain	0	trail	16.5	15.8	8.6	4.3	12797455 Church Loop Trail
+cycling-electric	182	trail	0.8	0.6	0.4	0.2	11806682 Upper Wheeler Creek Trail
+cycling-electric	183	trail	1.3	0.9	0.7	0.3	11806682 Upper Wheeler Creek Trail
+foot-walking	331	trail	2.1	2.3	0.5	0.0	12340763 Hooper Slough Trail
+foot-walking	288	trail	2.1	1.8	0.9	0.3	12021949 Bonneville Shoreline Trail - Cache
+foot-walking	371	trail	4.4	4.6	1.9	0.7	16129090 Clinton Canal Trail
+cycling-mountain	287	trail	21.0	21.3	11.1	5.5	12021949 Bonneville Shoreline Trail - Cache
+foot-walking	275	trail	1.2	1.4	0.3	0.0	12006420 Haight Creek Trail
+foot-walking	201	trail	0.9	1.0	0.4	0.1	11806686 Intermodal Hub Trail
+foot-walking	3	trail	4.6	5.1	1.9	0.6	913495 Centennial Trail
+foot-walking	126	trail	3.4	3.5	1.0	0.0	11700173 Crosstown Trail
+cycling-mountain	178	trail	2.4	2.4	0.9	0.2	11806682 Upper Wheeler Creek Trail
+foot-walking	350	trail	2.9	3.0	0.9	0.0	12418363 Howard Slough Trail
+cycling-mountain	296	trail	4.5	3.1	1.7	0.2	11875215 Skyline Trail
+foot-walking	284	trail	1.7	1.1	0.6	0.0	None
+foot-walking	372	trail	3.1	3.3	1.2	0.1	16129090 Clinton Canal Trail
+cycling-mountain	246	trail	31.3	31.9	14.4	3.0	11277323 Cutler Creek Trail
+foot-walking	315	trail	8.1	8.9	3.8	0.9	12312928 McGriff Canal Trail
+foot-walking	261	trail	1.1	1.1	0.7	0.2	11983879 Kingfisher Wetland Trail
+foot-walking	161	trail	13.4	14.1	5.5	0.2	11721468 Olympic Parkway Trail
+cycling-mountain	4	trail	8.6	8.1	3.9	0.4	913495 Centennial Trail
+foot-walking	166	trail	4.7	4.8	2.2	0.2	11721468 Olympic Parkway Trail
+foot-hiking	260	trail	0.5	0.5	0.4	0.1	11983879 Kingfisher Wetland Trail
+foot-walking	260	trail	0.5	0.5	0.4	0.1	11983879 Kingfisher Wetland Trail
+foot-walking	287	trail	20.9	23.1	11.5	1.2	12021949 Bonneville Shoreline Trail - Cache
+
+cycling-electric: 44 recommended routes changed, a larger share on the trails in 18, a smaller one in 7
+cycling-mountain: 111 recommended routes changed, a larger share on the trails in 9, a smaller one in 49
+cycling-regular: 31 recommended routes changed, a larger share on the trails in 16, a smaller one in 5
+cycling-road: 22 recommended routes changed, a larger share on the trails in 14, a smaller one in 3
+foot-hiking: 165 recommended routes changed, a larger share on the trails in 120, a smaller one in 3
+foot-walking: 208 recommended routes changed, a larger share on the trails in 9, a smaller one in 128

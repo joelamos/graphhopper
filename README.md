@@ -38,7 +38,7 @@ The parsers alone gave the same result for 854,976 combinations of up to three `
 
 The ratings are the ones openrouteservice already has for every cycling and hiking route. The patch only applies them to trails that were left out. So `foot-walking` treats the trails with lists like all other hiking routes now, which means that it follows them less often than before.
 
-- The requests were chosen to be near these trails, so the share of changed routes says nothing about ordinary requests. In Germany, where the trips between random streets weren't chosen that way, 0 of 1,400 `recommended` routes of 15–80 km and 2 of 310 routes of 80–300 km changed.
+- More than half of the requests were chosen to be along or near these trails, so the share of changed routes says nothing about ordinary requests. Between random streets in Germany, 0 of 1,400 `recommended` routes of 15–80 km and 2 of 310 routes of 80–300 km changed.
 - `shortest` routes never change: 0 of 9,448 in the three extracts.
 - Routes by options and distance: [summary.md](results/summary.md). Each changed route with its length on the trails: [Utah](results/trails-utah.tsv), [New Hampshire](results/trails-new-hampshire.tsv), [Germany](results/trails-germany.tsv).
 
@@ -65,11 +65,23 @@ No measurable difference in build time, memory, graph size or response time. Med
 
 ### Comparison with the public service
 
-@@LIVE@@
+The public openrouteservice (version 10.2.0) got 1,269 of the same requests: 1,092 in Germany, most of them 80–300 km long, and 177 along the trails in Utah.
+
+- **Routes that the patch changes in Utah:** the public service gives exactly the old route for 23 of 27, including both routes in [images](images). So these trails are missing there too.
+- **All routes:** 538 are the same as in the upstream build to the last coordinate, and 1,153 share at least 95% of their length with it.
+- **The differences don't come from the patch**, because they are between the public service and the *upstream* build. For all but 37 of the 1,269 requests, the patched build gives the same route as the upstream build.
+
+The reasons for the differences between the public service and the upstream build:
+
+- **Map data.** The public service has data from 6 to 20 December, depending on the profile, and this test has data from 21 December. The newer the public data, the more routes are the same: 3 of 50 long `recommended` routes for `cycling-regular` (6 December), 17 for `foot-walking` (13 December) and 33 for `foot-hiking` (20 December). In @@EDITED@@ of the @@DIFFERENT@@ different routes, a way, node or relation where the two part was edited in between.
+- **Elevation.** The public service returns elevations with fractions of a metre (230 of 351 points of a test route), while a build with the default configuration has whole metres. So it smooths or interpolates them. That influences the lengths of all ways, the speeds of the cycling profiles, and above all the option `easy slopes`.
+- **Snapping.** 6 `wheelchair` requests in Utah start or end 52–144 m from the nearest suitable way. The public service answers them, and the default configuration allows 50 m.
+
+@@REST@@ Every different route with the edits found there: [Germany](results/live-differences-germany.tsv), [Utah](results/live-differences-utah.tsv). The numbers by profile: [live.md](results/live.md).
 
 ### openrouteservice's own tests
 
-With the unmodified and with the patched `graphhopper-core`: 1,038 unit tests and 457 API tests on the Heidelberg extract, 0 failures, 5 skipped. The [logs' summaries](results/jobs) are in `tests-upstream` and `tests-patched`. The new tests of the parsers fail in 35 of 62 cases without the patch, and these 35 are the ones with a list.
+With the unmodified and with the patched `graphhopper-core`: 1,038 unit tests and 457 API tests on the Heidelberg extract, 0 failures, 5 skipped. Their summaries are in [tests-upstream](results/jobs/tests-upstream) and [tests-patched](results/jobs/tests-patched). Without the patch, 35 of the 62 new test cases for the parsers fail. All 35 have a list.
 
 ### Not tested
 
@@ -96,7 +108,7 @@ After that, both versions of the server answer the same requests ([trips.py](scr
 
 ## Reproduce it
 
-Fork `GIScience/graphhopper`, push this branch to the fork, and the workflow runs. [plan.json](plan.json) lists the extracts, profiles and builds. A complete run takes most of a day. `only: timing` in the commit message runs only the jobs whose name starts with `timing`, and `only: summary` only evaluates the newest results. The files in `results/` are the output of that last job, except `results/live`.
+Fork `GIScience/graphhopper`, push this branch to the fork, and the workflow runs. [plan.json](plan.json) lists the extracts, profiles and builds. A complete run takes most of a day. `only: timing` in the commit message runs only the jobs whose name starts with `timing`, and `only: summary` only evaluates the newest results. The files in `results/` are the output of that last job, except `results/live`, which holds the answers of the public service. All routes of the local servers and the logs are in the artifacts of the runs, which GitHub deletes after 30 days.
 
 To run a part of it on Linux with JDK 25, Maven and Python 3:
 

@@ -1,0 +1,61 @@
+1555 route relations, 59 with a list, 1496 without, 0 of those with leading or trailing whitespace
+relation	route	network	way members	name
+913495	bicycle;foot		146	Centennial Trail
+3393260	hiking;mtb	lwn	4	Red Canyon Rim Trail
+9721663	bicycle;foot	lcn	27	Whiptail
+10657432	bicycle;foot	rcn;rwn	572	Bonneville Shoreline Trail
+11206922	foot;bicycle	lwn	7	Red Hills Parkway
+11207094	bicycle;foot	lcn	9	SR-18 Bike Path
+11277056	foot;mtb	lwn	5	Pipeline Trail
+11277112	foot;mtb	lwn	2	Cinch Trail
+11277113	hiking;mtb	lwn	2	Mule Shoe Trail
+11277114	hiking;mtb	lwn	3	Mule Ear Trail
+11277132	foot;mtb	lwn	6	Connector Trail
+11277187	hiking;mtb	lwn	7	Cutler's Twist
+11277300	foot;mtb	lwn	4	North River Trail
+11277322	hiking;mtb	lwn	4	Bicentennial Trail
+11277323	foot;mtb	lwn	2	Cutler Creek Trail
+11277331	hiking;mtb	lwn	1	Bicentennial Middle Trail
+11545878	bicycle;foot		50	Bonneville Shoreline Trail - Weber
+11553279	bicycle;foot		68	Bonneville Shoreline Trail - Box Elder
+11643841	bicycle;foot		24	SR-193 Trail
+11700173	bicycle;foot		24	Crosstown Trail
+11701127	bicycle;foot		28	Utah Lake Shoreline Trail
+11704328	bicycle;foot		78	Bonneville Shoreline Trail - Davis
+11704351	bicycle;foot		156	Bonneville Shoreline Trail - Salt Lake
+11704408	bicycle;foot		66	Bonneville Shoreline Trail - Utah
+11721467	bicycle;foot		70	Millennium Trail
+11721468	bicycle;foot		16	Olympic Parkway Trail
+11806681	bicycle;foot		7	Icebox Canyon Trail
+11806682	bicycle;foot		7	Upper Wheeler Creek Trail
+11806683	bicycle;foot		5	Middle Fork Wheeler Creek Trail
+11806684	bicycle;foot		23	East Fork Wheeler Creek Trail
+11806686	bicycle;foot		6	Intermodal Hub Trail
+11806687	bicycle;foot		2	21st Street Pond Trail
+11842117	bicycle;foot		6	Ogden Canyon Overlook Trail
+11842118	bicycle;foot		3	Sardine Creek Trail
+11875212	bicycle;foot;motorcycle;horse		2	North Skyline Trail
+11875213	bicycle;foot;motorcycle;horse		1	Lewis Peak Trail
+11875214	bicycle;foot;motorcycle;horse		2	South Skyline Trail
+11875215	bicycle;foot;motorcycle;horse		5	Skyline Trail
+11875234	bicycle;foot		6	Coldwater Canyon Trail
+11983879	bicycle;foot		6	Kingfisher Wetland Trail
+12006402	bicycle;foot		47	Buffalo Ranch Trail
+12006420	bicycle;foot		20	Haight Creek Trail
+12021556	bicycle;foot		15	Bair Creek Trail
+12021949	bicycle;foot		24	Bonneville Shoreline Trail - Cache
+12021975	bicycle;foot		4	North Ogden Canyon Trail
+12297145	bicycle;foot		39	Kays Creek Parkway
+12312815	bicycle;foot		14	Mae's Way
+12312928	bicycle;foot		28	McGriff Canal Trail
+12313581	bicycle;foot		7	Weber Pathways Rail Trail
+12340763	bicycle;foot		36	Hooper Slough Trail
+12384367	bicycle;foot		52	Bluff Trail
+12384424	bicycle;foot		12	Syracuse Trail
+12418363	bicycle;foot		19	Howard Slough Trail
+12797455	bicycle;foot		2	Church Loop Trail
+13278640	hiking;mtb		5	Traildemic
+16129090	foot;bicycle		33	Clinton Canal Trail
+18232311	bicycle;foot		68	SR-177 Trail
+18907608	bicycle;foot		13	South Ogden Nature Trail
+19376748	bicycle;foot;		6	Mantua Reservoir

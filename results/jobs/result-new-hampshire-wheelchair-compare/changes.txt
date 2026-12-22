@@ -1,0 +1,8 @@
+nodes 525748, edges 635628, encoded values 27
+changed edges 169 on 113 ways
+changes per value {foot_network=169}
+transitions {foot_network MISSING -> LOCAL=134, foot_network MISSING -> REGIONAL=35}
+network on every edge {foot_network LOCAL -> LOCAL=2269, foot_network MISSING -> LOCAL=134, foot_network MISSING -> MISSING=629197, foot_network MISSING -> REGIONAL=35, foot_network NATIONAL -> NATIONAL=247, foot_network OTHER -> OTHER=3318, foot_network REGIONAL -> REGIONAL=428}
+bytes 139495953 and 139495953
+identical files [geometry, landmarks_wheelchair_recommended, landmarks_wheelchair_shortest, location_index, nodes, stamp.txt, string_index_keys, string_index_vals, subnetwork_landmarks_wheelchair_recommended, subnetwork_landmarks_wheelchair_shortest, turn_costs]
+different files [edges, graph_build_info.yml, properties]

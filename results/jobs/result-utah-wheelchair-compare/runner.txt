@@ -1,0 +1,6 @@
+runner: 4 x Neoverse-N2
+               total        used        free      shared  buff/cache   available
+Mem:           15941        1121       12914          48        2195       14820
+Swap:           3071           0        3071
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   40G  106G  28% /

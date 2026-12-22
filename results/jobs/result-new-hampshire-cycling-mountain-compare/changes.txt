@@ -1,0 +1,8 @@
+nodes 535908, edges 654989, encoded values 31
+changed edges 214 on 138 ways
+changes per value {bike_network=214, mtb_ors$priority=127, mtb_ors$waytype=14}
+transitions {bike_network MISSING -> LOCAL=29, bike_network MISSING -> OTHER=147, bike_network MISSING -> REGIONAL=38, mtb_ors$priority 0.42857142857142855 -> 0.7142857142857142=2, mtb_ors$priority 0.8571428571428571 -> 0.7142857142857142=125, mtb_ors$waytype 0 -> 2=5, mtb_ors$waytype 3 -> 2=9}
+network on every edge {bike_network LOCAL -> LOCAL=1409, bike_network MISSING -> LOCAL=29, bike_network MISSING -> MISSING=651057, bike_network MISSING -> OTHER=147, bike_network MISSING -> REGIONAL=38, bike_network NATIONAL -> NATIONAL=1098, bike_network OTHER -> OTHER=131, bike_network REGIONAL -> REGIONAL=1080}
+bytes 144738877 and 144738877
+identical files [conditional_access, conditional_access_mtb_ors, geometry, landmarks_mtb_ors_shortest_with_turn_costs, location_index, nodes, stamp.txt, string_index_keys, string_index_vals, subnetwork_landmarks_mtb_ors_recommended_with_turn_costs, subnetwork_landmarks_mtb_ors_shortest_with_turn_costs, turn_costs]
+different files [edges, graph_build_info.yml, landmarks_mtb_ors_recommended_with_turn_costs, properties]
