@@ -1,0 +1,33 @@
+profile	options	trip	points of the public route	outside the extract	edited where it differs from the upstream build
+cycling-electric	recommended	14784	5368	586	23 ways, 15 relations, nodes, 565 segments that no way has now
+cycling-electric	recommended	14808	5395	1239	2 ways, 9 relations, 1196 segments that no way has now
+cycling-electric	recommended	14824	5154	10	2 relations, 8 segments that no way has now
+cycling-electric	shortest	14784	3904	749	11 ways, 24 relations, nodes, 722 segments that no way has now
+cycling-electric	avoid	14784	5230	586	25 ways, 16 relations, nodes, 565 segments that no way has now
+cycling-electric	avoid	14808	5395	1239	2 ways, 9 relations, 1196 segments that no way has now
+cycling-electric	avoid	14824	5154	10	2 relations, 8 segments that no way has now
+cycling-mountain	recommended	14784	4526	795	2 ways, 18 relations, nodes, 784 segments that no way has now
+cycling-mountain	shortest	14784	3903	749	11 ways, 24 relations, nodes, 722 segments that no way has now
+cycling-mountain	avoid	14784	4526	795	2 ways, 18 relations, nodes, 784 segments that no way has now
+cycling-regular	recommended	14784	5350	586	26 ways, 15 relations, nodes, 565 segments that no way has now
+cycling-regular	recommended	14808	5373	1249	5 ways, 18 relations, nodes, 1206 segments that no way has now
+cycling-regular	recommended	14824	5144	10	5 ways, 6 relations, nodes, 18 segments that no way has now
+cycling-regular	shortest	14784	3904	749	11 ways, 24 relations, nodes, 722 segments that no way has now
+cycling-regular	avoid	14784	5213	586	35 ways, 16 relations, nodes, 565 segments that no way has now
+cycling-regular	avoid	14808	5373	1249	5 ways, 18 relations, nodes, 1206 segments that no way has now
+cycling-regular	avoid	14824	5144	10	5 ways, 6 relations, nodes, 18 segments that no way has now
+cycling-road	recommended	14784	5189	731	720 segments that no way has now
+cycling-road	recommended	14824	5064	252	3 ways, 14 relations, 215 segments that no way has now
+cycling-road	shortest	14784	3936	747	3 ways, 1 relations, nodes, 736 segments that no way has now
+cycling-road	avoid	14784	5189	731	720 segments that no way has now
+cycling-road	avoid	14824	5064	252	3 ways, 14 relations, 215 segments that no way has now
+foot-hiking	recommended	14784	4632	783	3 ways, 2 relations, 762 segments that no way has now
+foot-hiking	shortest	14784	4148	750	721 segments that no way has now
+foot-hiking	avoid	14784	4621	786	3 ways, 2 relations, 765 segments that no way has now
+foot-walking	recommended	14784	5293	811	24 ways, 67 relations, nodes, 768 segments that no way has now
+foot-walking	shortest	14784	4149	750	11 ways, 16 relations, nodes, 721 segments that no way has now
+foot-walking	avoid	14784	4718	684	19 ways, 14 relations, nodes, 670 segments that no way has now
+cycling-electric	easy slopes	11588	132	132	124 segments that no way has now
+cycling-mountain	easy slopes	11588	75	10	nothing
+cycling-regular	easy slopes	11588	132	132	124 segments that no way has now
+cycling-road	easy slopes	11588	140	140	132 segments that no way has now

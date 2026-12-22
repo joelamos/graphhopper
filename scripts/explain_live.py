@@ -77,7 +77,7 @@ for i, (profile, variant, trip, date, r, u) in enumerate(cases):
     ways, relations = (sum(x.startswith(kind) for x in edited[i]) for kind in ("w", "r"))
     reason = ", ".join(t for t in (ways and f"{ways} ways", relations and f"{relations} relations", "node" in edited[i] and "nodes",
                                    gone[i] and f"{len(gone[i])} segments that no way has now") if t) or "nothing"
-    total["nothing edited" if reason == "nothing" else "something edited"] += 1
+    total["something edited" if edited[i] else "only segments that no way has now" if gone[i] else "nothing"] += 1
     print(f"{profile}\t{variant}\t{trip}\t{date:%Y-%m-%d}\t{r.get('distance', 0) / 1000:.1f}\t{u.get('distance', 0) / 1000:.1f}\t"
           f"{r.get('error', '')}\t{u.get('error', '')}\t{reason}")
 print(dict(total))

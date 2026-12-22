@@ -20,4 +20,4 @@ wheelchair	recommended	160	2026-12-13	1.3	0.0		2010	nothing
 wheelchair	recommended	176	2026-12-13	0.2	0.0		2010	nothing
 wheelchair	recommended	272	2026-12-13	1.3	1.3			6 ways, nodes, 17 segments that no way has now
 wheelchair	recommended	352	2026-12-13	2.4	0.0		2010	nothing
-{'something edited': 14, 'nothing edited': 7}
+{'something edited': 14, 'nothing': 7}

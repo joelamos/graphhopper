@@ -709,4 +709,4 @@ wheelchair	restrictions	14800	2026-12-13	398.0	398.0			18 ways, nodes, 112 segme
 wheelchair	restrictions	14805	2026-12-13	336.0	336.2			2 ways, 7 relations, nodes, 17 segments that no way has now
 wheelchair	restrictions	14810	2026-12-13	0.0	0.0	2009	2010	nothing
 wheelchair	restrictions	14825	2026-12-13	228.9	228.9			2 ways, nodes, 7 segments that no way has now
-{'something edited': 619, 'nothing edited': 91}
+{'something edited': 613, 'nothing': 91, 'only segments that no way has now': 6}
