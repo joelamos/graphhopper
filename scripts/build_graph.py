@@ -1,7 +1,7 @@
 """Build one graph with a finished ors.jar in preparation mode, the way a deployment does, and report the cost.
 
 usage: build_graph.py --jar ors.jar --extract x.osm.pbf --graphs folder --profile p [--elevation folder]
-                      [--data-access MMAP] [--heap 3g] [--label text] [--report costs.jsonl]
+                      [--data-access MMAP] [--heap 3g] [--label text] [--report costs.jsonl] [--import-only]
 """
 import argparse
 import json
@@ -24,6 +24,7 @@ p.add_argument("--data-access", default="RAM_STORE")
 p.add_argument("--heap", default="3g")
 p.add_argument("--label", default="")
 p.add_argument("--report")
+p.add_argument("--import-only", action="store_true", help="without the preparation of landmarks, which takes most of the time in Germany")
 a = p.parse_args()
 
 
@@ -39,7 +40,8 @@ shutil.rmtree(graphs, ignore_errors=True)
 graphs.mkdir(parents=True)
 config = graphs / "config.yml"
 ors_config.write(config, Path(a.extract).absolute(), graphs, a.profile, preparation=True,
-                 elevation=a.elevation and Path(a.elevation).absolute(), data_access=a.data_access)
+                 elevation=a.elevation and Path(a.elevation).absolute(), data_access=a.data_access,
+                 landmarks=not a.import_only)
 before, start = swapped(), time.time()
 with open(graphs / "stdout.log", "w") as out:
     code = subprocess.run(["java", f"-Xmx{a.heap}", f"-Xlog:gc:file={graphs}/gc.log", "-jar", a.jar], stdout=out,

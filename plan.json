@@ -1,32 +1,10 @@
 {
- "regions": ["utah", "new-hampshire", "germany"],
+ "regions": ["germany"],
  "tests": [],
  "compare": [
-  {"region": "utah", "profile": "cycling-regular", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "utah", "profile": "cycling-mountain", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "utah", "profile": "cycling-road", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "utah", "profile": "cycling-electric", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "utah", "profile": "foot-walking", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "utah", "profile": "foot-hiking", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "utah", "profile": "wheelchair", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "new-hampshire", "profile": "cycling-regular", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "new-hampshire", "profile": "cycling-mountain", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "new-hampshire", "profile": "cycling-road", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "new-hampshire", "profile": "cycling-electric", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "new-hampshire", "profile": "foot-walking", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "new-hampshire", "profile": "foot-hiking", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "new-hampshire", "profile": "wheelchair", "name": "compare", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "germany", "profile": "cycling-regular", "name": "probe-MMAP", "heap": "8g", "data_access": "MMAP", "steps": "u"},
-  {"region": "germany", "profile": "cycling-regular", "name": "compare", "heap": "13g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "germany", "profile": "cycling-mountain", "name": "compare", "heap": "13g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "germany", "profile": "cycling-road", "name": "compare", "heap": "13g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "germany", "profile": "cycling-electric", "name": "compare", "heap": "13g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "germany", "profile": "foot-walking", "name": "compare", "heap": "13g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "germany", "profile": "foot-hiking", "name": "compare", "heap": "13g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "germany", "profile": "wheelchair", "name": "compare", "heap": "13g", "data_access": "RAM_STORE", "steps": "u p s compare routes"},
-  {"region": "utah", "profile": "cycling-regular", "name": "timing-1", "heap": "4g", "data_access": "RAM_STORE", "steps": "w u p p u u p p u"},
-  {"region": "utah", "profile": "cycling-regular", "name": "timing-2", "heap": "4g", "data_access": "RAM_STORE", "steps": "w p u u p p u u p"},
-  {"region": "utah", "profile": "foot-hiking", "name": "timing-1", "heap": "4g", "data_access": "RAM_STORE", "steps": "w u p p u u p p u"},
-  {"region": "utah", "profile": "foot-hiking", "name": "timing-2", "heap": "4g", "data_access": "RAM_STORE", "steps": "w p u u p p u u p"}
+  {"region": "germany", "profile": "cycling-regular", "name": "timing-import-1", "heap": "12g", "data_access": "RAM_STORE", "steps": "w u p p u u p p u", "import_only": "yes"},
+  {"region": "germany", "profile": "cycling-regular", "name": "timing-import-2", "heap": "12g", "data_access": "RAM_STORE", "steps": "w p u u p p u u p", "import_only": "yes"},
+  {"region": "germany", "profile": "foot-hiking", "name": "timing-import-1", "heap": "12g", "data_access": "RAM_STORE", "steps": "w u p p u u p p u", "import_only": "yes"},
+  {"region": "germany", "profile": "foot-hiking", "name": "timing-import-2", "heap": "12g", "data_access": "RAM_STORE", "steps": "w p u u p p u u p", "import_only": "yes"}
  ]
 }

@@ -125,6 +125,7 @@ jobs:
       HEAP: ${{ matrix.job.heap }}
       DATA_ACCESS: ${{ matrix.job.data_access }}
       STEPS: ${{ matrix.job.steps }}
+      IMPORT_ONLY: ${{ matrix.job.import_only }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

@@ -14,7 +14,7 @@ if [ "$REGION" = germany ]; then # only a safety net: build_graph.py reports whe
 fi
 build() { # variant extract folder
   python3 scripts/build_graph.py --jar "jars/ors-$1.jar" --extract "data/$2.osm.pbf" --graphs "graphs/$3" --profile "$PROFILE" \
-    --elevation data/elevation --data-access "$DATA_ACCESS" --heap "$HEAP" --label "$3" --report out/costs.jsonl
+    --elevation data/elevation --data-access "$DATA_ACCESS" --heap "$HEAP" --label "$3" --report out/costs.jsonl ${IMPORT_ONLY:+--import-only}
   cp "graphs/$3/ors.log" "out/$3.log"
 }
 compare() {

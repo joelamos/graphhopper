@@ -48,10 +48,12 @@ for path in sorted(live_folder.glob("*.json.gz")):
     if not (folder / "routes-patched.json.gz").exists():
         continue
     local = [{(r["variant"], r["id"]): r for r in load(folder / f"routes-{name}.json.gz")["routes"]} for name in ("upstream", "patched")]
+    if path.name.startswith("germany-foot-hiking"):  # its "fastest" routes are in a file of their own
+        live["routes"] = [r for r in live["routes"] if r["variant"] != "fastest"]
     for variant in dict.fromkeys(r["variant"] for r in live["routes"]):
         n = Counter()
         for r in live["routes"]:
-            if r["variant"] != variant:
+            if r["variant"] != variant or (variant, r["id"]) not in local[0]:
                 continue
             upstream, patched = (x[variant, r["id"]] for x in local)
             n["routes"] += 1
