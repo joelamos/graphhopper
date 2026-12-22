@@ -7,7 +7,7 @@ parsers patched list > patched-lists.txt &
 parsers upstream list > upstream-lists.txt &
 parsers upstream separate > separate.txt &
 wait
-differences() { diff "$1" "$2" | grep -c '^<' || true; }
+differences() { paste -d '#' "$1" "$2" | awk -F '#' '$1 != $2' | wc -l; }
 single() { grep -vE '^[^>]*;' "$1"; }
 echo "ordered combinations of up to three values for route and up to three for network: $(wc -l < separate.txt)"
 echo "patched parsers with a list and upstream parsers with separate relations differ in: $(differences patched-lists.txt separate.txt)"
