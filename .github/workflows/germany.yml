@@ -68,42 +68,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with: { name: "germany-import-cost-${{ matrix.runner }}", path: out }
-  routing-speed:
-    needs: inputs
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      matrix: { model: [bike, hike] }
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/jars
-      - uses: actions/cache/restore@v6
-        with: { path: extracts, key: germany-261221, fail-on-cache-miss: true }
-      - name: Import and prepare both graphs
-        shell: bash
-        run: |
-          for v in upstream patch; do
-            sh scripts/measure.sh $v ${{ matrix.model }} $PBF 500 prepare FOREIGN_MMAP 10g > prepare-$v.log; tail -25 prepare-$v.log; du -sh graphs/measure-$v
-          done
-          ls prepare/*.json
-      - name: Measure, alternating
-        shell: bash
-        run: |
-          sudo swapoff -a
-          for i in 1 2 3 4 5 6; do
-            if [ $((i % 2)) = 1 ]; then order="upstream patch"; else order="patch upstream"; fi
-            for v in $order; do sh scripts/measure.sh $v ${{ matrix.model }} $PBF 5000 measure RAM 12g > measure-$i-$v.log; tail -2 measure-$i-$v.log; done
-          done
-          ls measure/*.json
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: germany-routing-speed-${{ matrix.model }}
-          path: |
-            prepare
-            measure
-            *.log
   parser-cost:
     runs-on: ubuntu-24.04-arm
     steps:

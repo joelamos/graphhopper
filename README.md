@@ -1,6 +1,6 @@
 # Lists in route relations: evidence for GraphHopper
 
-This branch compares GraphHopper [772dded](https://github.com/joelamos/graphhopper/commit/772ddedf264eea2f11d046e94c88236af807ee1c) (master on 2026-12-17) with the change on [`multi-value-routes`](https://github.com/joelamos/graphhopper/tree/multi-value-routes). [versions.env](versions.env) has both commits. The later commit [63aa495](https://github.com/joelamos/graphhopper/commit/63aa4956b86fec2637baebd8d3ab1140a7950988) differs from the measured one only in two line breaks and a test comment, and compiles to identical classes. Nothing here is part of the pull request.
+This branch compares GraphHopper [772dded](https://github.com/joelamos/graphhopper/commit/772ddedf264eea2f11d046e94c88236af807ee1c) (master on 2026-12-17) with the change on [`multi-value-routes`](https://github.com/joelamos/graphhopper/tree/multi-value-routes). [versions.env](versions.env) has both commits. The later commit [9f4640a](https://github.com/joelamos/graphhopper/commit/9f4640abd4e1da87671f777e4429adeec67055c6) differs from the measured one only in two line breaks and a test comment, and compiles to identical classes. Nothing here is part of the pull request.
 
 The change makes the bike, MTB and foot network parsers read semicolon-separated lists, so that one relation with `route=bicycle;foot` and `network=rcn;rwn` counts like a `bicycle`/`rcn` and a `foot`/`rwn` relation.
 
@@ -88,7 +88,24 @@ Resident memory is close to the 11 GB heap limit in every run, so it can't show 
 
 ## Routing speed
 
-The [measurement on Germany](.github/workflows/routing.yml) is still running. Its result will be added here.
+[measure.sh](scripts/measure.sh) runs GraphHopper's `Measurement` tool on Germany with the settings of the outdoor run in `benchmark/benchmark.sh`. Instead of the default foot profile it uses the bundled `bike.json` and `hike.json`, because these read the networks. There is no elevation. CH is node-based, LM uses 16 landmarks, and the graph is in memory. Each graph is prepared once. Then one runner per model measures both versions in turn, with the same random points and without swap. A run has 5,000 queries for the CH rows and 250 for each LM row.
+
+| Mean time per query, median of all runs (min to max) | master | patch | Median change within a pair (min to max) |
+| --- | ---: | ---: | ---: |
+| Bike, CH | 8.88 ms (8.82 to 8.96) | 8.70 ms (8.61 to 9.00) | −2.1% (−2.6% to +0.5%) |
+| Bike, CH with simplification and path details | 13.47 ms (13.27 to 13.79) | 13.46 ms (13.38 to 13.59) | −0.3% (−2.9% to +2.1%) |
+| Bike, LM with 4 active landmarks | 539 ms (519 to 579) | 520 ms (496 to 561) | −7.7% (−10.7% to +8.0%) |
+| Bike, LM with 8 active landmarks | 500 ms (494 to 524) | 512 ms (477 to 536) | +2.3% (−8.3% to +8.1%) |
+| Bike, LM with 12 active landmarks | 517 ms (508 to 549) | 527 ms (484 to 554) | −4.0% (−4.8% to +8.7%) |
+| Hike, CH | 8.12 ms (8.03 to 8.28) | 8.06 ms (7.95 to 8.26) | −0.1% (−4.0% to +1.0%) |
+| Hike, CH with simplification and path details | 12.45 ms (12.24 to 12.70) | 12.31 ms (12.20 to 12.53) | −0.9% (−3.7% to +1.9%) |
+| Hike, LM with 4 active landmarks | 338 ms (319 to 343) | 339 ms (323 to 353) | +2.9% (−4.5% to +5.3%) |
+| Hike, LM with 8 active landmarks | 327 ms (315 to 335) | 337 ms (311 to 369) | +3.3% (−5.4% to +11.2%) |
+| Hike, LM with 12 active landmarks | 347 ms (343 to 359) | 359 ms (340 to 378) | +3.9% (−1.6% to +6.1%) |
+
+Bike has five pairs and hike six. A sixth bike round would not have fit into the time limit of the job. [All rows](results/germany/routing-speed.txt) · [each run](results/germany/routing-speed)
+
+There is no measurable difference in these rows: the changes within the pairs lie on both sides of zero. The three hike LM medians are 3 to 4% higher with the patch, but these queries visit almost the same number of nodes (within 0.03%), and the change adds no work to a query. Of all 28 rows, only alternative bike routes with CH, with 50 queries per run, differ in the same direction in every pair. They are faster with the patch and visit 4% fewer nodes. Different weights change the CH a little, so this isn't a general speedup.
 
 ## Tests
 

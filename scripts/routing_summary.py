@@ -27,5 +27,5 @@ for folder in sys.argv[1:]:
             for k in ("visited_nodes_mean", "distance_mean", "failed_count"):
                 a, b = ({p[i].get(f"{n}.{k}") for p in pairs} for i in (0, 1))
                 print(f"| {n}.{k} | {', '.join(map(str, a))} | {', '.join(map(str, b))} |")
-        for k in ("prepare.ch.node.shortcuts", "graph.edges", "graph.size_in_MB"):
+        for k in ("graph.edges", "graph.size_in_MB"):
             print(f"| {k} |", " | ".join(", ".join(str(x) for x in {p[i].get(k) for p in pairs}) for i in (0, 1)), "|")

@@ -1,0 +1,132 @@
+
+bike: 5 pairs
+
+| Mean time per query (ms) | master | patch | Median change within a pair (min to max) |
+| --- | ---: | ---: | ---: |
+| routingCH | 8.878 (8.815 to 8.956) | 8.703 (8.611 to 8.997) | -2.1% (-2.6% to +0.5%) |
+| routingCH_alt | 234.176 (222.900 to 242.422) | 215.178 (200.794 to 230.674) | -5.3% (-17.2% to -1.5%) |
+| routingCH_full | 13.466 (13.265 to 13.785) | 13.460 (13.382 to 13.592) | -0.3% (-2.9% to +2.1%) |
+| routingCH_no_instr | 3.511 (3.480 to 3.592) | 3.485 (3.375 to 3.526) | -0.8% (-4.7% to +0.3%) |
+| routingCH_no_sod | 13.357 (13.283 to 13.540) | 13.304 (12.743 to 13.647) | -0.4% (-4.1% to +0.8%) |
+| routingCH_via_100 | 328.359 (322.560 to 336.364) | 329.192 (326.926 to 341.752) | -0.4% (-2.5% to +5.9%) |
+| routingCH_via_100_full | 1151.329 (1114.422 to 1163.541) | 1152.438 (1128.661 to 1156.623) | -0.7% (-1.8% to +3.8%) |
+| routingCH_with_hints | 10.301 (10.235 to 10.394) | 10.150 (9.950 to 10.427) | -1.6% (-2.8% to +0.3%) |
+| routingLM12 | 517.349 (508.002 to 549.079) | 527.289 (483.556 to 553.651) | -4.0% (-4.8% to +8.7%) |
+| routingLM12_alt | 26629.167 (26053.255 to 27613.841) | 26610.794 (26350.582 to 27583.613) | -0.2% (-4.6% to +4.3%) |
+| routingLM4 | 538.982 (519.337 to 579.041) | 520.455 (495.685 to 561.101) | -7.7% (-10.7% to +8.0%) |
+| routingLM4_alt | 25538.996 (24170.739 to 25941.626) | 24418.071 (23746.599 to 26844.025) | -2.5% (-8.1% to +5.3%) |
+| routingLM8 | 500.191 (493.507 to 523.866) | 511.655 (476.646 to 536.494) | +2.3% (-8.3% to +8.1%) |
+| routingLM8_alt | 25832.532 (24772.577 to 26149.254) | 25424.642 (24362.016 to 26503.595) | -0.5% (-6.4% to +4.5%) |
+
+| Values over all runs | master | patch |
+| --- | ---: | ---: |
+| routingCH.visited_nodes_mean | 603.19037 | 597.03424 |
+| routingCH.distance_mean | 410266.44 | 410262.03 |
+| routingCH.failed_count | 4 | 4 |
+| routingCH_alt.visited_nodes_mean | 5599.16 | 5353.56 |
+| routingCH_alt.distance_mean | 1144396.1 | 1150187.9 |
+| routingCH_alt.failed_count | 0 | 0 |
+| routingCH_full.visited_nodes_mean | 603.19037 | 597.03424 |
+| routingCH_full.distance_mean | 410266.44 | 410262.03 |
+| routingCH_full.failed_count | 4 | 4 |
+| routingCH_no_instr.visited_nodes_mean | 603.19037 | 597.03424 |
+| routingCH_no_instr.distance_mean | 410266.44 | 410262.03 |
+| routingCH_no_instr.failed_count | 4 | 4 |
+| routingCH_no_sod.visited_nodes_mean | 2417.426 | 2444.9504 |
+| routingCH_no_sod.distance_mean | 410266.44 | 410262.03 |
+| routingCH_no_sod.failed_count | 4 | 4 |
+| routingCH_via_100.visited_nodes_mean | 59695.625 | 59028.062 |
+| routingCH_via_100.distance_mean | 40265960.0 | 40265708.0 |
+| routingCH_via_100.failed_count | 2 | 2 |
+| routingCH_via_100_full.visited_nodes_mean | 59695.625 | 59028.062 |
+| routingCH_via_100_full.distance_mean | 40265960.0 | 40265708.0 |
+| routingCH_via_100_full.failed_count | 2 | 2 |
+| routingCH_with_hints.visited_nodes_mean | 603.19037 | 597.03424 |
+| routingCH_with_hints.distance_mean | 410266.44 | 410262.03 |
+| routingCH_with_hints.failed_count | 4 | 4 |
+| routingLM12.visited_nodes_mean | 337119.16 | 336510.62 |
+| routingLM12.distance_mean | 395666.7 | 395666.16 |
+| routingLM12.failed_count | 0 | 0 |
+| routingLM12_alt.visited_nodes_mean | 11245181.0 | 11242824.0 |
+| routingLM12_alt.distance_mean | 835396.8 | 835396.8 |
+| routingLM12_alt.failed_count | 0 | 0 |
+| routingLM4.visited_nodes_mean | 361134.2 | 360388.5 |
+| routingLM4.distance_mean | 395665.7 | 395666.06 |
+| routingLM4.failed_count | 0 | 0 |
+| routingLM4_alt.visited_nodes_mean | 11475571.0 | 11473846.0 |
+| routingLM4_alt.distance_mean | 835398.4 | 835398.4 |
+| routingLM4_alt.failed_count | 0 | 0 |
+| routingLM8.visited_nodes_mean | 342420.12 | 342042.44 |
+| routingLM8.distance_mean | 395666.72 | 395666.22 |
+| routingLM8.failed_count | 0 | 0 |
+| routingLM8_alt.visited_nodes_mean | 11289764.0 | 11286597.0 |
+| routingLM8_alt.distance_mean | 835396.8 | 835396.8 |
+| routingLM8_alt.failed_count | 0 | 0 |
+| graph.edges | 32219745 | 32219745 |
+| graph.size_in_MB | 1824 | 1824 |
+
+hike: 6 pairs
+
+| Mean time per query (ms) | master | patch | Median change within a pair (min to max) |
+| --- | ---: | ---: | ---: |
+| routingCH | 8.122 (8.029 to 8.284) | 8.063 (7.946 to 8.263) | -0.1% (-4.0% to +1.0%) |
+| routingCH_alt | 280.573 (268.349 to 297.173) | 268.563 (252.476 to 275.897) | -6.2% (-12.2% to +1.1%) |
+| routingCH_full | 12.447 (12.238 to 12.699) | 12.308 (12.202 to 12.527) | -0.9% (-3.7% to +1.9%) |
+| routingCH_no_instr | 3.265 (3.179 to 3.404) | 3.226 (3.187 to 3.353) | -0.2% (-6.2% to +2.1%) |
+| routingCH_no_sod | 15.082 (14.782 to 15.258) | 14.984 (14.798 to 15.238) | -0.3% (-2.2% to +2.2%) |
+| routingCH_via_100 | 307.153 (303.502 to 328.592) | 303.384 (294.638 to 308.922) | -1.0% (-8.5% to +1.3%) |
+| routingCH_via_100_full | 1090.551 (1077.796 to 1096.620) | 1082.795 (1068.360 to 1096.891) | -0.6% (-2.5% to +1.0%) |
+| routingCH_with_hints | 9.333 (9.193 to 9.362) | 9.249 (9.107 to 9.371) | -0.3% (-2.7% to +0.2%) |
+| routingLM12 | 347.374 (343.289 to 358.537) | 359.285 (339.701 to 377.867) | +3.9% (-1.6% to +6.1%) |
+| routingLM12_alt | 23706.956 (23455.630 to 25264.993) | 23926.968 (23579.833 to 25111.239) | -0.4% (-5.2% to +3.3%) |
+| routingLM4 | 337.791 (319.193 to 343.227) | 339.174 (323.481 to 353.020) | +2.9% (-4.5% to +5.3%) |
+| routingLM4_alt | 22789.797 (22041.455 to 23254.333) | 23805.492 (21888.983 to 24596.244) | +3.1% (-2.7% to +7.8%) |
+| routingLM8 | 327.214 (314.810 to 335.001) | 337.376 (310.833 to 368.974) | +3.3% (-5.4% to +11.2%) |
+| routingLM8_alt | 22904.507 (22274.009 to 23791.697) | 23835.773 (22771.292 to 24945.125) | +4.5% (-2.9% to +9.2%) |
+
+| Values over all runs | master | patch |
+| --- | ---: | ---: |
+| routingCH.visited_nodes_mean | 725.20154 | 718.4418 |
+| routingCH.distance_mean | 428989.72 | 428985.56 |
+| routingCH.failed_count | 4 | 4 |
+| routingCH_alt.visited_nodes_mean | 8082.14 | 8266.42 |
+| routingCH_alt.distance_mean | 1315507.1 | 1319580.4 |
+| routingCH_alt.failed_count | 0 | 0 |
+| routingCH_full.visited_nodes_mean | 725.20154 | 718.4418 |
+| routingCH_full.distance_mean | 428989.72 | 428985.56 |
+| routingCH_full.failed_count | 4 | 4 |
+| routingCH_no_instr.visited_nodes_mean | 725.20154 | 718.4418 |
+| routingCH_no_instr.distance_mean | 428989.72 | 428985.56 |
+| routingCH_no_instr.failed_count | 4 | 4 |
+| routingCH_no_sod.visited_nodes_mean | 3588.3787 | 3580.0117 |
+| routingCH_no_sod.distance_mean | 428989.72 | 428985.56 |
+| routingCH_no_sod.failed_count | 4 | 4 |
+| routingCH_via_100.visited_nodes_mean | 71766.81 | 71176.9 |
+| routingCH_via_100.distance_mean | 42206010.0 | 42205604.0 |
+| routingCH_via_100.failed_count | 2 | 2 |
+| routingCH_via_100_full.visited_nodes_mean | 71766.81 | 71176.9 |
+| routingCH_via_100_full.distance_mean | 42206010.0 | 42205604.0 |
+| routingCH_via_100_full.failed_count | 2 | 2 |
+| routingCH_with_hints.visited_nodes_mean | 725.20154 | 718.4418 |
+| routingCH_with_hints.distance_mean | 428989.72 | 428985.56 |
+| routingCH_with_hints.failed_count | 4 | 4 |
+| routingLM12.visited_nodes_mean | 269402.44 | 269468.3 |
+| routingLM12.distance_mean | 406422.56 | 406420.75 |
+| routingLM12.failed_count | 0 | 0 |
+| routingLM12_alt.visited_nodes_mean | 11197828.0 | 11198696.0 |
+| routingLM12_alt.distance_mean | 891580.0 | 891580.0 |
+| routingLM12_alt.failed_count | 0 | 0 |
+| routingLM4.visited_nodes_mean | 272171.4 | 272220.88 |
+| routingLM4.distance_mean | 406422.44 | 406420.6 |
+| routingLM4.failed_count | 0 | 0 |
+| routingLM4_alt.visited_nodes_mean | 11337014.0 | 11337880.0 |
+| routingLM4_alt.distance_mean | 891580.0 | 891580.0 |
+| routingLM4_alt.failed_count | 0 | 0 |
+| routingLM8.visited_nodes_mean | 265059.9 | 265149.75 |
+| routingLM8.distance_mean | 406422.56 | 406420.75 |
+| routingLM8.failed_count | 0 | 0 |
+| routingLM8_alt.visited_nodes_mean | 11238314.0 | 11239222.0 |
+| routingLM8_alt.distance_mean | 891580.0 | 891580.0 |
+| routingLM8_alt.failed_count | 0 | 0 |
+| graph.edges | 32219745 | 32219745 |
+| graph.size_in_MB | 1762 | 1762 |

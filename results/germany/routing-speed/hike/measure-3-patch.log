@@ -1,0 +1,34 @@
+2026-12-22 19:03:36.919 [main] INFO  c.g.routing.lm.LMPreparationHandler - Loaded built-in landmark splitting collection from jar:file:/home/runner/work/graphhopper/graphhopper/jars/patch-tools.jar!/com/graphhopper/routing/lm/map.geo.json
+WARNING: A restricted method in java.lang.foreign.MemorySegment has been called
+WARNING: java.lang.foreign.MemorySegment::reinterpret has been called by com.graphhopper.storage.MMapForeignMemoryDataAccess in an unnamed module (file:/home/runner/work/graphhopper/graphhopper/jars/patch-tools.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-22 19:03:45.177 [main] INFO  c.g.routing.lm.LMPreparationHandler - There are no LMs to prepare
+2026-12-22 19:03:46.866 [main] INFO  c.g.routing.ch.CHPreparationHandler - There are no CHs to prepare
+2026-12-22 19:03:46.867 [main] INFO  com.graphhopper.GraphHopper - CH available for profile profile_no_tc, 671MB, shortcuts:24,915,114 (476MB), nodesCH:25,454,762 (195MB), (669MB)
+2026-12-22 19:03:46.869 [main] INFO  com.graphhopper.GraphHopper - version 12.0|2026-12-22T10:03:49Z (9,24,12,5,2,11)
+2026-12-22 19:03:46.878 [main] INFO  com.graphhopper.GraphHopper - graph foot|RAM|2D|no_turn_cost|nodes:9,edges:24,geometry:12,location_index:5,string_index:2,nodesCH:0,shortcuts:11, details:edges: 32,219,745(1137MB), nodes: 25,454,762(292MB), bounds: 5.8630797,25.1965582,47.2491573,60.4363296, name:(76MB), geo:268,669,472/-1(257MB)
+2026-12-22 19:03:47.547 [main] INFO  com.graphhopper.tools.Measurement - unit_tests.out_edge_state_next: sum:0.323s, time/call:0.645µs, dummy: 1562547
+2026-12-22 19:03:47.958 [main] INFO  com.graphhopper.tools.Measurement - unit_tests.all_edge_state_next: sum:0.315s, time/call:0.63µs, dummy: 1686456
+2026-12-22 19:03:48.341 [main] INFO  com.graphhopper.tools.Measurement - unit_tests.get_edge_state: sum:0.132s, time/call:0.264µs, dummy: 1302188113
+2026-12-22 19:03:48.447 [main] INFO  com.graphhopper.tools.Measurement - location_index: sum:0.05s, time/call:5.047µs, dummy: -2134271949
+2026-12-22 19:05:49.127 [main] INFO  com.graphhopper.tools.Measurement - routingLM4: sum:85.586s, time/call:0.342s, dummy: 3639453
+2026-12-22 19:10:14.037 [main] INFO  com.graphhopper.tools.Measurement - routingLM4_alt: sum:244.33s, time/call:24.433s, dummy: 130274
+2026-12-22 19:12:15.121 [main] INFO  com.graphhopper.tools.Measurement - routingLM8: sum:87.503s, time/call:0.35s, dummy: 3639441
+2026-12-22 19:16:38.013 [main] INFO  com.graphhopper.tools.Measurement - routingLM8_alt: sum:243.207s, time/call:24.321s, dummy: 130274
+2026-12-22 19:18:48.411 [main] INFO  com.graphhopper.tools.Measurement - routingLM12: sum:94.467s, time/call:0.378s, dummy: 3639438
+2026-12-22 19:23:03.900 [main] INFO  com.graphhopper.tools.Measurement - routingLM12_alt: sum:235.805s, time/call:23.58s, dummy: 130274
+2026-12-22 19:23:04.184 [main] INFO  com.graphhopper.tools.Measurement - unit_testsCH.get_edge_state: sum:0.131s, time/call:0.263µs, dummy: -592535957
+2026-12-22 19:23:04.796 [main] INFO  com.graphhopper.tools.Measurement - unit_testsCH.out_edge_next: sum:0.463s, time/call:0.926µs, dummy: 1968600295
+2026-12-22 19:23:05.558 [main] INFO  com.graphhopper.tools.Measurement - unit_testsCH.out_edge_get_weight: sum:0.58s, time/call:1.16µs, dummy: 1052603609
+2026-12-22 19:23:58.742 [main] INFO  com.graphhopper.tools.Measurement - routingCH: sum:40.086s, time/call:8.017ms, dummy: 74662002
+2026-12-22 19:24:15.859 [main] INFO  com.graphhopper.tools.Measurement - routingCH_alt: sum:13.333s, time/call:0.267s, dummy: 752032
+2026-12-22 19:25:17.072 [main] INFO  com.graphhopper.tools.Measurement - routingCH_with_hints: sum:46.013s, time/call:9.203ms, dummy: 74662002
+2026-12-22 19:26:56.374 [main] INFO  com.graphhopper.tools.Measurement - routingCH_no_sod: sum:74.639s, time/call:0.015s, dummy: 74662002
+2026-12-22 19:27:17.646 [main] INFO  com.graphhopper.tools.Measurement - routingCH_no_instr: sum:15.966s, time/call:3.193ms, dummy: 74662002
+2026-12-22 19:28:39.132 [main] INFO  com.graphhopper.tools.Measurement - routingCH_full: sum:61.161s, time/call:0.012s, dummy: 74662001
+2026-12-22 19:28:58.880 [main] INFO  com.graphhopper.tools.Measurement - routingCH_via_100: sum:15.034s, time/call:0.301s, dummy: 70711911
+2026-12-22 19:30:09.549 [main] INFO  com.graphhopper.tools.Measurement - routingCH_via_100_full: sum:53.471s, time/call:1.069s, dummy: 70711910
+2026-12-22 19:30:15.738 [main] INFO  com.graphhopper.tools.Measurement - area_index.query: sum:4.544s, time/call:0.909ms, dummy: 5188171
+2026-12-22 19:30:15.848 [main] INFO  com.graphhopper.tools.Measurement - storing measurement json in out/patch-hike-1797966216.json
