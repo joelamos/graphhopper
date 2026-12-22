@@ -18,4 +18,4 @@ java -XX:+UseParallelGC "-Xmx$heap" -cp "jars/$v-tools.jar" com.graphhopper.tool
   "measurement.lm.active_counts=[4,8,12]" measurement.lm.edge_based=false measurement.turn_costs=false \
   "measurement.vehicle=$vehicle" measurement.weighting=custom "measurement.custom_model_file=$model.json" \
   "graph.encoded_values=$values" import.osm.ignored_highways= "graph.location=graphs/measure-$v" \
-  prepare.min_network_size=10000 "graph.dataaccess.default_type=$type" 2>&1 | grep -vE "duplicate|OSM_WARN" | tail -400
+  prepare.min_network_size=10000 "graph.dataaccess.default_type=$type"

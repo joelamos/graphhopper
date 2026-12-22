@@ -1,0 +1,60 @@
+name: Routing speed on Germany
+on:
+  push:
+    branches: [multi-value-routes-evidence]
+    paths: [.github/workflows/routing.yml]
+permissions: {}
+env:
+  PBF: extracts/germany-261221.osm.pbf
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [bike, hike]
+        version: [upstream, patch]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/jars
+      - uses: actions/cache/restore@v6
+        with: { path: extracts, key: germany-261221, fail-on-cache-miss: true }
+      - name: Import, CH and LM preparation
+        shell: bash
+        run: |
+          mkdir -p out graphs
+          sh scripts/measure.sh ${{ matrix.version }} ${{ matrix.model }} $PBF 500 out FOREIGN_MMAP 10g 2>&1 | tee out/prepare.log | grep -vE "duplicate|osm_warnings" | cut -c1-220
+          exit ${PIPESTATUS[0]}
+      - run: du -sh graphs/*; free -m; ls out
+      - uses: actions/upload-artifact@v7
+        with: { name: "graph-${{ matrix.model }}-${{ matrix.version }}", path: graphs, compression-level: 1, retention-days: 1 }
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: "prepare-${{ matrix.model }}-${{ matrix.version }}", path: out }
+  measure:
+    needs: prepare
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { model: [bike, hike] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/jars
+      - uses: actions/download-artifact@v7
+        with: { pattern: "graph-${{ matrix.model }}-*", path: graphs, merge-multiple: true }
+      - name: Measure, alternating
+        shell: bash
+        run: |
+          sudo swapoff -a; mkdir -p out; ls graphs
+          for i in 1 2 3 4 5 6; do
+            if [ $((i % 2)) = 1 ]; then order="upstream patch"; else order="patch upstream"; fi
+            for v in $order; do
+              sh scripts/measure.sh $v ${{ matrix.model }} $PBF 5000 out RAM 12g > out/measure-$i-$v.log 2>&1 || { tail -30 out/measure-$i-$v.log; exit 1; }
+              echo "round $i $v done"
+            done
+          done
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: "routing-speed-${{ matrix.model }}", path: out }
