@@ -1,0 +1,63 @@
+name: Utah and New Hampshire
+on:
+  push:
+    branches: [multi-value-routes-evidence]
+    paths: [.github/workflows/states.yml]
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: utah, path: north-america/us/utah/utah }
+          - { name: new-hampshire, path: north-america/us/new-hampshire/new-hampshire }
+    env:
+      NAME: ${{ matrix.name }}
+      PBF: extracts/${{ matrix.name }}-261221.osm.pbf
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/jars
+      - uses: actions/cache@v6
+        with:
+          path: extracts
+          key: ${{ matrix.name }}-261221
+      - uses: actions/cache@v6
+        with:
+          path: srtm
+          key: srtm-${{ matrix.name }}
+      - run: sudo apt-get -qq install -y osmium-tool && sh scripts/get_extract.sh ${{ matrix.path }} extracts
+      - name: Relations with lists
+        run: mkdir -p out && venv/bin/python scripts/scan_relations.py $PBF | tee out/$NAME-relations.txt
+      - name: Import with upstream and with the patch
+        run: for v in upstream patch; do sh scripts/import.sh jars/$v.jar $PBF graphs/$v out/$NAME-import-$v.log -Xmx4g; done
+      - name: Compare every edge
+        run: |
+          for f in graphs/upstream/*; do cmp -s $f graphs/patch/$(basename $f) && echo "identical: $(basename $f)" || echo "different: $(basename $f)"; done | sort | tee out/$NAME-compare.txt
+          java -cp jars/patch.jar scripts/CompareGraphs.java graphs/upstream graphs/patch changed.tsv | tee -a out/$NAME-compare.txt
+          venv/bin/python scripts/explain_changes.py $PBF changed.tsv | tee -a out/$NAME-compare.txt
+      - name: Compare with separate relations
+        run: |
+          sh scripts/split_extract.sh $PBF split.osm.pbf | tee out/$NAME-separate.txt
+          sh scripts/import.sh jars/upstream.jar split.osm.pbf graphs/separate out/$NAME-import-separate.log -Xmx4g
+          java -cp jars/patch.jar scripts/CompareGraphs.java graphs/separate graphs/patch | tee -a out/$NAME-separate.txt
+          java -cp jars/patch.jar scripts/DumpNetworks.java graphs/patch | venv/bin/python scripts/check_networks.py $PBF | tee -a out/$NAME-separate.txt
+      - name: Compare routes from both servers
+        run: |
+          i=0
+          for v in upstream patch; do
+            java -Xmx3g -Ddw.graphhopper.graph.location=graphs/$v "-Ddw.server.application_connectors[0].port=$((8989 + i))" \
+              "-Ddw.server.admin_connectors[0].port=$((8990 + i))" -jar jars/$v.jar server scripts/config.yml > server-$v.log 2>&1 &
+            i=$((i + 2))
+          done
+          for p in 8989 8991; do curl -s --retry 60 --retry-delay 2 --retry-all-errors http://localhost:$p/info | cut -c1-200; echo; done
+          venv/bin/python scripts/trail_places.py $PBF out/trails-$NAME.json
+          venv/bin/python scripts/compare_routes.py out/trails-$NAME.json $NAME out/$NAME-routes.jsonl | tee out/$NAME-routes.txt
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            out
+            server-*.log

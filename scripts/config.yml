@@ -1,0 +1,47 @@
+# used for both builds: bike, mtb and hike as documented in their custom model files, with elevation
+graphhopper:
+  datareader.file: ""
+  graph.location: graph-cache
+  graph.elevation.provider: srtm
+  graph.elevation.cache_dir: srtm
+  graph.elevation.clear: false
+  profiles:
+    - name: bike
+      custom_model_files: [bike.json, bike_elevation.json]
+    - name: mtb
+      custom_model_files: [mtb.json, bike_elevation.json]
+    - name: hike
+      custom_model_files: [hike.json, foot_elevation.json]
+  profiles_ch: []
+  profiles_lm: []
+  graph.encoded_values: |
+    bike_network, mtb_network, foot_network, osm_way_id, country, road_class, road_environment, roundabout, barrier,
+    max_speed, average_slope, hike_rating, mtb_rating, ferry_speed,
+    bike_access, bike_average_speed, bike_priority, bike_road_access,
+    mtb_average_speed, mtb_priority,
+    foot_access, foot_average_speed, foot_priority, foot_road_access
+  prepare.min_network_size: 200
+  prepare.subnetworks.threads: 1
+  routing.snap_preventions_default: tunnel, bridge, ferry
+  import.osm.ignored_highways: ''
+  graph.dataaccess.default_type: RAM
+server:
+  application_connectors:
+    - type: http
+      port: 8989
+      bind_host: localhost
+      max_request_header_size: 50k
+  request_log:
+    appenders: []
+  admin_connectors:
+    - type: http
+      port: 8990
+      bind_host: localhost
+logging:
+  appenders:
+    - type: console
+      time_zone: UTC
+      log_format: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"
+  loggers:
+    "com.graphhopper.osm_warnings":
+      level: "OFF"

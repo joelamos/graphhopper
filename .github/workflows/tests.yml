@@ -1,0 +1,39 @@
+name: Tests
+on:
+  push:
+    branches: [multi-value-routes-evidence]
+    paths: [.github/workflows/tests.yml]
+permissions: {}
+jobs:
+  full-suite:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - run: cat versions.env >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 25 }
+      - run: git clone -q https://github.com/joelamos/graphhopper.git source && git -C source checkout -q $PATCH && git -C source log -1 --format=%H
+      - run: mvn -B clean test verify 2>&1 | tee ../full-suite.log | grep -E "Tests run:.*(Time|$)|BUILD|ERROR|SUCCESS|FAIL"; exit ${PIPESTATUS[0]}
+        working-directory: source
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: full-suite, path: full-suite.log }
+  new-tests-on-upstream:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - run: cat versions.env >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 25 }
+      - name: The list tests must fail on upstream, the single-value test must pass
+        shell: bash
+        run: |
+          T=core/src/test/java/com/graphhopper/routing/util/parsers/OSMRouteNetworkTagParserTest.java
+          git clone -q https://github.com/joelamos/graphhopper.git source && cd source && git checkout -q $UPSTREAM && git checkout -q $PATCH -- $T
+          ! mvn -B -pl core -am -Dtest=OSMRouteNetworkTagParserTest -Dsurefire.failIfNoSpecifiedTests=false test > ../new-tests-on-upstream.log 2>&1
+          grep -E "Tests run|expected" ../new-tests-on-upstream.log
+          grep -q "Tests run: 3, Failures: 2, Errors: 0" ../new-tests-on-upstream.log
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: new-tests-on-upstream, path: new-tests-on-upstream.log }
