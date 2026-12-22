@@ -31,6 +31,8 @@ pts = [px(p) for p in routes["upstream"] + routes["patch"]]
 pad = 45
 x0, y0 = min(p[0] for p in pts) - pad, min(p[1] for p in pts) - pad
 w, h = int(max(p[0] for p in pts) - x0 + pad), int(max(p[1] for p in pts) - y0 + pad)
+if w < 430:  # room for the label
+    x0, w = x0 - (430 - w) / 2, 430
 base = Image.new("RGB", (w, h))
 for x in range(int(x0 // 256), int((x0 + w) // 256) + 1):
     for y in range(int(y0 // 256), int((y0 + h) // 256) + 1):
