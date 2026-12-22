@@ -1,0 +1,7 @@
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.086 s <<< FAILURE! -- in com.graphhopper.routing.util.parsers.OSMRouteNetworkTagParserTest
+org.opentest4j.AssertionFailedError: expected: <[local, local, local]> but was: <[local, missing, missing]>
+org.opentest4j.AssertionFailedError: expected: <[regional, missing, regional]> but was: <[missing, missing, missing]>
+[ERROR]   OSMRouteNetworkTagParserTest.listIsLikeSeparateRelations:75->assertNetworks:81 expected: <[local, local, local]> but was: <[local, missing, missing]>
+[ERROR]   OSMRouteNetworkTagParserTest.lists:43->assertNetworks:81 expected: <[regional, missing, regional]> but was: <[missing, missing, missing]>
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE

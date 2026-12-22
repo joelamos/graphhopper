@@ -1,0 +1,107 @@
+# Lists in route relations: evidence for GraphHopper
+
+This branch compares GraphHopper [772dded](https://github.com/joelamos/graphhopper/commit/772ddedf264eea2f11d046e94c88236af807ee1c) (master on 2026-12-17) with the change on [`multi-value-routes`](https://github.com/joelamos/graphhopper/tree/multi-value-routes). [versions.env](versions.env) has both commits. Nothing here is part of the pull request.
+
+The change makes the bike, MTB and foot network parsers read semicolon-separated lists, so that one relation with `route=bicycle;foot` and `network=rcn;rwn` counts like a `bicycle`/`rcn` and a `foot`/`rwn` relation.
+
+## Setup
+
+Everything ran on GitHub's `ubuntu-24.04-arm` runners (4 cores, 16 GB of memory) with Temurin 25. The [workflows](.github/workflows) start when they change on this branch, so the runs are public under Actions. Both versions are built from source in the same job and use the same [configuration](scripts/config.yml): the bundled `bike.json`, `mtb.json` and `hike.json` with their elevation models, SRTM elevation, and no CH or LM.
+
+| Geofabrik extract | MD5 |
+| --- | --- |
+| germany-261221 | `17591bb773aa03d1c04af577ba5b3d37` |
+| utah-261221 | `b1093dce5c686d705cbc9890f2efb552` |
+| new-hampshire-261221 | `e95295fe6a35680243046c4864170f3a` |
+
+Geofabrik removes dated files after a while. With a newer extract the counts will differ, but the checks still apply.
+
+## Every edge
+
+[CompareGraphs.java](scripts/CompareGraphs.java) compares nodes, distance, geometry, name and all 30 encoded values of every edge, in both directions where a value has two.
+
+| | Germany | Utah | New Hampshire |
+| --- | ---: | ---: | ---: |
+| Edges | 32,219,745 | 1,829,227 | 764,409 |
+| Edges with a different value | 1,233 | 4,114 | 228 |
+| of these, not on a way in a relation with a list | 0 | 0 | 0 |
+| Relations with a list and a cycling or walking mode | 23 | 59 | 29 |
+| of these, with at least one changed edge | 20 | 59 | 29 |
+| Different values compared with separate relations | 0 | 0 | 0 |
+| Networks that differ from what the extract says | 0 | 0 | 0 |
+| Results | [changes](results/germany/compare.txt), [separate](results/germany/separate.txt), [relations](results/germany/relations.txt) | [changes](results/utah/compare.txt), [separate](results/utah/separate.txt), [relations](results/utah/relations.txt) | [changes](results/new-hampshire/compare.txt), [separate](results/new-hampshire/separate.txt), [relations](results/new-hampshire/relations.txt) |
+
+- **Separate relations:** [split_relations.py](scripts/split_relations.py) replaces each relation that has a list with one relation per mode and network. Master imports that file, and the graph is compared with the patched graph from the original file.
+- **What the extract says:** [check_networks.py](scripts/check_networks.py) works out the three networks of every way from the relations and `lcn=yes` tags with separate Python code, then checks every edge of the patched graph.
+- **Files:** `nodes`, `geometry`, `edgekv_keys`, `edgekv_vals` and `location_index` are byte-identical between the two versions. Only `edges` and the properties differ.
+- **Speeds:** apart from the networks, only `bike_average_speed` and `mtb_average_speed` change. `BikeCommonAverageSpeedParser` treats a way with a `bike_network` as designated for bikes. Separate relations have the same effect.
+- **Three lists in Germany change nothing:** [1661796](https://www.openstreetmap.org/relation/1661796) is `bicycle` with `lcn;lwn`, which is local before and after. The only way of [13325348](https://www.openstreetmap.org/relation/13325348) is already on an `rcn` and an `lwn` route. [11498201](https://www.openstreetmap.org/relation/11498201) has no ways.
+
+## Real routes
+
+[compare_routes.py](scripts/compare_routes.py) sends the same requests to a server of each version. "Near" requests go between named places within 500 m of the same relation with a list. Control requests go between places more than 20 km from all of them.
+
+| | Requests | Different route |
+| --- | ---: | ---: |
+| Utah, near, bike / mtb / hike | 895 each | 254 / 319 / 578 |
+| New Hampshire, near, bike / mtb / hike | 40 each | 7 / 13 / 22 |
+| Both states, control | 1,800 | 0 |
+
+No request had a route in only one version. Most changed routes follow more of the trails, and none follows less. In Utah the median changed route is 1 to 2% longer, and the largest increase is 42%, because the models accept a detour for a route network. The samples show that the models respond. They aren't a measure of how often users would see a difference. [Utah](results/utah/routes.txt), [New Hampshire](results/new-hampshire/routes.txt), and each request in `routes.jsonl` next to them.
+
+| Example | Request |
+| --- | --- |
+| ![Provo](images/provo-hike.png) | Hike, Canyon Glen to the trail sign above Orem, near the [Bonneville Shoreline Trail](https://www.openstreetmap.org/relation/10657432), `bicycle;foot` + `rcn;rwn`. 40.3302326,−111.6188087 to 40.3420967,−111.6773353 |
+| ![Park City](images/park-city-bike.png) | Bike, along State Route 224 near Park City, next to the [Millennium Trail](https://www.openstreetmap.org/relation/11721467), `bicycle;foot`. 40.7250623,−111.5489099 to 40.6959906,−111.5446999 |
+| ![Warner](images/warner-hike.png) | Hike, Warner to Contoocook, near the [Concord – Lake Sunapee Rail Trail](https://www.openstreetmap.org/relation/7300836), `foot;bicycle` + `rcn;rwn`. 43.280092,−71.8154978 to 43.2240003,−71.7197406 |
+| ![Snow Canyon](images/snow-canyon-hike.png) | Hike, Chuckawalla Trailhead to Snow Canyon North Trailhead, next to the [SR-18 Bike Path](https://www.openstreetmap.org/relation/11207094), `bicycle;foot` + `lcn`. 37.1383296,−113.6046762 to 37.2306053,−113.6343968 |
+
+Green marks the relation. Lengths include the climb, as in GraphHopper's response.
+
+## Import cost
+
+[bench_import.sh](scripts/bench_import.sh) imports Germany three times with each version on three runners, alternating which one goes first. Swap was off.
+
+| Median of 9 imports each (min to max) | master | patch | Median change within a pair (min to max) |
+| --- | ---: | ---: | ---: |
+| Import, wall time (s) | 637.09 (452.16 to 690.21) | 642.64 (447.30 to 686.55) | +0.17% (−1.75% to +3.39%) |
+| Import, CPU time (s) | 889.91 (660.34 to 949.06) | 890.88 (649.87 to 955.36) | +0.02% (−2.05% to +1.65%) |
+| Relations in pass 1 (s) | 3.28 (2.47 to 3.76) | 3.59 (2.65 to 4.16) | +7.50% (+3.19% to +14.40%) |
+| Peak resident memory (MB) | 11,959 (11,793 to 11,979) | 11,935 (11,012 to 11,977) | −0.36% (−7.95% to +1.51%) |
+| Peak heap after a collection (MB) | 8,430 (7,664 to 8,748) | 8,408 (7,524 to 8,701) | −0.24% (−6.13% to +11.33%) |
+| Graph size (bytes) | 2,641,416,462 (2,641,416,462 to 2,641,416,462) | 2,641,416,462 (2,641,416,462 to 2,641,416,462) | +0.00% (+0.00% to +0.00%) |
+
+[Logs](results/germany/import-cost) · [summary script](scripts/import_summary.py)
+
+The step that reads the relations is the only one that calls the changed code, and it was slower in all nine pairs. `handleRelationTags` runs once for each of the [15,445,478 way members](results/germany/members.txt) of route relations in Germany, nearly all without a list. [ParserBench.java](scripts/ParserBench.java) measures one call for all three parsers, as the median of 35 rounds in 5 processes:
+
+| `route` / `network` | master | patch |
+| --- | ---: | ---: |
+| `bus` / `Local` | 55 ns | 77 ns |
+| `bicycle` / `rcn` | 83 ns | 113 ns |
+| `hiking` / `lwn` | 73 ns | 110 ns |
+| `bicycle;foot` / `rcn;rwn` | 54 ns | 704 ns |
+
+[Samples](results/germany/parser.tsv). For Germany that adds up to about 0.4 s, which fits the measured 0.3 s.
+
+Resident memory is close to the 11 GB heap limit in every run, so it can't show a small difference. The change stores nothing new. The planet doesn't fit on these runners, so it wasn't tested.
+
+## Routing speed
+
+The [measurement on Germany](.github/workflows/routing.yml) is still running. Its result will be added here.
+
+## Tests
+
+`mvn clean test verify` on the patch: [4,009 tests, no failures, 227 skipped](results/tests/full-suite.txt) by the project's own settings. On master, the new test class [fails for lists and passes for single values](results/tests/new-tests-on-upstream.txt).
+
+## Reproduce
+
+```sh
+git clone -b multi-value-routes-evidence https://github.com/joelamos/graphhopper.git evidence && cd evidence
+```
+
+Follow the steps in [states.yml](.github/workflows/states.yml) and [germany.yml](.github/workflows/germany.yml) on Linux with JDK 25, Maven, Python 3 with `osmium`, and `osmium-tool`. The jars are built by [this action](.github/actions/jars/action.yml). Germany needs about 14 GB of memory and 40 GB of disk.
+
+## Data
+
+The files in `results` and `images` contain data from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). They include no contributor names or changesets. The map images use the OpenStreetMap standard tiles. The separate relations exist only in the local test files, with made-up IDs. Never upload them.

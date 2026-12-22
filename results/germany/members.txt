@@ -1,0 +1,1 @@
+way members of route relations: {'all route relations': 15445478, 'with a cycling or walking mode': 3992354, 'with a cycling or walking mode and a list': 1059}

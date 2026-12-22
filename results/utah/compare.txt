@@ -1,0 +1,117 @@
+different: edges
+different: properties
+different: properties.txt
+identical: edgekv_keys
+identical: edgekv_vals
+identical: geometry
+identical: location_index
+identical: nodes
+nodes 1368787 / 1368787, edges 1829227 / 1829227
+encoded values per edge: 30, values compared: 62193718
+edges with different nodes, distance, geometry or name: 0
+  bike_network local (first): 11486
+  bike_network missing (first): 1809908
+  bike_network national (first): 7448
+  bike_network regional (first): 385
+  foot_network local (first): 5243
+  foot_network missing (first): 1822379
+  foot_network national (first): 1282
+  foot_network regional (first): 323
+  mtb_network local (first): 1205
+  mtb_network missing (first): 1828019
+  mtb_network national (first): 3
+edges with a different encoded value: 4114
+  bike_average_speed 10.0 -> 14.0: 3 edges, 0.9 km
+  bike_average_speed 12.0 -> 16.0: 7 edges, 0.2 km
+  bike_average_speed 12.0 -> 18.0: 247 edges, 65.0 km
+  bike_average_speed 2.0 -> 8.0: 2 edges, 0.3 km
+  bike_average_speed 6.0 -> 10.0: 1 edges, 0.1 km
+  bike_average_speed 6.0 -> 12.0: 20 edges, 1.3 km
+  bike_average_speed 6.0 -> 16.0: 2 edges, 0.1 km
+  bike_average_speed 6.0 -> 18.0: 156 edges, 22.6 km
+  bike_average_speed 6.0 -> 8.0: 1 edges, 0.0 km
+  bike_average_speed 8.0 -> 10.0: 36 edges, 12.6 km
+  bike_average_speed 8.0 -> 12.0: 40 edges, 6.1 km
+  bike_average_speed 8.0 -> 18.0: 15 edges, 0.5 km
+  bike_network local -> regional: 71 edges, 5.9 km
+  bike_network missing -> local: 1588 edges, 248.1 km
+  bike_network missing -> regional: 1986 edges, 448.9 km
+  foot_network local -> regional: 125 edges, 18.2 km
+  foot_network missing -> local: 1884 edges, 279.8 km
+  foot_network missing -> regional: 1957 edges, 438.7 km
+  mtb_average_speed 10.0 -> 14.0: 35 edges, 12.6 km
+  mtb_average_speed 12.0 -> 14.0: 16 edges, 1.4 km
+  mtb_average_speed 12.0 -> 16.0: 27 edges, 6.0 km
+  mtb_average_speed 12.0 -> 20.0: 244 edges, 64.5 km
+  mtb_average_speed 14.0 -> 20.0: 3 edges, 0.5 km
+  mtb_average_speed 4.0 -> 8.0: 2 edges, 0.3 km
+  mtb_average_speed 6.0 -> 12.0: 15 edges, 1.2 km
+  mtb_average_speed 6.0 -> 14.0: 1 edges, 0.1 km
+  mtb_average_speed 6.0 -> 16.0: 7 edges, 0.2 km
+  mtb_average_speed 6.0 -> 20.0: 156 edges, 22.6 km
+  mtb_average_speed 8.0 -> 12.0: 22 edges, 1.1 km
+  mtb_average_speed 8.0 -> 14.0: 1 edges, 0.0 km
+  mtb_average_speed 8.0 -> 16.0: 2 edges, 0.0 km
+  mtb_average_speed 8.0 -> 18.0: 15 edges, 0.5 km
+  mtb_network missing -> local: 91 edges, 35.5 km
+4114 changed edges, 0 not on a way in a relation with a list, 546 with a change outside the network values
+59 of 59 relations with a list changed at least one edge
+10657432	bicycle;foot	rcn;rwn	Bonneville Shoreline Trail	2106 edges	461.0 km
+11704351	bicycle;foot		Bonneville Shoreline Trail - Salt Lake	511 edges	123.6 km
+913495	bicycle;foot		Centennial Trail	365 edges	47.3 km
+11704408	bicycle;foot		Bonneville Shoreline Trail - Utah	328 edges	51.6 km
+11704328	bicycle;foot		Bonneville Shoreline Trail - Davis	277 edges	74.1 km
+11721467	bicycle;foot		Millennium Trail	205 edges	16.3 km
+11553279	bicycle;foot		Bonneville Shoreline Trail - Box Elder	185 edges	40.4 km
+11545878	bicycle;foot		Bonneville Shoreline Trail - Weber	185 edges	46.7 km
+18232311	bicycle;foot		SR-177 Trail	159 edges	31.9 km
+12384367	bicycle;foot		Bluff Trail	121 edges	14.5 km
+12006402	bicycle;foot		Buffalo Ranch Trail	97 edges	7.0 km
+12021949	bicycle;foot		Bonneville Shoreline Trail - Cache	88 edges	19.4 km
+12297145	bicycle;foot		Kays Creek Parkway	87 edges	9.3 km
+11701127	bicycle;foot		Utah Lake Shoreline Trail	80 edges	12.8 km
+12312928	bicycle;foot		McGriff Canal Trail	76 edges	8.2 km
+11721468	bicycle;foot		Olympic Parkway Trail	74 edges	5.8 km
+16129090	foot;bicycle		Clinton Canal Trail	73 edges	5.4 km
+12340763	bicycle;foot		Hooper Slough Trail	70 edges	6.4 km
+11700173	bicycle;foot		Crosstown Trail	65 edges	3.9 km
+12313581	bicycle;foot		Weber Pathways Rail Trail	48 edges	16.5 km
+12418363	bicycle;foot		Howard Slough Trail	47 edges	2.7 km
+11643841	bicycle;foot		SR-193 Trail	47 edges	5.8 km
+11806684	bicycle;foot		East Fork Wheeler Creek Trail	40 edges	5.4 km
+18907608	bicycle;foot		South Ogden Nature Trail	40 edges	2.3 km
+9721663	bicycle;foot	lcn	Whiptail	40 edges	4.3 km
+12006420	bicycle;foot		Haight Creek Trail	36 edges	2.5 km
+12312815	bicycle;foot		Mae's Way	34 edges	2.6 km
+19376748	bicycle;foot;		Mantua Reservoir	33 edges	6.7 km
+12021975	bicycle;foot		North Ogden Canyon Trail	33 edges	4.2 km
+11806682	bicycle;foot		Upper Wheeler Creek Trail	30 edges	6.5 km
+11206922	foot;bicycle	lwn	Red Hills Parkway	28 edges	5.5 km
+12384424	bicycle;foot		Syracuse Trail	24 edges	4.0 km
+11875215	bicycle;foot;motorcycle;horse		Skyline Trail	22 edges	34.8 km
+11207094	bicycle;foot	lcn	SR-18 Bike Path	22 edges	11.9 km
+11842117	bicycle;foot		Ogden Canyon Overlook Trail	20 edges	4.5 km
+12021556	bicycle;foot		Bair Creek Trail	18 edges	2.7 km
+11277300	foot;mtb	lwn	North River Trail	14 edges	2.5 km
+11277187	hiking;mtb	lwn	Cutler's Twist	13 edges	2.4 km
+11983879	bicycle;foot		Kingfisher Wetland Trail	13 edges	1.1 km
+11875213	bicycle;foot;motorcycle;horse		Lewis Peak Trail	11 edges	5.6 km
+11875212	bicycle;foot;motorcycle;horse		North Skyline Trail	10 edges	18.1 km
+11875214	bicycle;foot;motorcycle;horse		South Skyline Trail	10 edges	16.6 km
+11806681	bicycle;foot		Icebox Canyon Trail	10 edges	1.6 km
+11277323	foot;mtb	lwn	Cutler Creek Trail	9 edges	1.5 km
+11277056	foot;mtb	lwn	Pipeline Trail	9 edges	1.4 km
+11806686	bicycle;foot		Intermodal Hub Trail	9 edges	1.1 km
+11875234	bicycle;foot		Coldwater Canyon Trail	9 edges	2.3 km
+11277132	foot;mtb	lwn	Connector Trail	8 edges	2.0 km
+3393260	hiking;mtb	lwn	Red Canyon Rim Trail	8 edges	9.5 km
+11277114	hiking;mtb	lwn	Mule Ear Trail	7 edges	5.2 km
+13278640	hiking;mtb		Traildemic	7 edges	2.5 km
+11277322	hiking;mtb	lwn	Bicentennial Trail	6 edges	2.9 km
+11806683	bicycle;foot		Middle Fork Wheeler Creek Trail	6 edges	2.9 km
+11842118	bicycle;foot		Sardine Creek Trail	6 edges	7.5 km
+12797455	bicycle;foot		Church Loop Trail	5 edges	1.0 km
+11277112	foot;mtb	lwn	Cinch Trail	4 edges	1.7 km
+11277113	hiking;mtb	lwn	Mule Shoe Trail	4 edges	2.4 km
+11806687	bicycle;foot		21st Street Pond Trail	4 edges	1.7 km
+11277331	hiking;mtb	lwn	Bicentennial Middle Trail	2 edges	1.4 km

@@ -1,0 +1,130 @@
+10:57:59.143 INFO  com.graphhopper.GraphHopper - version 12.0|2026-12-22T10:03:15Z (9,24,12,5,2,11)
+10:57:59.521 INFO  com.graphhopper.GraphHopper - No custom areas are used, custom_areas.directory not given
+10:57:59.542 INFO  com.graphhopper.GraphHopper - start creating graph from extracts/germany-261221.osm.pbf
+10:57:59.561 INFO  com.graphhopper.GraphHopper - using bike,foot|RAM|3D|no_turn_cost|nodes:9,edges:24,geometry:12,location_index:5,string_index:2,nodesCH:0,shortcuts:11, memory:totalMB:80, usedMB:56
+WARNING: A restricted method in java.lang.foreign.MemorySegment has been called
+WARNING: java.lang.foreign.MemorySegment::reinterpret has been called by com.graphhopper.storage.MMapForeignMemoryDataAccess in an unnamed module (file:/home/runner/work/graphhopper/graphhopper/jars/upstream.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+10:57:59.575 INFO  c.g.reader.osm.WaySegmentParser - Start reading OSM file: 'extracts/germany-261221.osm.pbf'
+10:57:59.575 INFO  c.g.reader.osm.WaySegmentParser - pass1 - start
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/home/runner/work/graphhopper/graphhopper/jars/upstream.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+10:58:24.733 INFO  c.g.reader.osm.WaySegmentParser - pass1 - start reading OSM ways
+10:58:41.486 INFO  c.g.reader.osm.WaySegmentParser - pass1 - processed ways: 10,000,000, accepted ways: 4,658,477, way nodes: 35,607,221, totalMB:5712, usedMB:3900
+10:58:50.064 INFO  c.g.reader.osm.WaySegmentParser - pass1 - processed ways: 20,000,000, accepted ways: 6,713,381, way nodes: 48,703,798, totalMB:8560, usedMB:3984
+10:58:54.966 INFO  c.g.reader.osm.WaySegmentParser - pass1 - processed ways: 30,000,000, accepted ways: 7,947,115, way nodes: 55,407,663, totalMB:8560, usedMB:6140
+10:58:59.975 INFO  c.g.reader.osm.WaySegmentParser - pass1 - processed ways: 40,000,000, accepted ways: 9,348,856, way nodes: 62,044,622, totalMB:8672, usedMB:5492
+10:59:05.530 INFO  c.g.reader.osm.WaySegmentParser - pass1 - processed ways: 50,000,000, accepted ways: 11,309,192, way nodes: 69,667,750, totalMB:9024, usedMB:7536
+10:59:11.278 INFO  c.g.reader.osm.WaySegmentParser - pass1 - processed ways: 60,000,000, accepted ways: 13,481,280, way nodes: 77,787,192, totalMB:11264, usedMB:7040
+10:59:16.924 INFO  c.g.reader.osm.WaySegmentParser - pass1 - processed ways: 70,000,000, accepted ways: 16,080,004, way nodes: 85,411,116, totalMB:11264, usedMB:5604
+10:59:18.087 INFO  c.g.reader.osm.WaySegmentParser - pass1 - start reading OSM relations
+10:59:21.320 INFO  c.g.reader.osm.WaySegmentParser - pass1 - finished, processed ways: 71,881,583, accepted ways: 16,540,384, way nodes: 86,672,078, relations: 920,518, totalMB:11264, usedMB:8208
+10:59:21.320 INFO  c.g.reader.osm.WaySegmentParser - pass1 - finished, took: 1min 21s
+10:59:21.322 INFO  c.g.reader.osm.WaySegmentParser - Creating graph. Node count (pillar+tower): 86672078, totalMB:11264, usedMB:8208
+10:59:21.322 INFO  c.g.reader.osm.WaySegmentParser - pass2 - start
+10:59:21.333 INFO  c.g.reader.osm.WaySegmentParser - pass2 - start reading OSM nodes
+10:59:23.006 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 10,000,000, accepted nodes: 7,027,225, totalMB:11264, usedMB:8564
+10:59:24.348 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 20,000,000, accepted nodes: 12,615,134, totalMB:11264, usedMB:7331
+10:59:25.546 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 30,000,000, accepted nodes: 17,173,105, totalMB:11264, usedMB:4758
+10:59:26.647 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 40,000,000, accepted nodes: 21,053,049, totalMB:11264, usedMB:2608
+10:59:27.492 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 50,000,000, accepted nodes: 23,073,279, totalMB:11264, usedMB:6892
+10:59:28.390 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 60,000,000, accepted nodes: 25,563,858, totalMB:11264, usedMB:4692
+10:59:29.277 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 70,000,000, accepted nodes: 27,894,722, totalMB:11264, usedMB:2487
+10:59:30.195 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 80,000,000, accepted nodes: 30,242,237, totalMB:11264, usedMB:6959
+10:59:31.065 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 90,000,000, accepted nodes: 32,332,938, totalMB:11264, usedMB:4730
+10:59:31.854 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 100,000,000, accepted nodes: 33,985,356, totalMB:11264, usedMB:8906
+10:59:32.676 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 110,000,000, accepted nodes: 35,775,027, totalMB:11264, usedMB:6588
+10:59:33.520 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 120,000,000, accepted nodes: 37,722,299, totalMB:11264, usedMB:4367
+10:59:34.315 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 130,000,000, accepted nodes: 39,344,360, totalMB:11264, usedMB:8607
+10:59:35.044 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 140,000,000, accepted nodes: 40,295,762, totalMB:11264, usedMB:6157
+10:59:35.795 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 150,000,000, accepted nodes: 41,372,675, totalMB:11264, usedMB:3811
+10:59:36.528 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 160,000,000, accepted nodes: 42,471,342, totalMB:11264, usedMB:8055
+10:59:37.252 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 170,000,000, accepted nodes: 43,503,228, totalMB:11264, usedMB:5731
+10:59:37.967 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 180,000,000, accepted nodes: 44,423,105, totalMB:11264, usedMB:3336
+10:59:38.661 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 190,000,000, accepted nodes: 45,276,246, totalMB:11264, usedMB:7420
+10:59:39.420 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 200,000,000, accepted nodes: 46,519,049, totalMB:11264, usedMB:5202
+10:59:40.175 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 210,000,000, accepted nodes: 47,753,491, totalMB:11264, usedMB:2978
+10:59:40.931 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 220,000,000, accepted nodes: 48,955,582, totalMB:11264, usedMB:7218
+10:59:41.729 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 230,000,000, accepted nodes: 50,375,473, totalMB:11264, usedMB:5078
+10:59:42.492 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 240,000,000, accepted nodes: 51,643,410, totalMB:11264, usedMB:2852
+10:59:43.255 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 250,000,000, accepted nodes: 52,981,721, totalMB:11264, usedMB:7152
+10:59:44.022 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 260,000,000, accepted nodes: 54,395,884, totalMB:11264, usedMB:4911
+10:59:44.808 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 270,000,000, accepted nodes: 55,875,891, totalMB:11264, usedMB:2736
+10:59:45.590 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 280,000,000, accepted nodes: 57,390,346, totalMB:11264, usedMB:7127
+10:59:46.385 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 290,000,000, accepted nodes: 59,030,315, totalMB:11264, usedMB:4977
+10:59:47.227 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 300,000,000, accepted nodes: 60,933,084, totalMB:11264, usedMB:2822
+10:59:48.059 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 310,000,000, accepted nodes: 62,836,348, totalMB:11264, usedMB:7250
+10:59:48.895 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 320,000,000, accepted nodes: 64,816,811, totalMB:11264, usedMB:5104
+10:59:49.740 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 330,000,000, accepted nodes: 66,735,582, totalMB:11264, usedMB:2872
+10:59:50.583 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 340,000,000, accepted nodes: 68,698,406, totalMB:11264, usedMB:7292
+10:59:51.356 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 350,000,000, accepted nodes: 69,998,118, totalMB:11264, usedMB:4967
+10:59:52.185 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 360,000,000, accepted nodes: 71,586,148, totalMB:11264, usedMB:2843
+10:59:53.009 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 370,000,000, accepted nodes: 73,206,665, totalMB:11264, usedMB:7251
+10:59:53.873 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 380,000,000, accepted nodes: 75,171,443, totalMB:11264, usedMB:5257
+10:59:54.775 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 390,000,000, accepted nodes: 76,985,870, totalMB:11264, usedMB:3460
+10:59:55.644 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 400,000,000, accepted nodes: 78,887,565, totalMB:11264, usedMB:8124
+10:59:56.513 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 410,000,000, accepted nodes: 80,791,369, totalMB:11264, usedMB:6155
+10:59:57.398 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 420,000,000, accepted nodes: 82,782,769, totalMB:11264, usedMB:4202
+10:59:58.200 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 430,000,000, accepted nodes: 84,296,277, totalMB:11264, usedMB:8570
+10:59:59.046 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed nodes: 440,000,000, accepted nodes: 85,947,492, totalMB:11264, usedMB:6557
+10:59:59.455 INFO  c.g.reader.osm.WaySegmentParser - pass2 - start reading OSM ways
+10:59:59.466 INFO  c.g.reader.dem.SRTMProvider - srtm Elevation Provider, from: https://srtm.kurviger.de/SRTM3/, to: /home/runner/work/graphhopper/graphhopper/srtm, as: FOREIGN_MMAP using interpolate: false
+11:02:06.393 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed ways: 10,000,000, totalMB:10912, usedMB:7533
+11:02:53.675 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed ways: 20,000,000, totalMB:10912, usedMB:7863
+11:03:19.588 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed ways: 30,000,000, totalMB:10912, usedMB:7182
+11:03:46.960 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed ways: 40,000,000, totalMB:10912, usedMB:7066
+11:04:21.076 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed ways: 50,000,000, totalMB:10912, usedMB:5162
+11:04:58.583 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed ways: 60,000,000, totalMB:10912, usedMB:5043
+11:05:41.006 INFO  c.g.reader.osm.WaySegmentParser - pass2 - processed ways: 70,000,000, totalMB:10912, usedMB:8799
+11:05:48.064 INFO  c.g.reader.osm.WaySegmentParser - pass2 - start reading OSM relations
+11:05:49.198 INFO  c.g.reader.osm.WaySegmentParser - pass2 - finished, processed ways: 71,881,583, way nodes: 86,672,078, nodes with tags: 2,308,117, node tag capacity: 56,631,296, ignored barriers at junctions: 16,520
+11:05:49.198 INFO  c.g.reader.osm.WaySegmentParser - pass2 - finished, took: 6min 27s
+11:05:49.204 INFO  c.g.reader.osm.WaySegmentParser - Finished reading OSM file. pass1: 81s,  pass2: 387s,  total: 469s memory: totalMB:10912, usedMB:8295
+11:05:49.211 INFO  c.graphhopper.reader.osm.OSMReader - Finished reading OSM file: /home/runner/work/graphhopper/graphhopper/extracts/germany-261221.osm.pbf, nodes: 25,454,762, edges: 32,219,745, zero distance edges: 973,736
+11:05:54.057 INFO  c.g.r.d.BridgeTunnelTowerCorrection - BridgeTunnelTowerCorrection: corrected 98543 towers, skipped 101630 (insufficient road samples), rejected 531160 (would steepen the road network). init 0s, dijkstra 2s, interpolate 1s
+11:05:58.144 INFO  com.graphhopper.GraphHopper - Tower correction 4s, bridge interpolation 1s, tunnel interpolation 1s, ferry interpolation 1s
+11:06:07.300 INFO  com.graphhopper.GraphHopper - sorting graph along Hilbert curve.... (memory:totalMB:9392, usedMB:3319)
+11:06:18.305 INFO  com.graphhopper.GraphHopper - calculating sort order took: 11.00s, memory:totalMB:9392, usedMB:3935
+11:06:18.722 INFO  com.graphhopper.GraphHopper - sort graph for fixed ordering...
+11:06:40.108 INFO  com.graphhopper.GraphHopper - sorting 32,219,745 edges took: 21.39s
+11:06:49.133 INFO  com.graphhopper.GraphHopper - sorting 25,454,762 nodes took: 9.02s
+11:06:49.137 INFO  c.g.r.s.PrepareRoutingSubnetworks - Start marking subnetworks, prepare.min_network_size: 200, threads: 1, nodes: 25,454,762, edges: 32,219,745, jobs: [bike_subnetwork|com.graphhopper.routing.weighting.custom.CustomWeighting@5b852b49, mtb_subnetwork|com.graphhopper.routing.weighting.custom.CustomWeighting@cdb2d95, hike_subnetwork|com.graphhopper.routing.weighting.custom.CustomWeighting@122d6c22], totalMB:9392, usedMB:6326
+11:07:28.649 INFO  c.g.r.s.PrepareRoutingSubnetworks - mtb - Found 6245815 subnetworks (6093376 single edges and 152439 components with more than one edge, total nodes: 64439490), took: 39.501312s
+11:07:28.651 INFO  c.g.r.s.PrepareRoutingSubnetworks - mtb - Marked 6245761 subnetworks (biggest: 388 edges) -> 54 components(s) remain (smallest: 400, biggest: 57500298 edges), total marked edges: 389368, took: 5.048E-6s
+11:07:57.885 INFO  c.g.r.s.PrepareRoutingSubnetworks - hike - Found 5092592 subnetworks (4975871 single edges and 116721 components with more than one edge, total nodes: 64439490), took: 29.233889s
+11:07:57.885 INFO  c.g.r.s.PrepareRoutingSubnetworks - hike - Marked 5092566 subnetworks (biggest: 398 edges) -> 26 components(s) remain (smallest: 400, biggest: 58846149 edges), total marked edges: 285544, took: 1.664E-6s
+11:08:34.332 INFO  c.g.r.s.PrepareRoutingSubnetworks - bike - Found 6384863 subnetworks (6226996 single edges and 157867 components with more than one edge, total nodes: 64439490), took: 36.446823s
+11:08:34.332 INFO  c.g.r.s.PrepareRoutingSubnetworks - bike - Marked 6384806 subnetworks (biggest: 388 edges) -> 57 components(s) remain (smallest: 400, biggest: 57336958 edges), total marked edges: 403046, took: 1.864E-6s
+11:08:36.280 INFO  c.g.r.s.PrepareRoutingSubnetworks - Finished finding and marking subnetworks for 3 jobs, took: 107.14306s, totalMB:11264, usedMB:5119
+11:08:36.280 INFO  com.graphhopper.GraphHopper - nodes: 25,454,762, edges: 32,219,745
+11:08:36.309 INFO  com.graphhopper.GraphHopper - flushing graph bike,foot|RAM|3D|no_turn_cost|nodes:9,edges:24,geometry:12,location_index:5,string_index:2,nodesCH:0,shortcuts:11, details:edges: 32,219,745(1537MB), nodes: 25,454,762(389MB), bounds: 5.8630797,25.1965582,47.2491573,60.4363296,-76.0,2933.0, name:(76MB), geo:347,961,167/-1(332MB), totalMB:11264, usedMB:5119)
+11:08:39.555 INFO  com.graphhopper.GraphHopper - flushed graph totalMB:11264, usedMB:5561)
+11:08:47.765 INFO  c.g.storage.index.LocationIndexTree - location index created in 8.205219s, size:41,785,109, leafs:2,796,143, precision:300, depth:7, checksum:7326411, entries:[16, 16, 16, 16, 16, 4, 4], entriesPerLeaf:14.943838
+	Command being timed: "java -Xmx11g -Xlog:gc:file=out/import-3-2-upstream.log.gc -Ddw.graphhopper.datareader.file=extracts/germany-261221.osm.pbf -Ddw.graphhopper.graph.location=graphs/bench -jar jars/upstream.jar import scripts/config.yml"
+	User time (seconds): 898.48
+	System time (seconds): 13.77
+	Percent of CPU this job got: 140%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:50.69
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12264640
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 333
+	Minor (reclaiming a frame) page faults: 3640128
+	Voluntary context switches: 400121
+	Involuntary context switches: 42911
+	Swaps: 0
+	File system inputs: 10132536
+	File system outputs: 7158432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+graph bytes: 2641416462

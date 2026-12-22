@@ -1,0 +1,17 @@
+replaced 59 relations with 118
+nodes 1368787 / 1368787, edges 1829227 / 1829227
+encoded values per edge: 30, values compared: 62193718
+edges with different nodes, distance, geometry or name: 0
+  bike_network local (first): 13003
+  bike_network missing (first): 1806334
+  bike_network national (first): 7448
+  bike_network regional (first): 2442
+  foot_network local (first): 7002
+  foot_network missing (first): 1818538
+  foot_network national (first): 1282
+  foot_network regional (first): 2405
+  mtb_network local (first): 1296
+  mtb_network missing (first): 1827928
+  mtb_network national (first): 3
+edges with a different encoded value: 0
+1829227 edges, 4114 on ways in relations with lists, differences from the extract: 0

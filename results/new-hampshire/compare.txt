@@ -1,0 +1,66 @@
+different: edges
+different: properties
+different: properties.txt
+identical: edgekv_keys
+identical: edgekv_vals
+identical: geometry
+identical: location_index
+identical: nodes
+nodes 626455 / 626455, edges 764409 / 764409
+encoded values per edge: 30, values compared: 25989906
+edges with different nodes, distance, geometry or name: 0
+  bike_network local (first): 1494
+  bike_network missing (first): 760342
+  bike_network national (first): 1141
+  bike_network regional (first): 1432
+  foot_network local (first): 3785
+  foot_network missing (first): 759585
+  foot_network national (first): 432
+  foot_network regional (first): 607
+  mtb_network local (first): 135
+  mtb_network missing (first): 764274
+edges with a different encoded value: 228
+  bike_average_speed 12.0 -> 16.0: 1 edges, 0.7 km
+  bike_average_speed 12.0 -> 18.0: 2 edges, 0.1 km
+  bike_average_speed 6.0 -> 18.0: 2 edges, 1.1 km
+  bike_average_speed 8.0 -> 10.0: 1 edges, 0.0 km
+  bike_network missing -> local: 30 edges, 2.7 km
+  bike_network missing -> regional: 39 edges, 13.3 km
+  foot_network missing -> local: 189 edges, 56.1 km
+  foot_network missing -> regional: 39 edges, 13.3 km
+  mtb_average_speed 10.0 -> 14.0: 1 edges, 0.0 km
+  mtb_average_speed 12.0 -> 16.0: 1 edges, 0.7 km
+  mtb_average_speed 12.0 -> 20.0: 2 edges, 0.1 km
+  mtb_average_speed 6.0 -> 20.0: 2 edges, 1.1 km
+  mtb_network missing -> local: 159 edges, 53.4 km
+228 changed edges, 0 not on a way in a relation with a list, 6 with a change outside the network values
+29 of 29 relations with a list changed at least one edge
+7300836	foot;bicycle	rcn;rwn	Concord - Lake Sunapee Rail Trail	39 edges	13.2 km
+17155052	bicycle;hiking	lcn	Jolly Rand Trail	25 edges	2.1 km
+13124677	hiking;mtb	lwn;lcn	Camp Trail	16 edges	4.6 km
+13125079	hiking;mtb	lwn;lcn	One-Mile Trail	14 edges	2.0 km
+13125081	hiking;mtb	lwn;lcn	Pitch Pine Trail	13 edges	2.3 km
+11687988	hiking;mtb	lwn;lcn	Broken Boulder Trail	12 edges	3.7 km
+11687987	hiking;mtb	lwn;lcn	Chipmunk Trail	11 edges	3.4 km
+13124907	hiking;mtb	lwn;lcn	Ferret Trail	10 edges	6.0 km
+13124911	hiking;mtb	lwn;lcn	Hemlock Trail	10 edges	4.0 km
+13125074	hiking;mtb	lwn;lcn	Little Bear Trail	10 edges	2.1 km
+13125083	hiking;mtb	lwn;lcn	Sentinel Pine Trail	8 edges	2.2 km
+13125082	hiking;mtb	lwn;lcn	Salt Lick Trail	8 edges	2.0 km
+11687991	hiking;mtb	lwn;lcn	Bear Hill Trail	7 edges	3.0 km
+13124913	hiking;mtb	lwn;lcn	Lane Trail	6 edges	2.2 km
+11687986	hiking;mtb	lwn	Bobcat Trail	6 edges	2.3 km
+11687989	hiking;mtb	lwn	Hall Mountain Marsh Trail	6 edges	2.2 km
+13124678	hiking;mtb	lwn;lcn	Carr Ridge Trail	5 edges	2.5 km
+13125080	hiking;mtb	lwn;lcn	Old South Road	5 edges	1.1 km
+13124674	hiking;mtb	lwn;lcn	Bear Brook Upper Trail	4 edges	1.8 km
+17193082	bicycle;hiking	lwn	Pennell Path	3 edges	0.2 km
+13125086	hiking;mtb	lwn;lcn	Wild Cat	3 edges	1.1 km
+13124672	hiking;mtb	lwn;lcn	Alp d'Huez Trail	2 edges	0.8 km
+13124905	hiking;mtb	lwn;lcn	Deer Trail	2 edges	0.5 km
+17193083	bicycle;hiking	lwn	Red Trail	1 edges	0.1 km
+17193081	bicycle;hiking	lwn	Blue Trail	1 edges	0.3 km
+13014127	hiking;mtb	lwn;lcn	Knowlton Trail	1 edges	1.1 km
+13124673	hiking;mtb	lwn;lcn	Bear Brook Lower Trail	1 edges	1.1 km
+13124906	hiking;mtb	lwn;lcn	Down and Back Trail	1 edges	1.2 km
+13125111	hiking;mtb	lwn;lcn	Porcupine	1 edges	0.3 km

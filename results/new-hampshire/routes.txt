@@ -1,0 +1,6 @@
+new-hampshire near bike {'pairs': 40, 'changed': 7, 'more trail': 7}
+new-hampshire near mtb {'pairs': 40, 'changed': 13, 'more trail': 13}
+new-hampshire near hike {'pairs': 40, 'changed': 22, 'more trail': 22}
+new-hampshire control bike {'pairs': 300, 'changed': 0}
+new-hampshire control mtb {'pairs': 300, 'changed': 0}
+new-hampshire control hike {'pairs': 300, 'changed': 0}

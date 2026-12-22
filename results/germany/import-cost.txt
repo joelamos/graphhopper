@@ -1,0 +1,7 @@
+9 pairs on 3 runners. Median (min to max), and median of the change within a pair (min to max)
+import, wall time (s): 637.09 (452.16 to 690.21) -> 642.64 (447.30 to 686.55), +0.17% (-1.75% to +3.39%)
+import, CPU time (s): 889.91 (660.34 to 949.06) -> 890.88 (649.87 to 955.36), +0.02% (-2.05% to +1.65%)
+relations in pass 1 (s): 3.28 (2.47 to 3.76) -> 3.59 (2.65 to 4.16), +7.50% (+3.19% to +14.40%)
+peak resident memory (MB): 11959 (11793 to 11979) -> 11935 (11012 to 11977), -0.36% (-7.95% to +1.51%)
+peak heap after a collection (MB): 8430 (7664 to 8748) -> 8408 (7524 to 8701), -0.24% (-6.13% to +11.33%)
+graph size (bytes): 2641416462 (2641416462 to 2641416462) -> 2641416462 (2641416462 to 2641416462), +0.00% (+0.00% to +0.00%)

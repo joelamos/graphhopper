@@ -1,0 +1,35 @@
+{
+ "route relations": 1178,
+ "with a cycling or walking mode": 587,
+ "with a list": 29,
+ "with a list and a cycling or walking mode": 29
+}
+7300836	foot;bicycle	rcn;rwn	21	Concord - Lake Sunapee Rail Trail
+17155052	bicycle;hiking	lcn	21	Jolly Rand Trail
+13124677	hiking;mtb	lwn;lcn	10	Camp Trail
+13125081	hiking;mtb	lwn;lcn	10	Pitch Pine Trail
+13124911	hiking;mtb	lwn;lcn	8	Hemlock Trail
+11687987	hiking;mtb	lwn;lcn	6	Chipmunk Trail
+11687988	hiking;mtb	lwn;lcn	6	Broken Boulder Trail
+13125079	hiking;mtb	lwn;lcn	6	One-Mile Trail
+11687991	hiking;mtb	lwn;lcn	5	Bear Hill Trail
+13125074	hiking;mtb	lwn;lcn	5	Little Bear Trail
+13125080	hiking;mtb	lwn;lcn	5	Old South Road
+13125082	hiking;mtb	lwn;lcn	5	Salt Lick Trail
+13125083	hiking;mtb	lwn;lcn	5	Sentinel Pine Trail
+13124907	hiking;mtb	lwn;lcn	4	Ferret Trail
+11687989	hiking;mtb	lwn	3	Hall Mountain Marsh Trail
+13124913	hiking;mtb	lwn;lcn	3	Lane Trail
+13125086	hiking;mtb	lwn;lcn	3	Wild Cat
+13124674	hiking;mtb	lwn;lcn	2	Bear Brook Upper Trail
+13124678	hiking;mtb	lwn;lcn	2	Carr Ridge Trail
+17193082	bicycle;hiking	lwn	2	Pennell Path
+11687986	hiking;mtb	lwn	1	Bobcat Trail
+13014127	hiking;mtb	lwn;lcn	1	Knowlton Trail
+13124672	hiking;mtb	lwn;lcn	1	Alp d'Huez Trail
+13124673	hiking;mtb	lwn;lcn	1	Bear Brook Lower Trail
+13124905	hiking;mtb	lwn;lcn	1	Deer Trail
+13124906	hiking;mtb	lwn;lcn	1	Down and Back Trail
+13125111	hiking;mtb	lwn;lcn	1	Porcupine
+17193081	bicycle;hiking	lwn	1	Blue Trail
+17193083	bicycle;hiking	lwn	1	Red Trail

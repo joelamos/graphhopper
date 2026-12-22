@@ -1,0 +1,29 @@
+{
+ "route relations": 205662,
+ "with a cycling or walking mode": 113221,
+ "with a list": 3754,
+ "with a list and a cycling or walking mode": 23
+}
+8859310	bicycle;hiking	lcn	193	Naturpalette
+4217868	bicycle;hiking	lcn;lwn	187	Riederinger Rundn
+14361206	bicycle;hiking	lcn	153	750 Jahre Dallgow-Döberitz
+1661796	bicycle	lcn;lwn	82	Ochsenweg, Exkurs Ochsenschleichweg
+16174190	hiking;running	lwn	59	Borkumer Meilenlauf
+15754586	hiking;bicycle	lwn;lcn	55	La Carrière de la Kreuzheck
+285671	hiking;running		47	Crosslaufstrecke TV Goldbach
+3758323	bicycle;inline_skates;hiking	lcn	43	Bornhorst pur
+8503214	nordic_walking;hiking	Nordic-Walking-Park Dammer Berge	36	Nordic-Walking-Runde 8
+8503195	nordic_walking;hiking	Nordic-Walking-Park Dammer Berge	34	Nordic-Walking-Runde 7
+8503225	nordic_walking;hiking	Nordic-Walking-Park Dammer Berge	29	Nordic-Walking-Runde 9
+16748511	hiking;cycling	lwn;lcn	22	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 3
+16748499	hiking;cycling	lwn;lcn	21	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 2
+12916790	bicycle;hiking	lcn;lwn	20	Riederinger Rundn - optionale Abkürzungen
+16741803	hiking;cycling	lwn;lcn	16	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 1
+3308032	foot;bicycle		14	Kiessee-Rundkurs 2b
+16748522	hiking;cycling	lwn;lcn	14	Zu Fuß und mit dem Fahrrad durch Schierwaldenrath - 4
+3308031	foot;bicycle		13	Kiessee-Rundkurs 2a
+907017	bicycle;foot		10	Radweg Neuhäusel - Simmern
+17882023	hiking;worship	lwn	5	Hösbacher Kreuzweg
+17882024	hiking;worship		5	Kreuzweg Haibach
+13325348	foot;bicycle		1	Biotopverbund Donau-Iller
+11498201	hiking;foot;bicycle		0	Felix und sein Hut
