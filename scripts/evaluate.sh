@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the graphs of one profile and compare them. STEPS lists the builds in order: u = upstream, p = patched,
 # s = upstream with separate relations, w = a build that is thrown away, because the first one on a runner is always
-# slower. "compare" and "routes" follow the builds when they are listed too.
+# slower. "compare", "routes" and "times" (response times) follow the builds when they are listed too.
 set -euo pipefail
 source scripts/env.sh
 mkdir -p out graphs
@@ -48,7 +48,7 @@ if [[ $STEPS == *compare* ]]; then
   grep -q "^changed edges 0 " out/equivalence.txt
   rm -rf graphs/separate
 fi
-if [[ $STEPS == *routes* ]]; then
+if [[ $STEPS == *routes* || $STEPS == *times* ]]; then
   port=8081
   for name in upstream patched; do
     python3 - "$name" "$port" <<'PY'
@@ -67,14 +67,23 @@ PY
     timeout 900 bash -c "until curl -fs localhost:$port/ors/v2/health | grep -q ready; do sleep 2; done"
   done
   request() { python3 scripts/request_routes.py "http://localhost:$1/ors" out/trips.json "$PROFILE" "$2" --threads 1 "${@:3}"; }
-  request 8081 out/routes-upstream.json.gz
-  request 8082 out/routes-patched.json.gz
-  python3 scripts/compare_routes.py out/routes-upstream.json.gz out/routes-patched.json.gz | tee out/routes.md
-  # the first round warmed up both servers, so only this one is used for the response times
-  for round in 1 2 3; do
-    request 8082 "out/times-patched-$round.json.gz" --variants recommended --kinds trail,medium
-    request 8081 "out/times-upstream-$round.json.gz" --variants recommended --kinds trail,medium
-    python3 scripts/compare_routes.py "out/times-upstream-$round.json.gz" "out/times-patched-$round.json.gz" | grep "median response" | tee -a out/times.txt
-  done
+  if [[ $STEPS == *routes* ]]; then
+    request 8081 out/routes-upstream.json.gz
+    request 8082 out/routes-patched.json.gz
+    python3 scripts/compare_routes.py out/routes-upstream.json.gz out/routes-patched.json.gz | tee out/routes.md
+  else
+    recommended() { request "$1" "$2" --variants recommended --kinds trail,medium; }
+    for port in 8081 8082 8082 8081; do recommended $port out/warm-up.json.gz; done
+    rm out/warm-up.json.gz
+    for round in 1 2 3 4 5 6 7 8; do # the one that goes first changes in every round
+      if ((round % 2)); then
+        recommended 8081 "out/times-upstream-$round.json.gz"
+        recommended 8082 "out/times-patched-$round.json.gz"
+      else
+        recommended 8082 "out/times-patched-$round.json.gz"
+        recommended 8081 "out/times-upstream-$round.json.gz"
+      fi
+    done
+  fi
   kill $(jobs -p)
 fi

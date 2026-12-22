@@ -64,11 +64,11 @@ for w in osmium.FileProcessor(extract, osmium.osm.NODE | osmium.osm.WAY).with_lo
 fig, axes = plt.subplots(1, 2, figsize=(14, 7.9), facecolor="white")
 for ax, r, name, colour in zip(axes, routes, ("Before", "After"), ("#c2410c", "#1d4ed8")):
     ax.set_facecolor("#f6f4ef")
-    ax.add_collection(PolyCollection(green, facecolors="#dfead6", edgecolors="none"))
-    ax.add_collection(PolyCollection(water, facecolors="#b9d6e8", edgecolors="none"))
+    ax.add_collection(PolyCollection(green, facecolors="#dfead6", edgecolors="none", zorder=1))
+    ax.add_collection(PolyCollection(water, facecolors="#b9d6e8", edgecolors="none", zorder=1))
     for lines, c, width, style in ((streams, "#b9d6e8", 1.2, "-"), (paths, "#b5ab9b", 0.8, (0, (3, 2))), (streets, "#cfc9bf", 1.6, "-"),
                                    (roads, "#b3aca0", 3, "-"), (trail, "#86c98b", 7, "-")):
-        ax.add_collection(LineCollection(lines, colors=c, linewidths=width, linestyles=style, capstyle="round"))
+        ax.add_collection(LineCollection(lines, colors=c, linewidths=width, linestyles=style, capstyle="round", zorder=1))
     xs, ys = zip(*r["geometry"])
     ax.plot(xs, ys, color="white", lw=6, solid_capstyle="round", solid_joinstyle="round")
     ax.plot(xs, ys, color=colour, lw=3.6, solid_capstyle="round", solid_joinstyle="round")
@@ -85,7 +85,7 @@ for name, line in sorted(labels.items(), key=lambda x: -len(x[1]))[:14]:
     (x0, y0), (x1, y1) = line[max(i - 1, 0)], line[min(i + 1, len(line) - 1)]
     angle = math.degrees(math.atan2(y1 - y0, (x1 - x0) / stretch))
     for ax in axes:
-        ax.text(*line[i], name, fontsize=7, color="#5c564c", rotation=(angle + 90) % 180 - 90, ha="center", va="center", clip_on=True,
+        ax.text(*line[i], name, fontsize=7, color="#5c564c", rotation=(angle + 90) % 180 - 90, ha="center", va="center", clip_on=True, zorder=1.5,
                 bbox={"boxstyle": "square,pad=0.1", "fc": "#f6f4ef", "ec": "none", "alpha": 0.75})
 fig.text(0.01, 0.975, title, fontsize=13, va="top")
 fig.text(0.01, 0.015, "Green: the trail with lists in its route relation. A to B, openrouteservice before and after the change.", fontsize=10, color="#444")

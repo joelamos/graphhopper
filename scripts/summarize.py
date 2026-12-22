@@ -100,6 +100,8 @@ print("\n## Response times of recommended routes, ms\n")
 print("| extract | profile | routes | median, upstream | median, patched | range over the rounds, upstream | patched |")
 print("| --- | --- | ---: | ---: | ---: | ---: | ---: |")
 for *_, region, profile, f in jobs:
+    if not f.name.endswith("response-times"):
+        continue
     runs = {}
     for name in ("upstream", "patched"):
         rounds = []

@@ -1,4 +1,4 @@
-"""Rank the routes that changed by how much more of them follows a trail whose relation has lists.
+"""Rank the routes that changed by how much more of them follows a trail whose relation has lists, and count them.
 
 usage: examples.py extract trips.json variant result-folder...
 """
@@ -52,7 +52,12 @@ for folder in sys.argv[4:]:
             continue
         (on_a, each_a), (on_b, each_b) = split(a), split(b)
         best = max(each_b, key=lambda k: each_b[k] - each_a[k], default=None)
-        rows.append((on_b / b["distance"] - on_a / a["distance"], content["profile"], i, trips[i]["kind"], a["distance"] / 1000,
+        rows.append((1000 * (on_b / b["distance"] - on_a / a["distance"]), content["profile"], i, trips[i]["kind"], a["distance"] / 1000,
                      b["distance"] / 1000, on_a, on_b, best and f"{best} {data['relations'][best]['name']}"))
 for _, profile, i, kind, a, b, on_a, on_b, best in sorted(rows, key=lambda r: -r[0]):
     print(f"{profile}\t{i}\t{kind}\t{a:.1f}\t{b:.1f}\t{on_a:.1f}\t{on_b:.1f}\t{best}")
+print()
+for profile in dict.fromkeys(r[1] for r in rows):
+    gains = [r[0] for r in rows if r[1] == profile]
+    print(f"{profile}: {len(gains)} {variant} routes changed, a larger share on the trails in {sum(g > 0.005 for g in gains)}, "
+          f"a smaller one in {sum(g < -0.005 for g in gains)}")

@@ -1,10 +1,10 @@
 {
- "regions": ["germany"],
+ "regions": ["utah"],
  "tests": [],
  "compare": [
-  {"region": "germany", "profile": "cycling-regular", "name": "timing-import-1", "heap": "12g", "data_access": "RAM_STORE", "steps": "w u p p u u p p u", "import_only": "yes"},
-  {"region": "germany", "profile": "cycling-regular", "name": "timing-import-2", "heap": "12g", "data_access": "RAM_STORE", "steps": "w p u u p p u u p", "import_only": "yes"},
-  {"region": "germany", "profile": "foot-hiking", "name": "timing-import-1", "heap": "12g", "data_access": "RAM_STORE", "steps": "w u p p u u p p u", "import_only": "yes"},
-  {"region": "germany", "profile": "foot-hiking", "name": "timing-import-2", "heap": "12g", "data_access": "RAM_STORE", "steps": "w p u u p p u u p", "import_only": "yes"}
+  {"region": "utah", "profile": "cycling-regular", "name": "response-times", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p times"},
+  {"region": "utah", "profile": "cycling-electric", "name": "response-times", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p times"},
+  {"region": "utah", "profile": "foot-walking", "name": "response-times", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p times"},
+  {"region": "utah", "profile": "foot-hiking", "name": "response-times", "heap": "4g", "data_access": "RAM_STORE", "steps": "u p times"}
  ]
 }
