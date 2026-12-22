@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p out graphs
-          sh scripts/measure.sh ${{ matrix.version }} ${{ matrix.model }} $PBF 500 out FOREIGN_MMAP 10g 2>&1 | tee out/prepare.log | grep -vE "duplicate|osm_warnings" | cut -c1-220
+          sh scripts/measure.sh ${{ matrix.version }} ${{ matrix.model }} $PBF 500 out RAM 12g 2>&1 | tee out/prepare.log | grep -vE "duplicate|osm_warnings" | cut -c1-220
           exit ${PIPESTATUS[0]}
       - run: du -sh graphs/*; free -m; ls out
       - uses: actions/upload-artifact@v7
@@ -49,6 +49,7 @@ jobs:
         run: |
           sudo swapoff -a; mkdir -p out; ls graphs
           for i in 1 2 3 4 5 6; do
+            [ $SECONDS -gt 16000 ] && { echo "stopping after $((i - 1)) rounds"; break; }
             if [ $((i % 2)) = 1 ]; then order="upstream patch"; else order="patch upstream"; fi
             for v in $order; do
               sh scripts/measure.sh $v ${{ matrix.model }} $PBF 5000 out RAM 12g > out/measure-$i-$v.log 2>&1 || { tail -30 out/measure-$i-$v.log; exit 1; }
