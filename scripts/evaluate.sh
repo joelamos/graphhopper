@@ -72,8 +72,8 @@ PY
   python3 scripts/compare_routes.py out/routes-upstream.json.gz out/routes-patched.json.gz | tee out/routes.md
   # the first round warmed up both servers, so only this one is used for the response times
   for round in 1 2 3; do
-    request 8082 "out/times-patched-$round.json.gz" --variants recommended
-    request 8081 "out/times-upstream-$round.json.gz" --variants recommended
+    request 8082 "out/times-patched-$round.json.gz" --variants recommended --kinds trail,medium
+    request 8081 "out/times-upstream-$round.json.gz" --variants recommended --kinds trail,medium
     python3 scripts/compare_routes.py "out/times-upstream-$round.json.gz" "out/times-patched-$round.json.gz" | grep "median response" | tee -a out/times.txt
   done
   kill $(jobs -p)

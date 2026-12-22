@@ -85,7 +85,10 @@ def route(job):
 
 
 trips = [t for t in json.load(open(a.trips))["trips"] if t["kind"] in a.kinds.split(",") and t["id"] % a.every == 0]
-jobs = [(t, v) for v in VARIANTS for t in trips if v != "easy slopes" or km(t["points"]) < 20]
+jobs = [(t, v) for v in VARIANTS for t in trips
+        if (v != "easy slopes" or km(t["points"]) < 20)
+        # openrouteservice needs up to a minute for each of these in Germany, so every fifth has to be enough
+        and (t["kind"] != "long" or t["id"] % 5 == 0 or not (v == "fastest" or a.profile == "wheelchair"))]
 if a.per_minute:
     partial = Path(a.out + ".partial")
     rows = [json.loads(line) for line in partial.read_text().splitlines()] if partial.exists() else []
