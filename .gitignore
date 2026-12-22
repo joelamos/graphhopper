@@ -1,9 +1,9 @@
-jars/
-venv/
-extracts/
-srtm/
-graphs/
-out/
-source/
+/jars/
+/venv/
+/extracts/
+/srtm/
+/graphs/
+/out/
+/source/
 *.osm.pbf
 __pycache__/

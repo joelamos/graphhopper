@@ -1,0 +1,37 @@
+name: Build both versions
+description: Puts upstream.jar, patch.jar, upstream-tools.jar and patch-tools.jar into jars/
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 25
+    - shell: bash
+      run: cat versions.env >> "$GITHUB_ENV"
+    - id: cache
+      uses: actions/cache@v6
+      with:
+        path: jars
+        key: jars-${{ hashFiles('versions.env') }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        mkdir -p jars
+        git clone -q https://github.com/joelamos/graphhopper.git source
+        for v in upstream patch; do
+          if [ $v = upstream ]; then sha=$UPSTREAM; else sha=$PATCH; fi
+          git -C source checkout -q $sha
+          mvn -B -q -f source/pom.xml -T4 -DskipTests -pl web,tools -am clean package
+          cp source/web/target/graphhopper-web-*-SNAPSHOT.jar jars/$v.jar
+          cp source/tools/target/graphhopper-tools-*-jar-with-dependencies.jar jars/$v-tools.jar
+          unzip -p jars/$v.jar com/graphhopper/gitinfo | tee jars/$v.gitinfo
+        done
+        rm -rf source
+    - shell: bash
+      run: |
+        ls -l jars
+        java -version
+        lscpu | grep -E 'Model name|^CPU\(s\)'
+        free -g
+        python3 -m venv venv && venv/bin/pip -q install osmium==4.4.0

@@ -61,3 +61,4 @@ jobs:
           path: |
             out
             server-*.log
+# push 2: include the jars action
