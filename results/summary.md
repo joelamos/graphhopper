@@ -143,24 +143,24 @@
 | germany | cycling-regular | compare | upstream | 2,907.5 | 4,017.4 | 13,309 | 14,719 | 5,218,798,143 | 4267 |
 | germany | cycling-regular | compare | patched | 2,997.5 | 4,088.4 | 13,312 | 14,272 | 5,218,798,143 | 13553 |
 | germany | cycling-regular | compare | separate | 2,830.4 | 3,958.8 | 13,304 | 14,296 | 5,218,798,143 | 1134 |
-| germany | cycling-regular | timing-import-1 | warm-up | 517.5 | 848.1 | 6,052 | 13,901 | 2,419,099,824 | 0 |
-| germany | cycling-regular | timing-import-1 | upstream | 483.2 | 847.7 | 6,002 | 13,130 | 2,419,099,824 | 104 |
-| germany | cycling-regular | timing-import-1 | patched | 474.0 | 822.4 | 5,954 | 13,076 | 2,419,099,824 | 1 |
-| germany | cycling-regular | timing-import-1 | patched-again | 484.9 | 856.4 | 7,193 | 13,089 | 2,419,099,824 | 0 |
-| germany | cycling-regular | timing-import-1 | upstream-again | 537.4 | 970.2 | 7,228 | 13,089 | 2,419,099,824 | 4699 |
-| germany | cycling-regular | timing-import-1 | upstream-again | 488.0 | 870.2 | 7,050 | 13,072 | 2,419,099,824 | 4104 |
-| germany | cycling-regular | timing-import-1 | patched-again | 485.6 | 857.5 | 7,131 | 13,067 | 2,419,099,824 | 1735 |
-| germany | cycling-regular | timing-import-1 | patched-again | 481.7 | 852.3 | 6,068 | 12,981 | 2,419,099,824 | 20692 |
-| germany | cycling-regular | timing-import-1 | upstream-again | 484.2 | 862.5 | 5,832 | 12,938 | 2,419,099,824 | 2491 |
-| germany | cycling-regular | timing-import-2 | warm-up | 680.1 | 1,125.6 | 5,371 | 13,841 | 2,419,099,824 | 35 |
-| germany | cycling-regular | timing-import-2 | patched | 630.5 | 1,072.1 | 5,658 | 13,135 | 2,419,099,824 | 70 |
-| germany | cycling-regular | timing-import-2 | upstream | 654.9 | 1,130.8 | 7,108 | 13,100 | 2,419,099,824 | 0 |
-| germany | cycling-regular | timing-import-2 | upstream-again | 640.4 | 1,101.3 | 6,041 | 13,085 | 2,419,099,824 | 3959 |
-| germany | cycling-regular | timing-import-2 | patched-again | 692.3 | 1,169.0 | 7,134 | 13,087 | 2,419,099,824 | 3220 |
-| germany | cycling-regular | timing-import-2 | patched-again | 662.1 | 1,137.7 | 7,290 | 13,076 | 2,419,099,824 | 20748 |
-| germany | cycling-regular | timing-import-2 | upstream-again | 631.8 | 1,056.6 | 7,223 | 13,073 | 2,419,099,824 | 4692 |
-| germany | cycling-regular | timing-import-2 | upstream-again | 637.0 | 1,094.0 | 6,006 | 12,997 | 2,419,099,824 | 559 |
-| germany | cycling-regular | timing-import-2 | patched-again | 612.9 | 1,028.9 | 7,151 | 13,060 | 2,419,099,824 | 1282 |
+| germany | cycling-regular | timing-import-1 | warm-up | 683.7 | 1,099.1 | 5,459 | 11,793 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | upstream | 621.4 | 1,071.0 | 6,117 | 10,986 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | patched | 631.7 | 1,080.9 | 6,123 | 11,026 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | patched-again | 633.3 | 1,083.6 | 5,370 | 11,011 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | upstream-again | 646.0 | 1,103.4 | 5,363 | 10,983 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | upstream-again | 629.7 | 1,103.2 | 6,113 | 10,959 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | patched-again | 630.6 | 1,091.1 | 6,270 | 10,965 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | patched-again | 630.3 | 1,056.5 | 6,188 | 10,971 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-1 | upstream-again | 655.6 | 1,150.0 | 6,167 | 10,963 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | warm-up | 682.2 | 1,106.2 | 6,185 | 11,829 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | patched | 650.7 | 1,088.9 | 5,732 | 11,042 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | upstream | 638.3 | 1,097.7 | 6,002 | 11,015 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | upstream-again | 620.5 | 1,068.0 | 6,134 | 11,041 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | patched-again | 633.9 | 1,056.6 | 5,818 | 10,973 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | patched-again | 634.7 | 1,080.2 | 6,038 | 10,951 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | upstream-again | 641.4 | 1,104.4 | 5,800 | 10,996 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | upstream-again | 630.7 | 1,069.0 | 5,584 | 10,977 | 2,419,099,824 | 0 |
+| germany | cycling-regular | timing-import-2 | patched-again | 658.9 | 1,135.5 | 6,246 | 10,960 | 2,419,099,824 | 0 |
 | germany | cycling-mountain | compare | upstream | 3,160.7 | 4,281.8 | 13,307 | 14,727 | 5,226,138,176 | 36482 |
 | germany | cycling-mountain | compare | patched | 3,200.7 | 4,432.2 | 13,268 | 14,195 | 5,226,138,176 | 15567 |
 | germany | cycling-mountain | compare | separate | 2,992.0 | 4,209.1 | 13,310 | 14,209 | 5,226,138,176 | 2029 |
@@ -176,23 +176,24 @@
 | germany | foot-hiking | compare | upstream | 3,715.3 | 5,038.2 | 13,220 | 14,804 | 5,293,246,781 | 842 |
 | germany | foot-hiking | compare | patched | 3,819.9 | 5,217.2 | 13,304 | 14,248 | 5,293,246,781 | 31160 |
 | germany | foot-hiking | compare | separate | 3,771.3 | 5,159.7 | 13,088 | 14,180 | 5,293,246,781 | 4237 |
-| germany | foot-hiking | timing-import-1 | warm-up | 634.0 | 1,087.7 | 5,823 | 12,780 | 2,457,896,878 | 15 |
-| germany | foot-hiking | timing-import-1 | upstream | 593.8 | 1,055.7 | 5,464 | 11,898 | 2,457,896,878 | 24 |
-| germany | foot-hiking | timing-import-1 | patched | 575.5 | 1,008.7 | 5,811 | 11,852 | 2,457,896,878 | 4 |
-| germany | foot-hiking | timing-import-1 | patched-again | 601.4 | 1,059.2 | 5,772 | 12,578 | 2,457,896,878 | 1173 |
-| germany | foot-hiking | timing-import-1 | upstream-again | 584.5 | 1,043.8 | 6,385 | 12,786 | 2,457,896,878 | 7500 |
-| germany | foot-hiking | timing-import-1 | upstream-again | 574.7 | 1,012.1 | 6,047 | 12,541 | 2,457,896,878 | 24551 |
-| germany | foot-hiking | timing-import-1 | patched-again | 588.8 | 1,060.8 | 5,414 | 11,867 | 2,457,896,878 | 1081 |
-| germany | foot-hiking | timing-import-1 | patched-again | 570.6 | 1,006.3 | 6,251 | 13,058 | 2,457,896,878 | 3465 |
-| germany | foot-hiking | timing-import-2 | warm-up | 587.1 | 998.5 | 5,698 | 13,298 | 2,457,896,878 | 38 |
-| germany | foot-hiking | timing-import-2 | patched | 542.0 | 962.0 | 5,636 | 12,110 | 2,457,896,878 | 0 |
-| germany | foot-hiking | timing-import-2 | upstream | 555.8 | 1,008.3 | 5,824 | 11,975 | 2,457,896,878 | 4 |
-| germany | foot-hiking | timing-import-2 | upstream-again | 553.3 | 989.6 | 6,102 | 12,033 | 2,457,896,878 | 0 |
-| germany | foot-hiking | timing-import-2 | patched-again | 553.4 | 978.7 | 6,680 | 11,920 | 2,457,896,878 | 2834 |
-| germany | foot-hiking | timing-import-2 | patched-again | 569.7 | 1,014.7 | 6,322 | 11,948 | 2,457,896,878 | 4887 |
-| germany | foot-hiking | timing-import-2 | upstream-again | 547.8 | 972.1 | 6,190 | 11,960 | 2,457,896,878 | 1244 |
-| germany | foot-hiking | timing-import-2 | upstream-again | 545.1 | 981.3 | 5,730 | 11,935 | 2,457,896,878 | 9077 |
-| germany | foot-hiking | timing-import-2 | patched-again | 548.2 | 997.1 | 5,822 | 11,891 | 2,457,896,878 | 7010 |
+| germany | foot-hiking | timing-import-1 | warm-up | 481.2 | 825.6 | 5,421 | 11,796 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | upstream | 468.0 | 888.7 | 5,659 | 11,043 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | patched | 436.5 | 812.8 | 5,875 | 10,992 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | patched-again | 437.7 | 826.6 | 5,831 | 11,051 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | upstream-again | 436.4 | 811.9 | 6,046 | 11,007 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | upstream-again | 446.1 | 832.6 | 5,805 | 10,978 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | patched-again | 437.7 | 817.8 | 6,019 | 10,981 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | patched-again | 439.5 | 830.6 | 5,840 | 10,972 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-1 | upstream-again | 441.1 | 831.9 | 5,986 | 10,977 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | warm-up | 623.7 | 1,066.6 | 5,519 | 11,804 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | patched | 562.3 | 1,030.3 | 5,819 | 11,025 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | upstream | 576.7 | 1,063.9 | 6,131 | 10,970 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | upstream-again | 605.3 | 1,120.1 | 6,303 | 11,010 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | patched-again | 587.7 | 1,112.4 | 5,812 | 10,991 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | patched-again | 566.9 | 1,048.0 | 5,839 | 10,982 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | upstream-again | 567.4 | 1,039.5 | 6,064 | 11,021 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | upstream-again | 566.2 | 1,055.9 | 6,114 | 10,971 | 2,457,896,878 | 0 |
+| germany | foot-hiking | timing-import-2 | patched-again | 577.8 | 1,076.3 | 5,594 | 10,963 | 2,457,896,878 | 0 |
 | germany | wheelchair | compare | upstream | 3,773.5 | 5,146.5 | 13,312 | 14,754 | 4,674,587,156 | 3207 |
 | germany | wheelchair | compare | patched | 3,780.2 | 5,146.4 | 13,312 | 14,217 | 4,674,587,156 | 26166 |
 | germany | wheelchair | compare | separate | 3,488.1 | 4,820.9 | 13,308 | 14,194 | 4,674,587,156 | 5102 |
@@ -207,10 +208,10 @@ Each row is one runner. The order was u p p u u p p u (u = upstream, p = patched
 | utah | cycling-regular | whole build | 4 x Neoverse-N2 | 125, 125, 126, 126 | 124, 126, 124, 126 | -0.2% | 1.8% | 1,977 / 1,908 |
 | utah | foot-hiking | whole build | 4 x Neoverse-V3 | 104, 104, 104, 101 | 103, 102, 105, 100 | -1.1% | 4.3% | 2,391 / 2,101 |
 | utah | foot-hiking | whole build | 4 x Neoverse-N2 | 135, 134, 137, 135 | 134, 135, 137, 137 | +0.5% | 2.2% | 2,038 / 2,003 |
-| germany | cycling-regular | import only, swapped | 4 x Neoverse-V3 | 483, 537, 488, 484 | 474, 485, 486, 482 | -0.6% | 11.1% | 6,526 / 6,600 |
-| germany | cycling-regular | import only, swapped | 4 x Neoverse-N2 | 655, 640, 632, 637 | 630, 692, 662, 613 | +1.2% | 12.3% | 6,574 / 7,142 |
-| germany | foot-hiking | import only, swapped | 4 x Neoverse-N2 | 594, 584, 575 | 576, 601, 589, 571 | -0.4% | 5.3% | 6,047 / 5,792 |
-| germany | foot-hiking | import only, swapped | 4 x Neoverse-N2 | 556, 553, 548, 545 | 542, 553, 570, 548 | +0.0% | 5.0% | 5,963 / 6,072 |
+| germany | cycling-regular | import only | 4 x Neoverse-N2 | 621, 646, 630, 656 | 632, 633, 631, 630 | -1.1% | 5.4% | 6,115 / 6,156 |
+| germany | cycling-regular | import only | 4 x Neoverse-N2 | 638, 620, 641, 631 | 651, 634, 635, 659 | +1.3% | 3.9% | 5,901 / 5,928 |
+| germany | foot-hiking | import only | 4 x Neoverse-V3 | 468, 436, 446, 441 | 436, 438, 438, 440 | -1.3% | 7.1% | 5,896 / 5,858 |
+| germany | foot-hiking | import only | 4 x Neoverse-N2 | 577, 605, 567, 566 | 562, 588, 567, 578 | +0.1% | 6.8% | 6,122 / 5,816 |
 
 ## Repeated builds
 
@@ -255,6 +256,7 @@ Each row is one runner. The order was u p p u u p p u (u = upstream, p = patched
 - germany foot-hiking patched-4: 0 edges differ, files that differ: graph_build_info.yml, properties
 - germany foot-hiking upstream-2: 0 edges differ, files that differ: graph_build_info.yml, properties
 - germany foot-hiking upstream-3: 0 edges differ, files that differ: graph_build_info.yml, properties
+- germany foot-hiking upstream-4: 0 edges differ, files that differ: graph_build_info.yml, properties
 - germany foot-hiking patched-2: 0 edges differ, files that differ: graph_build_info.yml, properties
 - germany foot-hiking patched-3: 0 edges differ, files that differ: graph_build_info.yml, properties
 - germany foot-hiking patched-4: 0 edges differ, files that differ: graph_build_info.yml, properties

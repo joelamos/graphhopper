@@ -43,7 +43,7 @@ The ratings are the ones openrouteservice already has for every cycling and hiki
 - More than half of the requests were chosen to be along or near these trails, so the share of changed routes says nothing about ordinary requests. Between random streets in Germany, 0 of 1,393 `recommended` routes changed for places 15–80 km apart, and 2 of 310 for places 80–300 km apart. The longest was 407 km.
 - `shortest` routes never change: 0 of 8,827 in the three extracts.
 - Some requests have no route, for example because `wheelchair` finds no suitable way within 50 m. They fail with both versions and aren't counted here.
-- The share on the trails is an estimate, because openrouteservice simplifies the lines of its routes. A difference under 0.5 percentage points counts as neither larger nor smaller.
+- The share on the trails is an estimate, because openrouteservice simplifies the lines of its routes. A difference under 0.5 percentage points counts as neither larger nor smaller. Where relations share their ways, the tables name only one of them.
 - Routes by options and distance: [summary.md](results/summary.md). Each changed route with its length on the trails: [Utah](results/trails-utah.tsv), [New Hampshire](results/trails-new-hampshire.tsv), [Germany](results/trails-germany.tsv).
 
 ### Cost
@@ -66,7 +66,7 @@ No measurable difference in build time, memory, graph size or response time. Med
 - The graphs have the same size to the byte, for example 5,218,798,143 bytes for Germany with `cycling-regular`.
 - Median response time of `recommended` routes in Utah, upstream and patched: `cycling-regular` 1.9 and 1.9 ms, `cycling-electric` 1.6 and 1.8 ms, `foot-walking` 3.0 and 2.8 ms, `foot-hiking` 3.0 and 3.0 ms. The rounds of each version vary by more than that.
 - Repeated builds of the same version were identical, so the order of the builds had no influence on the graphs.
-- Measured alone, the new parsers need 6% longer for Germany: 747 instead of 706 ms for all 15.4 million way memberships of its route relations. That's 0.04 s of an import of 7 to 11 minutes. In Utah they were 0–6% slower and in New Hampshire 13% faster ([parsers.txt](results/parsers.txt)).
+- Measured alone, the new parsers took 742 and 747 ms in two of three runs for all 15.4 million way memberships of Germany's route relations, and 554 ms in the third. The old ones took 689 to 699 ms. So they can be 7% slower, which is 0.05 s of an import of 7 to 11 minutes. In Utah they took 4.3 to 4.7 ms instead of 4.1 to 4.6 ms, and in New Hampshire 2.4 to 2.5 ms instead of 2.8 to 2.9 ms ([parsers.txt](results/parsers.txt)).
 
 ### Comparison with the public service
 
@@ -78,11 +78,13 @@ The public openrouteservice (version 10.2.0) got 1,269 of the same requests: 1,0
 
 What can explain the differences between the public service and the upstream build:
 
-- **Map data.** The public service has data from 6 to 20 December, depending on the profile, and this test has data from 21 December. In the profiles with newer data, more routes are the same: 3 of 50 long `recommended` routes for `cycling-regular` (6 December), 17 for `foot-walking` (13 December) and 33 for `foot-hiking` (20 December). In @@EDITED@@ of the @@DIFFERENT@@ different answers, a way, node or relation was edited in between where the two part. Whether that edit is the reason wasn't checked one by one.
+- **Map data.** The public service has data from 6 to 20 December, depending on the profile, and this test has data from 21 December. In the profiles with newer data, more routes are the same: 3 of 50 long `recommended` routes for `cycling-regular` (6 December), 17 for `foot-walking` (13 December) and 33 for `foot-hiking` (20 December). In 633 of the 731 different answers, a way, node or relation was edited in between where the two part. Whether that edit is the reason wasn't checked one by one.
 - **Elevation.** The public service returned elevations with fractions of a metre for 230 of the 351 points of a test route, while a build with the default configuration has whole metres. So it processes them differently. Elevation influences the lengths of the ways, the speeds of some cycling profiles, and above all the option `easy slopes`.
 - **Snapping.** 6 `wheelchair` requests in Utah start or end 52–144 m from the nearest suitable way. The public service answers them, and the default configuration allows 50 m.
 
-@@REST@@ Every different answer with the edits found there: [Germany](results/live-differences-germany.tsv), [Utah](results/live-differences-utah.tsv). The numbers by profile: [live.md](results/live.md).
+98 different answers have no edit where the two part. 6 are the `wheelchair` requests above, 21 used `easy slopes`, and 66 others share at least 95% of their length. The remaining 5 have no explanation: trip 192 with `foot-hiking` in Utah, and in Germany trips 14813 (twice) and 14801 with `cycling-road` and trip 14810 with `wheelchair`, for which both report an error, but not the same one.
+
+Every different answer with the edits found there: [Germany](results/live-differences-germany.tsv), [Utah](results/live-differences-utah.tsv). The numbers by profile: [live.md](results/live.md).
 
 ### openrouteservice's own tests
 

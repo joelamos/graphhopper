@@ -1,47 +1,47 @@
-| extract | profile | options | map data of the public service | routes | public = upstream | at least 95% shared | public ≠ upstream, patched = upstream | patched ≠ upstream |
-| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| germany | cycling-electric | recommended | 2026-12-13 | 50 | 8 | 46 | 41 | 1 |
-| germany | cycling-electric | shortest | 2026-12-13 | 50 | 13 | 48 | 37 | 0 |
-| germany | cycling-electric | avoid | 2026-12-13 | 50 | 7 | 46 | 42 | 1 |
-| germany | cycling-mountain | recommended | 2026-12-13 | 50 | 8 | 44 | 42 | 0 |
-| germany | cycling-mountain | shortest | 2026-12-13 | 50 | 13 | 48 | 37 | 0 |
-| germany | cycling-mountain | avoid | 2026-12-13 | 50 | 9 | 43 | 41 | 0 |
-| germany | cycling-regular | recommended | 2026-12-06 | 50 | 3 | 45 | 46 | 1 |
-| germany | cycling-regular | shortest | 2026-12-06 | 50 | 6 | 48 | 44 | 0 |
-| germany | cycling-regular | avoid | 2026-12-06 | 50 | 3 | 45 | 46 | 1 |
-| germany | cycling-road | recommended | 2026-12-20 | 50 | 23 | 45 | 27 | 0 |
-| germany | cycling-road | shortest | 2026-12-20 | 50 | 25 | 47 | 25 | 0 |
-| germany | cycling-road | avoid | 2026-12-20 | 50 | 23 | 45 | 27 | 0 |
-| germany | cycling-electric | fastest | 2026-12-13 | 10 | 2 | 10 | 8 | 0 |
-| germany | cycling-mountain | fastest | 2026-12-13 | 10 | 0 | 9 | 10 | 0 |
-| germany | cycling-regular | fastest | 2026-12-06 | 10 | 0 | 9 | 10 | 0 |
-| germany | cycling-road | fastest | 2026-12-20 | 10 | 5 | 10 | 5 | 0 |
-| germany | foot-hiking | fastest | 2026-12-20 | 10 | 7 | 10 | 3 | 0 |
-| germany | foot-walking | fastest | 2026-12-13 | 10 | 2 | 10 | 8 | 0 |
-| germany | foot-hiking | recommended | 2026-12-20 | 50 | 33 | 49 | 17 | 0 |
-| germany | foot-hiking | shortest | 2026-12-20 | 50 | 38 | 49 | 12 | 0 |
-| germany | foot-hiking | avoid | 2026-12-20 | 50 | 34 | 49 | 16 | 0 |
-| germany | foot-walking | recommended | 2026-12-13 | 50 | 17 | 49 | 33 | 0 |
-| germany | foot-walking | shortest | 2026-12-13 | 50 | 17 | 45 | 33 | 0 |
-| germany | foot-walking | avoid | 2026-12-13 | 50 | 17 | 47 | 33 | 0 |
-| germany | cycling-electric | easy slopes | 2026-12-13 | 23 | 16 | 18 | 7 | 0 |
-| germany | cycling-mountain | easy slopes | 2026-12-13 | 23 | 14 | 17 | 7 | 2 |
-| germany | cycling-regular | easy slopes | 2026-12-06 | 23 | 16 | 17 | 5 | 3 |
-| germany | cycling-road | easy slopes | 2026-12-20 | 23 | 17 | 17 | 6 | 1 |
-| germany | wheelchair | recommended | 2026-12-13 | 10 | 1 | 7 | 9 | 0 |
-| germany | wheelchair | shortest | 2026-12-13 | 10 | 0 | 9 | 10 | 0 |
-| germany | wheelchair | avoid | 2026-12-13 | 10 | 1 | 8 | 9 | 0 |
-| germany | wheelchair | restrictions | 2026-12-13 | 10 | 4 | 8 | 6 | 0 |
-| utah | cycling-electric | recommended | 2026-12-13 | 25 | 22 | 22 | 2 | 3 |
-| utah | cycling-mountain | recommended | 2026-12-13 | 25 | 23 | 23 | 1 | 2 |
-| utah | cycling-regular | recommended | 2026-12-06 | 25 | 22 | 22 | 2 | 3 |
-| utah | cycling-road | recommended | 2026-12-13 | 25 | 22 | 22 | 3 | 2 |
-| utah | cycling-electric | recommended | 2026-12-13 | 1 | 1 | 1 | 0 | 1 |
-| utah | foot-hiking | recommended | 2026-12-20 | 1 | 1 | 1 | 0 | 1 |
-| utah | foot-hiking | recommended | 2026-12-20 | 25 | 24 | 24 | 1 | 8 |
-| utah | foot-walking | recommended | 2026-12-13 | 25 | 23 | 23 | 1 | 7 |
-| utah | wheelchair | recommended | 2026-12-13 | 25 | 18 | 18 | 7 | 0 |
-| **total** | | | | 1269 | 538 | 1153 | 719 | 37 |
+Public service and upstream build:
+
+| extract | profile | options | map data of the public service | requests | no route from either | a route from only one | a route from both | the same route | at least 95% shared | patched ≠ upstream |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| germany | cycling-electric | recommended | 2026-12-13 | 50 | 0 | 0 | 50 | 8 | 46 | 1 |
+| germany | cycling-electric | shortest | 2026-12-13 | 50 | 0 | 0 | 50 | 13 | 48 | 0 |
+| germany | cycling-electric | avoid | 2026-12-13 | 50 | 0 | 0 | 50 | 7 | 46 | 1 |
+| germany | cycling-mountain | recommended | 2026-12-13 | 50 | 0 | 0 | 50 | 8 | 44 | 0 |
+| germany | cycling-mountain | shortest | 2026-12-13 | 50 | 0 | 0 | 50 | 13 | 48 | 0 |
+| germany | cycling-mountain | avoid | 2026-12-13 | 50 | 0 | 0 | 50 | 9 | 43 | 0 |
+| germany | cycling-regular | recommended | 2026-12-06 | 50 | 0 | 0 | 50 | 3 | 45 | 1 |
+| germany | cycling-regular | shortest | 2026-12-06 | 50 | 0 | 0 | 50 | 6 | 48 | 0 |
+| germany | cycling-regular | avoid | 2026-12-06 | 50 | 0 | 0 | 50 | 3 | 45 | 1 |
+| germany | cycling-road | recommended | 2026-12-20 | 50 | 0 | 0 | 50 | 23 | 45 | 0 |
+| germany | cycling-road | shortest | 2026-12-20 | 50 | 0 | 0 | 50 | 25 | 47 | 0 |
+| germany | cycling-road | avoid | 2026-12-20 | 50 | 0 | 0 | 50 | 23 | 45 | 0 |
+| germany | cycling-electric | fastest | 2026-12-13 | 10 | 0 | 0 | 10 | 2 | 10 | 0 |
+| germany | cycling-mountain | fastest | 2026-12-13 | 10 | 0 | 0 | 10 | 0 | 9 | 0 |
+| germany | cycling-regular | fastest | 2026-12-06 | 10 | 0 | 0 | 10 | 0 | 9 | 0 |
+| germany | cycling-road | fastest | 2026-12-20 | 10 | 0 | 0 | 10 | 5 | 10 | 0 |
+| germany | foot-hiking | fastest | 2026-12-20 | 10 | 0 | 0 | 10 | 7 | 10 | 0 |
+| germany | foot-walking | fastest | 2026-12-13 | 10 | 0 | 0 | 10 | 2 | 10 | 0 |
+| germany | foot-hiking | recommended | 2026-12-20 | 50 | 0 | 0 | 50 | 33 | 49 | 0 |
+| germany | foot-hiking | shortest | 2026-12-20 | 50 | 0 | 0 | 50 | 38 | 49 | 0 |
+| germany | foot-hiking | avoid | 2026-12-20 | 50 | 0 | 0 | 50 | 34 | 49 | 0 |
+| germany | foot-walking | recommended | 2026-12-13 | 50 | 0 | 0 | 50 | 17 | 49 | 0 |
+| germany | foot-walking | shortest | 2026-12-13 | 50 | 0 | 0 | 50 | 17 | 45 | 0 |
+| germany | foot-walking | avoid | 2026-12-13 | 50 | 0 | 0 | 50 | 17 | 47 | 0 |
+| germany | cycling-electric | easy slopes | 2026-12-13 | 23 | 0 | 0 | 23 | 16 | 18 | 0 |
+| germany | cycling-mountain | easy slopes | 2026-12-13 | 23 | 0 | 0 | 23 | 14 | 17 | 2 |
+| germany | cycling-regular | easy slopes | 2026-12-06 | 23 | 0 | 0 | 23 | 16 | 17 | 3 |
+| germany | cycling-road | easy slopes | 2026-12-20 | 23 | 0 | 0 | 23 | 17 | 17 | 1 |
+| germany | wheelchair | recommended | 2026-12-13 | 10 | 0 | 1 | 9 | 1 | 7 | 0 |
+| germany | wheelchair | shortest | 2026-12-13 | 10 | 0 | 0 | 10 | 0 | 9 | 0 |
+| germany | wheelchair | avoid | 2026-12-13 | 10 | 0 | 0 | 10 | 1 | 8 | 0 |
+| germany | wheelchair | restrictions | 2026-12-13 | 10 | 4 | 0 | 6 | 1 | 5 | 0 |
+| utah | cycling-electric | recommended | 2026-12-13 | 26 | 1 | 0 | 25 | 22 | 22 | 4 |
+| utah | cycling-mountain | recommended | 2026-12-13 | 25 | 1 | 0 | 24 | 22 | 22 | 2 |
+| utah | cycling-regular | recommended | 2026-12-06 | 25 | 1 | 0 | 24 | 21 | 21 | 3 |
+| utah | cycling-road | recommended | 2026-12-13 | 25 | 2 | 0 | 23 | 20 | 20 | 2 |
+| utah | foot-hiking | recommended | 2026-12-20 | 26 | 1 | 0 | 25 | 24 | 24 | 9 |
+| utah | foot-walking | recommended | 2026-12-13 | 25 | 1 | 0 | 24 | 22 | 22 | 7 |
+| utah | wheelchair | recommended | 2026-12-13 | 25 | 11 | 6 | 8 | 7 | 7 | 0 |
+| **total** | | | | 1269 | 22 | 7 | 1240 | 517 | 1132 | 37 |
 
 Routes that the patch changes:
 

@@ -4,21 +4,21 @@ upstream parsers with a list and upstream parsers with separate relations differ
 combinations with single values: 96, different between upstream and patched: 0
 
 Every way membership of the route relations in an extract, sent through both parsers:
-utah, upstream: 1555 relations, 94898 way memberships: median 4.59 ms (5th to 95th percentile 4.58 to 4.60), 48 ns per membership
-utah, patched: 1555 relations, 94898 way memberships: median 4.29 ms (5th to 95th percentile 4.28 to 4.33), 45 ns per membership
-utah, patched: 1555 relations, 94898 way memberships: median 4.32 ms (5th to 95th percentile 4.30 to 4.37), 46 ns per membership
-utah, upstream: 1555 relations, 94898 way memberships: median 4.07 ms (5th to 95th percentile 4.05 to 4.08), 43 ns per membership
-utah, upstream: 1555 relations, 94898 way memberships: median 4.06 ms (5th to 95th percentile 4.05 to 4.08), 43 ns per membership
-utah, patched: 1555 relations, 94898 way memberships: median 4.32 ms (5th to 95th percentile 4.31 to 4.38), 46 ns per membership
-new-hampshire, upstream: 1178 relations, 65752 way memberships: median 2.86 ms (5th to 95th percentile 2.85 to 2.88), 44 ns per membership
-new-hampshire, patched: 1178 relations, 65752 way memberships: median 2.47 ms (5th to 95th percentile 2.45 to 2.51), 37 ns per membership
-new-hampshire, patched: 1178 relations, 65752 way memberships: median 2.47 ms (5th to 95th percentile 2.46 to 2.50), 38 ns per membership
-new-hampshire, upstream: 1178 relations, 65752 way memberships: median 2.84 ms (5th to 95th percentile 2.83 to 2.85), 43 ns per membership
-new-hampshire, upstream: 1178 relations, 65752 way memberships: median 2.84 ms (5th to 95th percentile 2.82 to 2.85), 43 ns per membership
-new-hampshire, patched: 1178 relations, 65752 way memberships: median 2.47 ms (5th to 95th percentile 2.46 to 2.52), 38 ns per membership
-germany, upstream: 205662 relations, 15445478 way memberships: median 704.83 ms (5th to 95th percentile 704.29 to 705.57), 46 ns per membership
-germany, patched: 205662 relations, 15445478 way memberships: median 749.12 ms (5th to 95th percentile 747.86 to 750.99), 49 ns per membership
-germany, patched: 205662 relations, 15445478 way memberships: median 746.71 ms (5th to 95th percentile 744.51 to 750.23), 48 ns per membership
-germany, upstream: 205662 relations, 15445478 way memberships: median 710.69 ms (5th to 95th percentile 710.31 to 711.21), 46 ns per membership
-germany, upstream: 205662 relations, 15445478 way memberships: median 705.58 ms (5th to 95th percentile 704.90 to 706.49), 46 ns per membership
-germany, patched: 205662 relations, 15445478 way memberships: median 744.79 ms (5th to 95th percentile 743.08 to 746.95), 48 ns per membership
+utah, upstream: 1555 relations, 94898 way memberships: median 4.62 ms (5th to 95th percentile 4.61 to 4.63), 49 ns per membership
+utah, patched: 1555 relations, 94898 way memberships: median 4.69 ms (5th to 95th percentile 4.67 to 4.83), 49 ns per membership
+utah, patched: 1555 relations, 94898 way memberships: median 4.27 ms (5th to 95th percentile 4.26 to 4.37), 45 ns per membership
+utah, upstream: 1555 relations, 94898 way memberships: median 4.05 ms (5th to 95th percentile 4.03 to 4.06), 43 ns per membership
+utah, upstream: 1555 relations, 94898 way memberships: median 4.06 ms (5th to 95th percentile 4.04 to 4.07), 43 ns per membership
+utah, patched: 1555 relations, 94898 way memberships: median 4.28 ms (5th to 95th percentile 4.27 to 4.31), 45 ns per membership
+new-hampshire, upstream: 1178 relations, 65752 way memberships: median 2.83 ms (5th to 95th percentile 2.82 to 2.85), 43 ns per membership
+new-hampshire, patched: 1178 relations, 65752 way memberships: median 2.49 ms (5th to 95th percentile 2.48 to 2.53), 38 ns per membership
+new-hampshire, patched: 1178 relations, 65752 way memberships: median 2.53 ms (5th to 95th percentile 2.52 to 2.57), 38 ns per membership
+new-hampshire, upstream: 1178 relations, 65752 way memberships: median 2.86 ms (5th to 95th percentile 2.85 to 2.87), 43 ns per membership
+new-hampshire, upstream: 1178 relations, 65752 way memberships: median 2.84 ms (5th to 95th percentile 2.83 to 2.86), 43 ns per membership
+new-hampshire, patched: 1178 relations, 65752 way memberships: median 2.44 ms (5th to 95th percentile 2.42 to 2.47), 37 ns per membership
+germany, upstream: 205662 relations, 15445478 way memberships: median 698.05 ms (5th to 95th percentile 697.58 to 698.62), 45 ns per membership
+germany, patched: 205662 relations, 15445478 way memberships: median 747.19 ms (5th to 95th percentile 745.57 to 749.46), 48 ns per membership
+germany, patched: 205662 relations, 15445478 way memberships: median 554.12 ms (5th to 95th percentile 552.07 to 556.95), 36 ns per membership
+germany, upstream: 205662 relations, 15445478 way memberships: median 699.49 ms (5th to 95th percentile 698.98 to 700.05), 45 ns per membership
+germany, upstream: 205662 relations, 15445478 way memberships: median 689.13 ms (5th to 95th percentile 688.73 to 689.87), 45 ns per membership
+germany, patched: 205662 relations, 15445478 way memberships: median 742.19 ms (5th to 95th percentile 741.23 to 743.64), 48 ns per membership
