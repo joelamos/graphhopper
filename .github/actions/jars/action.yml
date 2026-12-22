@@ -21,6 +21,7 @@ runs:
         git clone -q https://github.com/joelamos/graphhopper.git source
         for v in upstream patch; do
           if [ $v = upstream ]; then sha=$UPSTREAM; else sha=$PATCH; fi
+          git -C source fetch -q origin $sha
           git -C source checkout -q $sha
           mvn -B -q -f source/pom.xml -T4 -DskipTests -pl web,tools -am clean package
           cp source/web/target/graphhopper-web-*-SNAPSHOT.jar jars/$v.jar
