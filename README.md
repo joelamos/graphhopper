@@ -26,20 +26,24 @@ The parsers alone gave the same result for 854,976 combinations of up to three `
 
 ### What it changes for routes
 
-| profile | how it rates cycling or hiking routes | changed in Utah and New Hampshire, of 1,022 `recommended` routes (990 for `wheelchair`) | follow the trails for a larger share | for a smaller share |
-| --- | --- | ---: | ---: | ---: |
-| `foot-hiking` | prefers them | 183 | 138 | 3 |
-| `cycling-regular` | prefers them | 36 | 21 | 5 |
-| `cycling-electric` | prefers them | 49 | 23 | 7 |
-| `cycling-road` | prefers them | 24 | 16 | 3 |
-| `cycling-mountain` | prefers them, but less than the paths it likes most | 149 | 9 | 71 |
-| `foot-walking` | neutral, which replaces the bonus for footpaths | 235 | 9 | 155 |
-| `wheelchair` | ignores them | 0 | 0 | 0 |
+`recommended` routes in Utah and New Hampshire:
+
+| profile | how it rates cycling or hiking routes | routes | changed by the patch | follow the trails for a larger share | for a smaller share |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `foot-hiking` | prefers them | 1,009 | 183 | 138 | 3 |
+| `cycling-regular` | prefers them | 1,004 | 36 | 21 | 5 |
+| `cycling-electric` | prefers them | 1,004 | 49 | 23 | 7 |
+| `cycling-road` | prefers them | 996 | 24 | 16 | 3 |
+| `cycling-mountain` | prefers them, but less than the paths it likes most | 1,005 | 149 | 9 | 71 |
+| `foot-walking` | neutral, which replaces the bonus for footpaths | 1,005 | 235 | 9 | 155 |
+| `wheelchair` | ignores them | 532 | 0 | 0 | 0 |
 
 The ratings are the ones openrouteservice already has for every cycling and hiking route. The patch only applies them to trails that were left out. So `foot-walking` treats the trails with lists like all other hiking routes now, which means that it follows them less often than before.
 
-- More than half of the requests were chosen to be along or near these trails, so the share of changed routes says nothing about ordinary requests. Between random streets in Germany, 0 of 1,400 `recommended` routes of 15–80 km and 2 of 310 routes of 80–300 km changed.
-- `shortest` routes never change: 0 of 9,448 in the three extracts.
+- More than half of the requests were chosen to be along or near these trails, so the share of changed routes says nothing about ordinary requests. Between random streets in Germany, 0 of 1,393 `recommended` routes changed for places 15–80 km apart, and 2 of 310 for places 80–300 km apart. The longest was 407 km.
+- `shortest` routes never change: 0 of 8,827 in the three extracts.
+- Some requests have no route, for example because `wheelchair` finds no suitable way within 50 m. They fail with both versions and aren't counted here.
+- The share on the trails is an estimate, because openrouteservice simplifies the lines of its routes. A difference under 0.5 percentage points counts as neither larger nor smaller.
 - Routes by options and distance: [summary.md](results/summary.md). Each changed route with its length on the trails: [Utah](results/trails-utah.tsv), [New Hampshire](results/trails-new-hampshire.tsv), [Germany](results/trails-germany.tsv).
 
 ### Cost
@@ -62,22 +66,23 @@ No measurable difference in build time, memory, graph size or response time. Med
 - The graphs have the same size to the byte, for example 5,218,798,143 bytes for Germany with `cycling-regular`.
 - Median response time of `recommended` routes in Utah, upstream and patched: `cycling-regular` 1.9 and 1.9 ms, `cycling-electric` 1.6 and 1.8 ms, `foot-walking` 3.0 and 2.8 ms, `foot-hiking` 3.0 and 3.0 ms. The rounds of each version vary by more than that.
 - Repeated builds of the same version were identical, so the order of the builds had no influence on the graphs.
+- Measured alone, the new parsers need 6% longer for Germany: 747 instead of 706 ms for all 15.4 million way memberships of its route relations. That's 0.04 s of an import of 7 to 11 minutes. In Utah they were 0–6% slower and in New Hampshire 13% faster ([parsers.txt](results/parsers.txt)).
 
 ### Comparison with the public service
 
-The public openrouteservice (version 10.2.0) got 1,269 of the same requests: 1,092 in Germany, most of them 80–300 km long, and 177 along the trails in Utah.
+The public openrouteservice (version 10.2.0) got 1,269 of the same requests: 1,092 in Germany, most of them for places 80–300 km apart, and 177 along the trails in Utah.
 
 - **Routes that the patch changes in Utah:** the public service gives exactly the old route for 23 of 27, including both routes in [images](images). So these trails are missing there too.
-- **All routes:** 538 are the same as in the upstream build to the last coordinate, and 1,153 share at least 95% of their length with it.
-- **The differences don't come from the patch**, because they are between the public service and the *upstream* build. For all but 37 of the 1,269 requests, the patched build gives the same route as the upstream build.
+- **All requests:** the public service and the upstream build both have a route for 1,240. 517 of them are the same to the last coordinate, and 1,132 share at least 95% of their length. For 22 requests neither has a route, and for 7 only one has.
+- **The differences don't come from the patch**, because they are between the public service and the *upstream* build. For all but 37 of the 1,269 requests, the patched build gives the same answer as the upstream build.
 
-The reasons for the differences between the public service and the upstream build:
+What can explain the differences between the public service and the upstream build:
 
-- **Map data.** The public service has data from 6 to 20 December, depending on the profile, and this test has data from 21 December. The newer the public data, the more routes are the same: 3 of 50 long `recommended` routes for `cycling-regular` (6 December), 17 for `foot-walking` (13 December) and 33 for `foot-hiking` (20 December). In @@EDITED@@ of the @@DIFFERENT@@ different routes, a way, node or relation where the two part was edited in between.
-- **Elevation.** The public service returns elevations with fractions of a metre (230 of 351 points of a test route), while a build with the default configuration has whole metres. So it smooths or interpolates them. That influences the lengths of all ways, the speeds of the cycling profiles, and above all the option `easy slopes`.
+- **Map data.** The public service has data from 6 to 20 December, depending on the profile, and this test has data from 21 December. In the profiles with newer data, more routes are the same: 3 of 50 long `recommended` routes for `cycling-regular` (6 December), 17 for `foot-walking` (13 December) and 33 for `foot-hiking` (20 December). In @@EDITED@@ of the @@DIFFERENT@@ different answers, a way, node or relation was edited in between where the two part. Whether that edit is the reason wasn't checked one by one.
+- **Elevation.** The public service returned elevations with fractions of a metre for 230 of the 351 points of a test route, while a build with the default configuration has whole metres. So it processes them differently. Elevation influences the lengths of the ways, the speeds of some cycling profiles, and above all the option `easy slopes`.
 - **Snapping.** 6 `wheelchair` requests in Utah start or end 52–144 m from the nearest suitable way. The public service answers them, and the default configuration allows 50 m.
 
-@@REST@@ Every different route with the edits found there: [Germany](results/live-differences-germany.tsv), [Utah](results/live-differences-utah.tsv). The numbers by profile: [live.md](results/live.md).
+@@REST@@ Every different answer with the edits found there: [Germany](results/live-differences-germany.tsv), [Utah](results/live-differences-utah.tsv). The numbers by profile: [live.md](results/live.md).
 
 ### openrouteservice's own tests
 
@@ -90,7 +95,7 @@ With the unmodified and with the patched `graphhopper-core`: 1,038 unit tests an
 
 ## How it was tested
 
-Everything ran on GitHub's hosted runners with [one workflow](.github/workflows/ors-evidence.yml): 4 cores and 16 GB of RAM, `ubuntu-24.04-arm`. openrouteservice's own tests ran on `ubuntu-24.04`, because two of them start a PostGIS container that only exists for x86. The defaults of openrouteservice were used, including elevation and the preparation for the `recommended` and `shortest` weightings. The two settings that differ are the higher limits for the length of a route, and `osm_way_id` as an additional encoded value, which connects each edge to its way.
+Everything ran on GitHub's hosted runners with [one workflow](.github/workflows/ors-evidence.yml): 4 cores and 16 GB of RAM, `ubuntu-24.04-arm`. openrouteservice's own tests ran on `ubuntu-24.04`, because two of them start a PostGIS container that only exists for x86. The defaults of openrouteservice were used, including elevation and the preparation for the `recommended` and `shortest` weightings. These settings differ: higher limits for the length of a route and the number of visited nodes, `osm_way_id` as an additional encoded value, which connects each edge to its way, and for Germany a server that reads the graph from disk instead of loading it into memory.
 
 For each extract and profile, a job builds three graphs:
 
@@ -100,7 +105,7 @@ For each extract and profile, a job builds three graphs:
 
 [CompareGraphs.java](scripts/CompareGraphs.java) then compares every encoded value on every edge, and all files of the graphs byte by byte. If the patch is right, *patched* and *separate* are the same, and *upstream* and *patched* differ only on members of relations with a list.
 
-After that, both versions of the server answer the same requests ([trips.py](scripts/trips.py), [request_routes.py](scripts/request_routes.py)): along the trails and near them, between random streets 15–80 km apart, and between random streets 80–300 km apart, with several preferences and options.
+After that, both versions of the server answer the same requests ([trips.py](scripts/trips.py), [request_routes.py](scripts/request_routes.py)): along the trails and near them, between random streets 15–80 km apart, and between random streets 80–300 km apart (as the crow flies), with several preferences and options.
 
 **Timing** ran in jobs of its own, without swap. Each job builds with both versions in alternating order (u p p u u p p u or the reverse, u = upstream, p = patched) after one build that isn't counted. For Utah it is the whole build. For Germany it is the import, which contains everything the patch can influence, without the preparation for the `recommended` and `shortest` weightings. Response times come from eight rounds over the same requests, in which the version that goes first changes every time.
 
@@ -108,7 +113,7 @@ After that, both versions of the server answer the same requests ([trips.py](scr
 
 ## Reproduce it
 
-Fork `GIScience/graphhopper`, push this branch to the fork, and the workflow runs. [plan.json](plan.json) lists the extracts, profiles and builds. A complete run takes most of a day. `only: timing` in the commit message runs only the jobs whose name starts with `timing`, and `only: summary` only evaluates the newest results. The files in `results/` are the output of that last job, except `results/live`, which holds the answers of the public service. All routes of the local servers and the logs are in the artifacts of the runs, which GitHub deletes after 30 days.
+Fork `GIScience/graphhopper`, enable Actions in the fork, and push this branch with one more commit on top (`git commit --allow-empty -m "Run everything"`). The commits with the results say `[skip ci]`, so they don't start the workflow. [plan.json](plan.json) lists the extracts, profiles and builds. A complete run takes most of a day. `only: timing` in the commit message runs only the jobs whose name starts with `timing`, and `only: summary` only evaluates the newest results. The files in `results/` are the output of that last job, except `results/live`, which holds the answers of the public service. All routes of the local servers and the logs are in the artifacts of the runs, which GitHub deletes after 30 days.
 
 To run a part of it on Linux with JDK 25, Maven and Python 3:
 
@@ -118,8 +123,9 @@ scripts/prepare_data.sh utah          # extract, separate relations and trips, i
 scripts/prepare_elevation.sh utah     # elevation tiles, in elevation/
 mv elevation data/
 REGION=utah PROFILE=cycling-regular HEAP=4g DATA_ACCESS=RAM_STORE STEPS="u p s compare routes" scripts/evaluate.sh
-scripts/ors_tests.sh patched          # the unit and API tests of openrouteservice
 ```
+
+The unit and API tests of openrouteservice need a clone of their own and Docker: `scripts/ors_tests.sh patched`.
 
 The extracts are the dated ones from Geofabrik of 2026-12-21 (`utah-261221`, `new-hampshire-261221`, `germany-261221`). Geofabrik deletes dated extracts after a while. With a newer one the counts will differ, but not the conclusions.
 

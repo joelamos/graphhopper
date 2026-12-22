@@ -8,11 +8,10 @@ data. The upstream build tells them apart: it has the same map data as the patch
 import math
 import sys
 from collections import Counter
-from pathlib import Path
 
-from routes_io import load
+from routes_io import load, public
 
-live_folder, results = map(Path, sys.argv[1:3])
+live_folder, results = sys.argv[1:3]
 
 
 def same(x, y):
@@ -20,8 +19,6 @@ def same(x, y):
 
 
 def shared(x, y):  # share of the length of x that y uses too
-    if "error" in x or "error" in y:
-        return float(same(x, y))
     line, other = ([tuple(round(c, 5) for c in p) for p in r["geometry"]] for r in (x, y))
     other = {frozenset(pair) for pair in zip(other, other[1:])}
     length = {True: 0.0, False: 0.0}
@@ -31,38 +28,33 @@ def shared(x, y):  # share of the length of x that y uses too
     return length[True] / total if total else 1.0
 
 
-print("| extract | profile | options | map data of the public service | routes | public = upstream | at least 95% shared | "
-      "public ≠ upstream, patched = upstream | patched ≠ upstream |")
-print("| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |")
+COLUMNS = ("requests", "no route from either", "a route from only one", "a route from both", "the same route", "at least 95% shared")
+print("Public service and upstream build:\n")
+print(f"| extract | profile | options | map data of the public service | {' | '.join(COLUMNS)} | patched ≠ upstream |")
+print("| --- | --- | --- | --- |" + " ---: |" * (len(COLUMNS) + 1))
 total = Counter()
 different = []
-for path in sorted(live_folder.glob("*.json.gz")):
-    live = load(path)
-    region = "utah" if path.name.startswith("utah") else "germany"
-    folder = results / f"result-{region}-{live['profile']}-compare"
-    if not (folder / "routes-patched.json.gz").exists():
-        continue
-    local = [{(r["variant"], r["id"]): r for r in load(folder / f"routes-{name}.json.gz")["routes"]} for name in ("upstream", "patched")]
-    if path.name.startswith("germany-foot-hiking"):  # its "fastest" routes are in a file of their own
-        live["routes"] = [r for r in live["routes"] if r["variant"] != "fastest"]
-    for variant in dict.fromkeys(r["variant"] for r in live["routes"]):
-        n = Counter()
-        for r in live["routes"]:
-            if r["variant"] != variant or (variant, r["id"]) not in local[0]:
-                continue
-            upstream, patched = (x[variant, r["id"]] for x in local)
-            n["routes"] += 1
-            n["same"] += same(r, upstream)
-            n["close"] += shared(r, upstream) >= 0.95
-            n["not the patch"] += not same(r, upstream) and same(upstream, patched)
-            n["patch"] += not same(upstream, patched)
-            if not same(upstream, patched):
-                different.append((region, live["profile"], variant, r["id"], same(r, upstream), shared(r, upstream), shared(r, patched)))
+for region in ("germany", "utah"):
+    table = {}
+    for live, answers, folder in public(live_folder, results, region):
+        upstream, patched = ({(r["variant"], r["id"]): r for r in load(f"{folder}/routes-{name}.json.gz")["routes"]} for name in ("upstream", "patched"))
+        for (variant, trip), r in answers.items():
+            u, p = upstream[variant, trip], patched[variant, trip]
+            n = table.setdefault((live["profile"], variant, live["engine"].get("osm_date", "")[:10]), Counter())
+            n["requests"] += 1
+            routes = ("error" not in r) + ("error" not in u)
+            n[("no route from either", "a route from only one", "a route from both")[routes]] += 1
+            if routes == 2:
+                n["the same route"] += same(r, u)
+                n["at least 95% shared"] += shared(r, u) >= 0.95
+            if not same(u, p):
+                n["patch"] += 1
+                different.append((region, live["profile"], variant, trip, r, u, p))
+    for (profile, variant, date), n in table.items():
+        print(f"| {region} | {profile} | {variant} | {date} | {' | '.join(str(n[c]) for c in COLUMNS)} | {n['patch']} |")
         total += n
-        print(f"| {region} | {live['profile']} | {variant} | {live['engine'].get('osm_date', '')[:10]} | {n['routes']} | {n['same']} | "
-              f"{n['close']} | {n['not the patch']} | {n['patch']} |")
-print(f"| **total** | | | | {total['routes']} | {total['same']} | {total['close']} | {total['not the patch']} | {total['patch']} |")
+print(f"| **total** | | | | {' | '.join(str(total[c]) for c in COLUMNS)} | {total['patch']} |")
 print("\nRoutes that the patch changes:\n")
 print("| extract | profile | options | trip | public = upstream | public route shared with upstream | with patched |\n| --- | --- | --- | ---: | --- | ---: | ---: |")
-for region, profile, variant, trip, equal, a, b in different:
-    print(f"| {region} | {profile} | {variant} | {trip} | {'yes' if equal else 'no'} | {a:.0%} | {b:.0%} |")
+for region, profile, variant, trip, r, u, p in different:
+    print(f"| {region} | {profile} | {variant} | {trip} | {'yes' if same(r, u) else 'no'} | {shared(r, u):.0%} | {shared(r, p):.0%} |")

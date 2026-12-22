@@ -8,13 +8,12 @@ usage: explain_live.py extract live-folder results-folder region
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
-from pathlib import Path
 
 import osmium
 
-from routes_io import load
+from routes_io import load, public
 
-extract, live_folder, results, region = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4]
+extract, live_folder, results, region = sys.argv[1:5]
 TOLERANCE = 6e-7  # degrees: openrouteservice stores and prints coordinates less exactly than OpenStreetMap
 
 
@@ -34,17 +33,13 @@ def cell(lon, lat):
 
 
 cases, gone = [], []
-for path in sorted(live_folder.glob(f"{region}-*.json.gz")):
-    live = load(path)
-    folder = results / f"result-{region}-{live['profile']}-compare"
-    if not (folder / "routes-upstream.json.gz").exists():
-        continue
-    upstream = {(r["variant"], r["id"]): r for r in load(folder / "routes-upstream.json.gz")["routes"]}
+for live, answers, folder in public(live_folder, results, region):
+    upstream = {(r["variant"], r["id"]): r for r in load(f"{folder}/routes-upstream.json.gz")["routes"]}
     date = datetime.fromisoformat(live["engine"]["osm_date"].replace("Z", "+00:00"))
-    for r in live["routes"]:
-        u = upstream.get((r["variant"], r["id"]))
-        if u and (r.get("error"), r.get("geometry")) != (u.get("error"), u.get("geometry")):
-            cases.append((live["profile"], r["variant"], r["id"], date, r, u))
+    for request, r in answers.items():
+        u = upstream[request]
+        if (r.get("error"), r.get("geometry")) != (u.get("error"), u.get("geometry")):
+            cases.append((live["profile"], *request, date, r, u))
             gone.append(pairs(r, ends=False) - pairs(u))
 wanted = defaultdict(lambda: defaultdict(set))  # point -> the points before and after it -> routes
 for i, c in enumerate(cases):
@@ -82,7 +77,7 @@ for i, (profile, variant, trip, date, r, u) in enumerate(cases):
     ways, relations = (sum(x.startswith(kind) for x in edited[i]) for kind in ("w", "r"))
     reason = ", ".join(t for t in (ways and f"{ways} ways", relations and f"{relations} relations", "node" in edited[i] and "nodes",
                                    gone[i] and f"{len(gone[i])} segments that no way has now") if t) or "nothing"
-    total["nothing" if reason == "nothing" else "an edit"] += 1
+    total["nothing edited" if reason == "nothing" else "something edited"] += 1
     print(f"{profile}\t{variant}\t{trip}\t{date:%Y-%m-%d}\t{r.get('distance', 0) / 1000:.1f}\t{u.get('distance', 0) / 1000:.1f}\t"
           f"{r.get('error', '')}\t{u.get('error', '')}\t{reason}")
 print(dict(total))

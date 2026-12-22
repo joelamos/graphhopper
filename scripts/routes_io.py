@@ -47,6 +47,24 @@ def load(path):
     return data
 
 
+def public(live_folder, results, region):
+    """The answers of the public service that have a local result, each request once: (file content, {request: answer}, folder)."""
+    seen = set()
+    for path in sorted(Path(live_folder).glob(f"{region}-*.json.gz")):
+        live = load(path)
+        folder = Path(results) / f"result-{region}-{live['profile']}-compare"
+        if not (folder / "routes-upstream.json.gz").exists():
+            continue
+        local = {(r["variant"], r["id"]) for r in load(folder / "routes-upstream.json.gz")["routes"]}
+        answers = {}
+        for r in live["routes"]:
+            request = r["variant"], r["id"]
+            if request in local and (live["profile"], *request) not in seen:
+                seen.add((live["profile"], *request))
+                answers[request] = r
+        yield live, answers, folder
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
