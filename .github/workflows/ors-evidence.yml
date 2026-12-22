@@ -93,9 +93,10 @@ jobs:
     if: ${{ !failure() && !cancelled() && needs.plan.outputs.compare != '[]' }}
     strategy:
       fail-fast: false
+      max-parallel: 10
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.compare) }}
-    name: compare ${{ matrix.job.region }} ${{ matrix.job.profile }} ${{ matrix.job.data_access }}
+    name: ${{ matrix.job.name }} ${{ matrix.job.region }} ${{ matrix.job.profile }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 355
     env:
@@ -124,6 +125,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: result-${{ matrix.job.region }}-${{ matrix.job.profile }}-${{ matrix.job.name || matrix.job.data_access }}
+          name: result-${{ matrix.job.region }}-${{ matrix.job.profile }}-${{ matrix.job.name }}
           path: out
           retention-days: 30

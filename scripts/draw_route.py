@@ -17,7 +17,7 @@ from matplotlib.collections import LineCollection, PolyCollection
 extract, trips, upstream, patched, trip_id, variant, out = sys.argv[1:8]
 title = sys.argv[8] if len(sys.argv) > 8 else ""
 data = json.load(open(trips))
-trip = data["trips"][int(trip_id)]
+trip = next(t for t in data["trips"] if t["id"] == int(trip_id))
 
 
 def route(path):

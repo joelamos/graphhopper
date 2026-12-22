@@ -63,7 +63,8 @@ for *_, region, profile, f in jobs:
         r = json.loads(line)
         print(f"| {region} | {profile} | {name} | {r['label']} | {r['wall_s']:,} | {r['cpu_s']:,} | {r['peak_heap_after_gc_mb']:,} | "
               f"{r['peak_rss_mb']:,} | {r['graph_bytes']:,} | {r['swapped_pages']} |")
-        times[region, profile, r["label"].removesuffix("-again")].append(r)
+        if name.startswith("timing"):  # the other jobs start with an upstream build, and the first build is always slower
+            times[region, profile, r["label"].removesuffix("-again")].append(r)
 
 print("\n## Build cost, medians\n")
 print("| extract | profile | builds each | wall s, upstream | wall s, patched | difference | range of the difference between two builds "

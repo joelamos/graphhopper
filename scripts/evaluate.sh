@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Build the graphs of one profile and compare them. STEPS lists the builds in order: u = upstream, p = patched,
-# s = upstream with separate relations. "compare" and "routes" follow the builds when they are listed too.
+# s = upstream with separate relations, w = a build that is thrown away, because the first one on a runner is always
+# slower. "compare" and "routes" follow the builds when they are listed too.
 set -euo pipefail
 source scripts/env.sh
 mkdir -p out graphs
-cp data/relations.tsv out/ 2>/dev/null || true
+cp data/relations.tsv out/
+python3 scripts/select_trips.py data/trips.json out/trips.json | tee out/trips.txt
 { echo "runner: $(nproc) x $(lscpu | sed -n 's/^Model name: *//p' | head -1)"; free -m; df -h .; } | tee out/runner.txt
 if [ "$REGION" = germany ]; then # only a safety net: build_graph.py reports whether it was used
   sudo fallocate -l 16G /evidence-swap && sudo chmod 600 /evidence-swap && sudo mkswap /evidence-swap >/dev/null && sudo swapon /evidence-swap
@@ -20,13 +22,14 @@ compare() {
     --sun-misc-unsafe-memory-access=allow -cp "jars/tools:jars/upstream-core/*:jars/lib/*" CompareGraphs "graphs/$1/$PROFILE" "graphs/$2/$PROFILE" "out/$3.tsv"
   gzip -9 "out/$3.tsv"
 }
-cat "data/$REGION.osm.pbf" > /dev/null
+cat "data/$REGION.osm.pbf" data/elevation/* > /dev/null
 declare -A count=()
 for step in $STEPS; do
   case $step in
     u) variant=upstream extract=$REGION name=upstream ;;
     p) variant=patched extract=$REGION name=patched ;;
     s) variant=upstream extract=$REGION-separate name=separate ;;
+    w) build upstream "$REGION" warm-up; rm -rf graphs/warm-up; continue ;;
     *) continue ;;
   esac
   count[$name]=$((${count[$name]:-0} + 1))
@@ -40,7 +43,7 @@ for step in $STEPS; do
 done
 if [[ $STEPS == *compare* ]]; then
   compare upstream patched changed-edges | tee out/changes.txt
-  python3 scripts/check_changes.py out/changed-edges.tsv.gz data/trips.json | tee out/changed-ways.txt | head -3
+  python3 scripts/check_changes.py out/changed-edges.tsv.gz out/trips.json | tee out/changed-ways.txt | head -3
   compare patched separate equivalence | tee out/equivalence.txt
   grep -q "^changed edges 0 " out/equivalence.txt
   rm -rf graphs/separate
@@ -63,7 +66,7 @@ PY
   for port in 8081 8082; do
     timeout 900 bash -c "until curl -fs localhost:$port/ors/v2/health | grep -q ready; do sleep 2; done"
   done
-  request() { python3 scripts/request_routes.py "http://localhost:$1/ors" data/trips.json "$PROFILE" "$2" --threads 1 "${@:3}"; }
+  request() { python3 scripts/request_routes.py "http://localhost:$1/ors" out/trips.json "$PROFILE" "$2" --threads 1 "${@:3}"; }
   request 8081 out/routes-upstream.json.gz
   request 8082 out/routes-patched.json.gz
   python3 scripts/compare_routes.py out/routes-upstream.json.gz out/routes-patched.json.gz | tee out/routes.md
