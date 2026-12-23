@@ -1,4 +1,4 @@
-# used for both builds: bike, mtb and hike as documented in their custom model files, with elevation
+# used for both builds: bike, mtb, racingbike and hike as documented in their custom model files, with elevation
 graphhopper:
   datareader.file: ""
   graph.location: graph-cache
@@ -10,6 +10,8 @@ graphhopper:
       custom_model_files: [bike.json, bike_elevation.json]
     - name: mtb
       custom_model_files: [mtb.json, bike_elevation.json]
+    - name: racingbike
+      custom_model_files: [racingbike.json, bike_elevation.json]
     - name: hike
       custom_model_files: [hike.json, foot_elevation.json]
   profiles_ch: []
@@ -19,6 +21,7 @@ graphhopper:
     max_speed, average_slope, hike_rating, mtb_rating, ferry_speed,
     bike_access, bike_average_speed, bike_priority, bike_road_access,
     mtb_average_speed, mtb_priority,
+    racingbike_average_speed, racingbike_priority,
     foot_access, foot_average_speed, foot_priority, foot_road_access
   prepare.min_network_size: 200
   prepare.subnetworks.threads: 1

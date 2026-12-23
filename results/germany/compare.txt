@@ -7,7 +7,7 @@ identical: geometry
 identical: location_index
 identical: nodes
 nodes 25454762 / 25454762, edges 32219745 / 32219745
-encoded values per edge: 30, values compared: 1095471330
+encoded values per edge: 33, values compared: 1192130565
 edges with different nodes, distance, geometry or name: 0
   bike_network international (first): 104155
   bike_network local (first): 1152688
@@ -52,6 +52,12 @@ edges with a different encoded value: 1233
   mtb_average_speed 6.0 -> 20.0: 3 edges, 0.1 km
   mtb_average_speed 8.0 -> 12.0: 6 edges, 0.7 km
   mtb_average_speed 8.0 -> 16.0: 1 edges, 0.0 km
+  racingbike_average_speed 10.0 -> 12.0: 1 edges, 0.0 km
+  racingbike_average_speed 12.0 -> 16.0: 12 edges, 0.4 km
+  racingbike_average_speed 12.0 -> 28.0: 2 edges, 0.0 km
+  racingbike_average_speed 20.0 -> 28.0: 9 edges, 0.4 km
+  racingbike_average_speed 6.0 -> 16.0: 9 edges, 0.3 km
+  racingbike_average_speed 6.0 -> 28.0: 2 edges, 0.0 km
 1233 changed edges, 0 not on a way in a relation with a list, 94 with a change outside the network values
 20 of 23 relations with a list changed at least one edge
 14361206	bicycle;hiking	lcn	750 Jahre Dallgow-Döberitz	367 edges	25.5 km

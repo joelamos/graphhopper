@@ -7,7 +7,7 @@ identical: geometry
 identical: location_index
 identical: nodes
 nodes 626455 / 626455, edges 764409 / 764409
-encoded values per edge: 30, values compared: 25989906
+encoded values per edge: 33, values compared: 28283133
 edges with different nodes, distance, geometry or name: 0
   bike_network local (first): 1494
   bike_network missing (first): 760342
@@ -33,6 +33,7 @@ edges with a different encoded value: 228
   mtb_average_speed 12.0 -> 20.0: 2 edges, 0.1 km
   mtb_average_speed 6.0 -> 20.0: 2 edges, 1.1 km
   mtb_network missing -> local: 159 edges, 53.4 km
+  racingbike_average_speed 12.0 -> 16.0: 1 edges, 0.7 km
 228 changed edges, 0 not on a way in a relation with a list, 6 with a change outside the network values
 29 of 29 relations with a list changed at least one edge
 7300836	foot;bicycle	rcn;rwn	Concord - Lake Sunapee Rail Trail	39 edges	13.2 km

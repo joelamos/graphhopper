@@ -1,6 +1,6 @@
 replaced 59 relations with 118
 nodes 1368787 / 1368787, edges 1829227 / 1829227
-encoded values per edge: 30, values compared: 62193718
+encoded values per edge: 33, values compared: 67681399
 edges with different nodes, distance, geometry or name: 0
   bike_network local (first): 13003
   bike_network missing (first): 1806334

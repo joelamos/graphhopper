@@ -1,0 +1,6 @@
+15062447 was created on 2022-12-29 with 324 ways, the same as 1541998
+1541998 had route=bicycle;foot until then, and route=bicycle from then on
+1541998 version 201 of 2026-12-21: 477 ways, 64 not in 15062447
+  shared trail missing from 15062447: way 14217766, 789 m, in 1541998 since 2025-09-04, never in 15062447, median distance of its nodes from 15062447: 268 m
+  shared trail missing from 15062447: way 738611639, 367 m, in 1541998 since 2024-05-05, never in 15062447, median distance of its nodes from 15062447: 233 m
+15062447 version 59 of 2026-12-01: 428 ways, 15 not in 1541998

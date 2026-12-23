@@ -1,6 +1,8 @@
 utah near bike {'pairs': 895, 'changed': 254, 'more trail': 243, 'same trail length': 11}
 utah near mtb {'pairs': 895, 'changed': 319, 'more trail': 302, 'same trail length': 17}
+utah near racingbike {'pairs': 895, 'changed': 68, 'more trail': 59, 'same trail length': 9}
 utah near hike {'pairs': 895, 'changed': 578, 'more trail': 566, 'same trail length': 12}
 utah control bike {'pairs': 300, 'changed': 0, 'no route': 5}
 utah control mtb {'pairs': 300, 'changed': 0, 'no route': 5}
+utah control racingbike {'pairs': 300, 'changed': 0, 'no route': 5}
 utah control hike {'pairs': 300, 'changed': 0, 'no route': 5}

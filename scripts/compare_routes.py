@@ -9,7 +9,7 @@ import collections, concurrent.futures, itertools, json, math, random, sys, urll
 
 places_file, extract, out = sys.argv[1:4]
 PORTS = (sys.argv[4] if len(sys.argv) > 4 else 8989, sys.argv[5] if len(sys.argv) > 5 else 8991)
-PROFILES = ("bike", "mtb", "hike")
+PROFILES = ("bike", "mtb", "racingbike", "hike")
 rnd = random.Random(1)
 relations = json.load(open(places_file))
 trail_ways = {w for r in relations for w in r["ways"]}
