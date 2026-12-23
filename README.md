@@ -3,7 +3,7 @@
 This branch holds the scripts, raw results and images behind the pull request that makes openrouteservice's GraphHopper fork read lists such as `route=bicycle;foot` with `network=rcn;rwn` in route relations. It isn't meant to be merged.
 
 - **Upstream**: `GIScience/graphhopper` `ors_4.0` at `23a9a4429`, which is also the tag `v4.17.0` that openrouteservice uses.
-- **Patched**: the same commit plus `bf759402c`.
+- **Patched**: the same commit plus `1b14c1c3e`. The results come from `bf759402c`, which has the same code and a different commit message.
 - **openrouteservice**: `main` at `72d30dd20`. It was built once. The patched `ors.jar` is the same file with only `graphhopper-core` replaced, and in that only the two parser classes and the build stamp differ.
 
 ## Results
